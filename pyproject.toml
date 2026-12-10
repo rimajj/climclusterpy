@@ -168,6 +168,10 @@ omit = ["*/viz/*"]
 
 [tool.coverage.report]
 show_missing = true
+# The run-time omit above does not reach the tutorial tests' subprocesses: they run in a
+# temporary folder, do not find this file, and record viz/ as never executed. Omitting it
+# again at report time keeps viz/ out of the total, as intended.
+omit = ["*/viz/*"]
 # Floor for the coverage gate (`pytest --cov=climclusterpy`). The full [all] suite
 # measures 88.5 % (plotting under viz/ excluded); the floor is that total rounded down to
 # the nearest 5, so it catches a real loss of tests without tripping on run-to-run drift.
