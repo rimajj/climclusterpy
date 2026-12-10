@@ -1,0 +1,6 @@
+# Files the source distribution needs beyond the package itself, so the tests and
+# examples in it can run.
+include CHANGELOG.md CITATION.cff
+recursive-include tests *.py
+recursive-include examples *.py *.yaml
+prune tests/__pycache__

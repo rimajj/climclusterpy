@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: climclusterpy
+abstract: >-
+  Ecologically-informed spatial clustering of climate and soil grids so a
+  land-surface / vegetation model (LPJmL-FIT) can be run on a reduced artificial
+  cluster grid and the full original grid reconstructed afterward from
+  per-cluster outputs. Supports plain Euclidean clustering and locally-weighted
+  LMNN metric learning (Koppen-Geiger, Ecoregions2017, or model-output
+  supervision).
+type: software
+authors:
+  - family-names: Priesner
+    given-names: Jamir
+    email: jamir.priesner@pik-potsdam.de
+version: 0.8.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/rimajj/climclusterpy"
+url: "https://rimajj.github.io/climclusterpy/"
+keywords:
+  - climate
+  - clustering
+  - koppen-geiger
+  - lmnn
+  - metric-learning
+  - land-surface-model
+  - vegetation
+  - netcdf

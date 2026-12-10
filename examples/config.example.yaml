@@ -1,0 +1,24 @@
+#  Example config file for the `climclu` CLI:  climclu <command> --config this-file.yaml
+#
+#  Its keys become the defaults of the command's options; anything given on the command line
+#  wins. A top-level key applies to every command that has an option of that name; a section
+#  named after a command (`create-clusters:`, `reconstruct-grid:`) or a group (`cluster:`,
+#  optionally with a nested subcommand such as `hierarchical:`) applies to that command only.
+#  Keys may be spelled like the flag (`n-clusters`) or like the Python argument (`n_clusters`).
+#  JSON works too.
+
+n_jobs: 4
+
+create-clusters:
+  n_clusters: 2000
+  output_dir: ./clusters_2000
+  cell_selection: auto
+  climate_variables: [tas, pr, rsds, rlds]
+
+reconstruct-grid:
+  clusters_dir: ./clusters_2000
+
+cluster:
+  hierarchical:
+    n_clusters: 10
+    linkage: complete

@@ -1,0 +1,175 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "climclusterpy-base"
+dynamic = ["version"]
+description = "Ecologically-informed clustering of gridded climate and static-field inputs for reduced model grids (any vegetation or land-surface model), with grid reconstruction."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Jamir Priesner", email = "jamir.priesner@pik-potsdam.de" }]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+  "climate", "clustering", "netcdf", "xarray", "hierarchical",
+  "ecoregions", "koppen-geiger", "lmnn", "metric-learning",
+  "land-surface-model", "vegetation",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+
+# Light core: Euclidean clustering + Köppen–Geiger supervision + reconstruction
+# all work on these. Heavy/optional features live in the extras below.
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  # groupby over two keys (features, clustering) needs 2024.9 (found in a review of 0.6.0).
+  "xarray>=2024.9",
+  # Inputs are opened lazily (chunked); without dask a global daily forcing is loaded whole
+  # and the distributed grid cannot read its cells straight from the files.
+  "dask[array]>=2023.8",
+  "netCDF4>=1.6,<2",
+  "scipy>=1.11,<2",
+  "scikit-learn>=1.3,<2",
+  "joblib>=1.3,<2",
+  "matplotlib>=3.7,<4",
+  # cli.py uses click directly (contexts, Choice, BadParameter) alongside typer. typer 0.26
+  # stopped depending on click and runs on a private copy of it, so a click error raised by
+  # cli.py is no longer recognised as a usage error -- cap typer until cli.py is ported.
+  "typer>=0.12.4,<0.26",
+  "click>=8.0,<9",
+  "pyyaml>=6,<7",  # climclu --config reads YAML files
+]
+
+[project.optional-dependencies]
+# Every metric-learning mode is implemented in PyTorch.
+lmnn = ["torch>=2.0,<3"]
+ecoregions = ["geopandas>=0.14,<2"]
+viz = ["cartopy>=0.22,<1"]
+# SPEI / Priestley-Taylor PET diagnostics in summarize_climate_features (pyet is
+# imported lazily; absent it raises an actionable ImportError, never NaN columns).
+# `features` is the former name of `spei`, kept as an alias.
+spei = ["pyet>=1.2,<2"]
+features = ["pyet>=1.2,<2"]
+# Only lets the package see MPI ranks; the work is not split across ranks, and the public
+# functions refuse to run on more than one process.
+mpi = ["mpi4py>=3.1,<5"]
+all = [
+  "torch>=2.0,<3",
+  "geopandas>=0.14,<2",
+  "cartopy>=0.22,<1",
+  "pyet>=1.2,<2",
+]
+test = ["pytest>=7.4,<9", "pytest-cov>=4.1,<7"]
+docs = [
+  "sphinx>=5.0,<9",
+  "sphinx-rtd-theme>=1.0,<4",
+  "sphinx-autobuild>=2021.3",
+  "sphinx-copybutton>=0.5",
+]
+dev = [
+  "pytest>=7.4,<9", "pytest-cov>=4.1,<7",
+  "ruff==0.17.1",
+  "build>=1.0,<2", "twine>=5.0,<7",
+  "pre-commit>=3.5,<5",
+]
+
+[project.urls]
+Homepage = "https://github.com/rimajj/climclusterpy"
+Documentation = "https://rimajj.github.io/climclusterpy/"
+Repository = "https://github.com/rimajj/climclusterpy"
+Changelog = "https://github.com/rimajj/climclusterpy/blob/main/CHANGELOG.md"
+Issues = "https://github.com/rimajj/climclusterpy/issues"
+
+[project.scripts]
+climclu = "climclusterpy.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.package-data]
+climclusterpy = ["py.typed"]  # marks the package as typed (PEP 561)
+
+[tool.setuptools.dynamic]
+version = { attr = "climclusterpy.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# The standalone example scripts are not held to package lint standards.
+# Nothing under src/ is excluded — the whole package is linted.
+extend-exclude = [
+  "examples",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "D", "NPY", "RUF"]
+# Two-group ignore list. Group (1) is intentional/permanent for this scientific
+# codebase. Group (2) is pragmatic DEFERRED debt: pre-existing findings in the
+# legacy research modules, silenced so the CI lint gate is green at v0.1.
+# Ratchet group (2) toward empty over time. The real-bug F-family, import
+# hygiene (I), and pyupgrade (UP) stay fully enforced everywhere; new code meets
+# the full select set via review + pre-commit.
+ignore = [
+  # (1) Intentional / permanent
+  "RUF001", "RUF002", "RUF003",   # ambiguous-unicode: scientific prose uses µ – × °
+  "E501",                          # line-too-long — the formatter owns wrapping
+  "D100", "D104", "D105", "D107",  # missing docstrings: module / package / dunder / __init__
+  "B905",                          # zip() without strict=
+  # (2) DEFERRED legacy debt — ratchet to empty post-0.1
+  "NPY002",   # legacy np.random.* — migrate to the Generator API
+  "E402",     # module-import-not-at-top (research scripts)
+  "E741",     # ambiguous variable name (l / I / O in math code)
+  "RUF013",   # implicit Optional in annotations
+  "RUF059",   # unused unpacked variable
+  "D101", "D102", "D103",          # undocumented public class / method / function
+  "D205",     # missing blank line after docstring summary
+  "D401",     # non-imperative docstring mood
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+# Only tests/ goes on the import path (for the shared tests/_synthetic.py helpers);
+# the package itself is imported from the installation, never from src/.
+pythonpath = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "lmnn: needs the [lmnn] extra (torch)",
+  "geo: needs the [ecoregions] extra (geopandas) or [viz] (cartopy)",
+  "viz: needs the [viz] extra (cartopy)",
+  "roundtrip: reconstruction round-trip correctness gate (always required)",
+]
+
+[tool.coverage.run]
+source = ["climclusterpy"]
+omit = ["*/viz/*"]
+
+[tool.coverage.report]
+show_missing = true
+# Floor for the coverage gate (`pytest --cov=climclusterpy`). The full [all] suite
+# measures 88.5 % (plotting under viz/ excluded); the floor is that total rounded down to
+# the nearest 5, so it catches a real loss of tests without tripping on run-to-run drift.
+# Raise it as coverage improves -- never lower it.
+fail_under = 85

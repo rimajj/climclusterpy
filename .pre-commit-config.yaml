@@ -1,0 +1,29 @@
+# Pre-commit hooks for climclusterpy. Mirrors the CI lint gate so problems
+# surface before push. Set up once per clone:  pre-commit install
+# Run across the tree:  pre-commit run --all-files
+minimum_pre_commit_version: "3.5.0"
+
+# Keep pre-commit's scope aligned with ruff's extend-exclude.
+exclude: '^examples/'
+
+repos:
+  # Ruff — lint + format. Reads the config from pyproject.toml (rule set, the
+  # ignore list, and extend-exclude), so it stays in lockstep with CI.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.1
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # Generic hygiene.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict

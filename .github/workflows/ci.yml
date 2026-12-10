@@ -1,0 +1,201 @@
+# GitHub Actions for climclusterpy (ported from .gitlab-ci.yml).
+#
+#   lint                  ruff check + ruff format --check (mirrors the local pre-push gate)
+#   test-minimal          core-only install, heavy dependencies blocked in-process: proves the
+#                         light core works without the extras
+#   test-full             full [all] install with coverage and the reconstruction round trip
+#   test-minimum-versions the lowest declared core versions (packaging/constraints-min.txt)
+#   build                 both distributions (climclusterpy-base, climclusterpy) + twine check,
+#                         then the built wheel installed and tested in a clean environment
+#   docs                  strict sphinx-build -W from docs/src; on a push to main the result is
+#                         published to the gh-pages branch, which GitHub Pages serves
+#
+# Python versions: every push and pull request is tested on 3.11 (the version in use);
+# release tags (v*) and a manual "Run workflow" also test 3.12 and 3.13, so a release is
+# always checked on every supported version.
+#
+# NOTE: the LOCAL pre-push gate (ruff + pytest) is the real net; CI is the smoke alarm.
+# Generated artifacts (dist/, public/) are built here, never committed.
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' }}
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  # 3.11 on every push and pull request; 3.11-3.13 on release tags and manual runs.
+  PYTHONS_ALL: '["3.11", "3.12", "3.13"]'
+  PYTHONS_PUSH: '["3.11"]'
+
+jobs:
+  lint:
+    # A pull request from a branch of this repository is already tested by its push.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      pythons: ${{ steps.versions.outputs.pythons }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # pinned: a new ruff release must not turn main red unannounced
+      - run: pip install 'ruff==0.17.1'
+      - run: ruff check .
+      - run: ruff format --check .
+      - id: versions
+        name: Python versions to test
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "pythons=$PYTHONS_ALL" >> "$GITHUB_OUTPUT"
+          else
+            echo "pythons=$PYTHONS_PUSH" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Core-only install; block the heavy dependencies in-process (CCP_BARE_CORE=1) and run the
+  # marker subset that must pass on the light core.
+  test-minimal:
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ${{ fromJSON(needs.lint.outputs.pythons) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e '.[test]'
+      - run: pytest -m "not lmnn and not geo and not viz"
+        env:
+          CCP_BARE_CORE: "1"
+      # The same guarantee from outside pytest: import and run the core paths with the
+      # optional dependencies blocked at the import machinery.
+      - run: python scripts/check_bare_core.py
+
+  # Full install ([all] + test), CPU-only PyTorch (the CUDA wheels are several GB).
+  test-full:
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ${{ fromJSON(needs.lint.outputs.pythons) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: System libraries of the geo and plotting stack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgeos-dev libproj-dev proj-bin libgdal-dev
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e '.[all,test]'
+      # The test modules of the extras skip themselves when an extra cannot be imported, and
+      # the job would then pass with ~120 tests not run: import every extra first, so a broken
+      # install fails here.
+      - run: python -c "import torch, geopandas, cartopy, pyet; print('extras import')"
+      # Includes the required full-grid reconstruction round trip (the `roundtrip` marker).
+      - run: pytest --cov=climclusterpy --cov-report=term-missing
+
+  # The lowest declared versions of the core dependencies: the package's own import checks
+  # and the core paths, on release tags and manual runs.
+  test-minimum-versions:
+    needs: lint
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -c packaging/constraints-min.txt -e .
+      - run: pip install 'pytest>=7.4,<9'
+      - run: python scripts/check_bare_core.py
+      - run: climclu --help
+
+  build:
+    needs: [test-minimal, test-full]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install 'build>=1.0,<2' 'twine>=5.0,<7'
+      # Two distributions: climclusterpy-base (the code) and climclusterpy (thin, pulls in
+      # PyTorch, GeoPandas and Cartopy). The script stops if their versions differ.
+      - run: scripts/build_dists.sh python
+      - run: twine check dist/*
+      # Test what is shipped, not the checkout: install the built wheel into a clean
+      # environment and run the light-core checks and tests against it.
+      - name: Test the built wheel
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install dist/climclusterpy_base-*.whl 'pytest>=7.4,<9'
+          (cd /tmp && /tmp/wheel-env/bin/python -c "import climclusterpy; assert 'site-packages' in climclusterpy.__file__, climclusterpy.__file__")
+          (cd /tmp && /tmp/wheel-env/bin/python "$GITHUB_WORKSPACE/scripts/check_bare_core.py")
+          CCP_BARE_CORE=1 /tmp/wheel-env/bin/python -m pytest -p no:cacheprovider \
+            -m "not lmnn and not geo and not viz and not roundtrip" -o addopts="" -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  # Strict build (warnings are errors) with only the [docs] extra: the curated autodoc surface
+  # is importable on the light core. On a push to main the site is published: the built pages
+  # are force-pushed as one commit to the gh-pages branch, which GitHub Pages serves at
+  # https://rimajj.github.io/climclusterpy/. GITHUB_TOKEN does the push (contents: write);
+  # no deploy key and no change of the repository settings are needed.
+  docs:
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e '.[docs]'
+      - run: sphinx-build -W --keep-going -b html docs/src public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-html
+          path: public/
+          retention-days: 7
+      - name: Publish to the gh-pages branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f public/index.html
+          touch public/.nojekyll  # serve Sphinx's _static/ and _sources/ folders as they are
+          cd public
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "docs build of ${GITHUB_SHA::8}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          echo "Published $(find . -name '*.html' | wc -l) HTML pages to https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"

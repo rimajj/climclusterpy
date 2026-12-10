@@ -1,0 +1,41 @@
+# Local AI-assistant configuration and personal development notes — never published
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_last.txt
+dist/
+build/
+*.egg-info/
+venv/
+.venv/
+
+# Docs / generated build output (rebuilt by CI)
+public/
+docs/_build/
+docs/api/generated/
+
+# Backups / editor cruft
+*.bak
+*.backup
+*.orig
+.DS_Store
+
+# Logs / SLURM output
+*.log
+*.err
+slurm-*.out
+logs/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# core dumps from a crashed interpreter (multi-GB; SLURM jobs run with this cwd)
+core-*

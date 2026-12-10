@@ -1,0 +1,45 @@
+# The `climclusterpy` distribution: no code of its own, it installs `climclusterpy-base` (the
+# import package `climclusterpy`) together with the heavy optional dependencies (PyTorch,
+# GeoPandas, Cartopy). `pip install climclusterpy-base` gives the same code without them.
+# The version must equal the one of climclusterpy-base (src/climclusterpy/__init__.py);
+# tests/test_packaging_layout.py checks it and scripts/build_dists.sh stops on a mismatch.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "climclusterpy"
+version = "0.8.0"
+description = "Ecologically-informed clustering of gridded climate and static-field inputs for reduced model grids, with grid reconstruction (full install: includes PyTorch, GeoPandas and Cartopy)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Jamir Priesner", email = "jamir.priesner@pik-potsdam.de" }]
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = ["climclusterpy-base[lmnn,ecoregions,viz]==0.8.0"]
+
+[project.optional-dependencies]
+spei = ["climclusterpy-base[spei]==0.8.0"]
+features = ["climclusterpy-base[spei]==0.8.0"]  # former name of `spei`
+mpi = ["climclusterpy-base[mpi]==0.8.0"]
+all = ["climclusterpy-base[all]==0.8.0"]
+
+[project.urls]
+Homepage = "https://github.com/rimajj/climclusterpy"
+Documentation = "https://rimajj.github.io/climclusterpy/"
+Repository = "https://github.com/rimajj/climclusterpy"
+Changelog = "https://github.com/rimajj/climclusterpy/blob/main/CHANGELOG.md"
+Issues = "https://github.com/rimajj/climclusterpy/issues"
+
+[tool.setuptools]
+packages = []

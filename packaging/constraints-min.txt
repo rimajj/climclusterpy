@@ -1,0 +1,16 @@
+# The lowest versions climclusterpy-base declares (pyproject.toml), for the CI job
+# "test-minimum-versions". Keep in step with [project.dependencies].
+# The test code itself needs xarray>=2025.1 and click>=8.2 (found in a review of 0.6.0), so
+# the job runs the package's own checks on these minimums, not every test.
+numpy==1.26.4
+pandas==2.2.0
+xarray==2024.9.0
+dask[array]==2023.8.0
+netCDF4==1.6.5
+scipy==1.11.4
+scikit-learn==1.3.2
+joblib==1.3.2
+matplotlib==3.7.5
+typer==0.12.4
+click==8.1.7
+pyyaml==6.0.1

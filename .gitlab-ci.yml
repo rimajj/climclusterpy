@@ -1,0 +1,212 @@
+# GitLab CI/CD for climclusterpy.
+#
+# Stages: lint → test → build → docs → deploy.
+#   lint         ruff check + ruff format --check (mirrors the local pre-push gate)
+#   test-minimal core-only install, heavy deps blocked in-process — proves the
+#                light-core decoupling; on Python 3.11 (3.12 and 3.13 on tags)
+#   test-full    full [all] install with coverage + the required reconstruction
+#                round-trip gate; on Python 3.11 (3.12 and 3.13 on tags)
+#   build        both distributions (climclusterpy-base, climclusterpy) + twine check
+#   docs         strict sphinx-build -W from docs/src  (docs are always buildable)
+#   pages        publish the built docs to GitLab Pages on every push to main
+#
+# The repository moves to GitHub (github.com/rimajj/climclusterpy). There the same checks
+# run as GitHub Actions (.github/workflows/ci.yml), which also publishes the documentation
+# to GitHub Pages; the former job here that mirrored the site to GitHub is gone.
+#
+# NOTE: the LOCAL pre-push gate (ruff + pytest) is the real net; CI is the
+# smoke alarm. Generated artifacts (dist/, public/) are built here, never committed.
+
+stages:
+  - lint
+  - test
+  - build
+  - docs
+  - deploy
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+default:
+  image: python:3.11-slim
+  cache:
+    key: "pip-$CI_JOB_IMAGE"
+    paths:
+      - .cache/pip
+  before_script:
+    - python -m pip install --upgrade pip
+
+# Run once per branch push, tag, and merge request (avoid duplicate pipelines).
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_BRANCH'
+
+# ------------------------------------------------------------ when each job runs
+# The project has ONE shared PIK runner that runs one job at a time, so every job is wall
+# time (2026-10-21: 22 min per push, 16 of them the test suite four times over). So:
+#   * tests, build: only when code changed (a docs-only push runs lint + docs, ~1 min);
+#   * Python 3.12 and 3.13: only on release tags, scheduled pipelines and a manual "Run pipeline" --
+#     every push is tested on 3.11, the version in use;
+#   * a tag runs everything, so a release is always checked on every supported version.
+.code-paths:
+  paths: &code_paths
+    - src/**/*
+    - packaging/**/*
+    - tests/**/*
+    - examples/**/*
+    - scripts/**/*
+    - pyproject.toml
+    - .gitlab-ci.yml
+
+.on-code-change:
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"'
+    - changes: *code_paths
+
+.on-release-only:
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"'
+
+# ----------------------------------------------------------------------------- lint
+lint:
+  stage: lint
+  script:
+    - pip install 'ruff==0.17.1'  # pinned: a new ruff release must not turn main red unannounced
+    - ruff check .
+    - ruff format --check .
+
+# ----------------------------------------------------------------------------- test
+# Core-only install; block the heavy deps in-process (CCP_BARE_CORE=1) and run the
+# marker subset that must pass on the light core. Fast and dependency-robust.
+.test-minimal:
+  stage: test
+  script:
+    - pip install -e '.[test]'
+    - CCP_BARE_CORE=1 pytest -m "not lmnn and not geo and not viz"
+    # The same guarantee from outside pytest: import and run the core paths with the
+    # optional dependencies blocked at the import machinery.
+    - python scripts/check_bare_core.py
+
+test-minimal:3.11:
+  extends: [.test-minimal, .on-code-change]
+  image: python:3.11-slim
+
+test-minimal:3.12:
+  extends: [.test-minimal, .on-release-only]
+  image: python:3.12-slim
+
+test-minimal:3.13:
+  extends: [.test-minimal, .on-release-only]
+  image: python:3.13-slim
+
+# Full install ([all] + test). Uses the non-slim image for the geo/plot
+# stack's system libs; installs CPU-only torch to avoid the multi-GB CUDA wheels.
+.test-full:
+  stage: test
+  before_script:
+    - python -m pip install --upgrade pip
+    - apt-get update && apt-get install -y --no-install-recommends libgeos-dev libproj-dev proj-bin libgdal-dev
+    - pip install torch --index-url https://download.pytorch.org/whl/cpu
+  script:
+    - pip install -e '.[all,test]'
+    # The test modules of the extras skip themselves when an extra cannot be imported, and
+    # the job would then pass with ~120 tests not run: import every extra first, so a broken
+    # install fails here (found in a review of 0.6.0).
+    - python -c "import torch, geopandas, cartopy, pyet; print('extras import')"
+    # Includes the required full-grid reconstruction round trip (the `roundtrip` marker is not
+    # deselected); it used to be run a second time on its own.
+    - pytest --cov=climclusterpy --cov-report=term-missing
+  coverage: '/^TOTAL\s+\d+\s+\d+\s+(\d+%)$/'
+
+test-full:3.11:
+  extends: [.test-full, .on-code-change]
+  image: python:3.11
+
+test-full:3.12:
+  extends: [.test-full, .on-release-only]
+  image: python:3.12
+
+test-full:3.13:
+  extends: [.test-full, .on-release-only]
+  image: python:3.13
+
+# The lowest declared versions of the core dependencies (packaging/constraints-min.txt):
+# the package's own import checks and the core paths, on release tags and manual runs.
+test-minimum-versions:
+  extends: [.on-release-only]
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -c packaging/constraints-min.txt -e .
+    - pip install 'pytest>=7.4,<9'
+    - python scripts/check_bare_core.py
+    - climclu --help
+
+# ---------------------------------------------------------------------------- build
+build:
+  stage: build
+  extends: .on-code-change
+  script:
+    - pip install 'build>=1.0,<2' 'twine>=5.0,<7'
+    # Two distributions: climclusterpy-base (the code) and climclusterpy (thin, pulls in
+    # PyTorch, GeoPandas and Cartopy). The script stops if their versions differ.
+    - scripts/build_dists.sh python
+    - twine check dist/*
+    # Test what is shipped, not the checkout: install the built wheel into a clean
+    # environment and run the light-core checks and tests against it (a file missing from
+    # the wheel would otherwise go unnoticed).
+    - python -m venv /tmp/wheel-env
+    - /tmp/wheel-env/bin/pip install dist/climclusterpy_base-*.whl 'pytest>=7.4,<9'
+    - cd /tmp && /tmp/wheel-env/bin/python -c "import climclusterpy, sys; assert 'site-packages' in climclusterpy.__file__, climclusterpy.__file__"
+    - cd /tmp && /tmp/wheel-env/bin/python "$CI_PROJECT_DIR/scripts/check_bare_core.py"
+    - cd "$CI_PROJECT_DIR" && CCP_BARE_CORE=1 /tmp/wheel-env/bin/python -m pytest -p no:cacheprovider -m "not lmnn and not geo and not viz and not roundtrip" -o addopts="" -q
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# ----------------------------------------------------------------------------- docs
+# Strict build (warnings = errors). Only the [docs] extra: the curated autodoc
+# surface is deliberately importable on the light core.
+# On the default branch it runs on EVERY push: the published site must never
+# lag behind main, and a path filter can miss a docs change whose pipeline was cancelled
+# or superseded. Elsewhere it runs only when something the docs are built from changed.
+docs:
+  stage: docs
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"'
+    - changes: [src/**/*, docs/src/**/*, examples/**/*, scripts/make_logo.py, README.md, pyproject.toml, .gitlab-ci.yml]
+  script:
+    - pip install -e '.[docs]'
+    - sphinx-build -W --keep-going -b html docs/src public
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week
+
+# ---------------------------------------------------------------------------- deploy
+# Publish the docs already built by the `docs` job to GitLab Pages: every push to the
+# default branch, nothing else. The `environment` makes the site's address show
+# under Deploy > Environments and on each pipeline; the log line prints it too.
+pages:
+  stage: deploy
+  dependencies:
+    - docs
+  script:
+    - test -f public/index.html
+    - echo "Publishing $(find public -name '*.html' | wc -l) HTML pages to ${CI_PAGES_URL}"
+  artifacts:
+    paths:
+      - public
+  environment:
+    name: documentation
+    url: $CI_PAGES_URL
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
