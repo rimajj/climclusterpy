@@ -114,7 +114,11 @@ jobs:
       # install fails here.
       - run: python -c "import torch, geopandas, cartopy, pyet; print('extras import')"
       # Includes the required full-grid reconstruction round trip (the `roundtrip` marker).
-      - run: pytest --cov=climclusterpy --cov-report=term-missing
+      - run: |
+          set -o pipefail
+          pytest --cov=climclusterpy --cov-report=term-missing -rfE 2>&1 | tee pytest.log || {
+            grep -E "^(FAILED|ERROR)|Coverage failure|Required test coverage|^E  |passed|failed" pytest.log | head -60 | sed 's/^/::error::/'
+            exit 1; }
 
   # The lowest declared versions of the core dependencies: the package's own import checks
   # and the core paths, on release tags and manual runs.
