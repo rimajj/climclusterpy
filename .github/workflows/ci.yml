@@ -60,7 +60,7 @@ jobs:
       - id: versions
         name: Python versions to test
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/* || "$GITHUB_EVENT_NAME" == "workflow_dispatch" || "$GITHUB_REF" == refs/heads/fix/ci ]]; then
+          if [[ "$GITHUB_REF" == refs/tags/* || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
             echo "pythons=$PYTHONS_ALL" >> "$GITHUB_OUTPUT"
           else
             echo "pythons=$PYTHONS_PUSH" >> "$GITHUB_OUTPUT"
@@ -114,17 +114,13 @@ jobs:
       # install fails here.
       - run: python -c "import torch, geopandas, cartopy, pyet; print('extras import')"
       # Includes the required full-grid reconstruction round trip (the `roundtrip` marker).
-      - run: |
-          set -o pipefail
-          pytest --cov=climclusterpy --cov-report=term-missing -rfE 2>&1 | tee pytest.log || {
-            grep -E "^(FAILED|ERROR)|Coverage failure|Required test coverage|^E  |passed|failed" pytest.log | head -60 | sed 's/^/::error::/'
-            exit 1; }
+      - run: pytest --cov=climclusterpy --cov-report=term-missing
 
   # The lowest declared versions of the core dependencies: the package's own import checks
   # and the core paths, on release tags and manual runs.
   test-minimum-versions:
     needs: lint
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/fix/ci'
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
