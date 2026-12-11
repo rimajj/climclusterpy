@@ -41,6 +41,7 @@ def test_ward_is_refused_on_a_distance_matrix(tmp_path):
         )
 
 
+@pytest.mark.lmnn  # clustering.lmnn.local imports torch at module level
 def test_in_place_symmetrization_equals_the_expression():
     """The distance matrix is made symmetric without a second copy, same numbers (3.1)."""
     from climclusterpy.clustering.lmnn.local import _symmetrize_in_place

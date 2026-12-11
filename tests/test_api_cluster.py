@@ -94,13 +94,17 @@ def test_cluster_1d_array_raises():
         cluster_matrix(np.arange(10.0), n_clusters=3, locally_weighted=False)
 
 
+# The two checks below run after the PyTorch check of the LMNN options: without torch the
+# install hint (ImportError) comes first, so they need the [lmnn] extra.
+@pytest.mark.lmnn
 def test_cluster_lmnn_without_supervision_raises(synthetic_features):
-    """locally_weighted=True with no supervision raises a clear ValueError (before any heavy import)."""
+    """locally_weighted=True with no supervision raises a clear ValueError (before any training)."""
     X, _meta = synthetic_features
     with pytest.raises(ValueError, match="requires supervision"):
         cluster_matrix(X, n_clusters=3, locally_weighted=True)
 
 
+@pytest.mark.lmnn
 def test_cluster_lmnn_supervision_length_mismatch_raises(synthetic_features):
     """Misaligned supervision length is caught before the LMNN trainer is imported."""
     X, _meta = synthetic_features

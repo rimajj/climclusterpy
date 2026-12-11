@@ -49,8 +49,8 @@ jobs:
     outputs:
       pythons: ${{ steps.versions.outputs.pythons }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       # pinned: a new ruff release must not turn main red unannounced
@@ -76,8 +76,8 @@ jobs:
       matrix:
         python: ${{ fromJSON(needs.lint.outputs.pythons) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -98,8 +98,8 @@ jobs:
       matrix:
         python: ${{ fromJSON(needs.lint.outputs.pythons) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -123,8 +123,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install -c packaging/constraints-min.txt -e .
@@ -136,8 +136,8 @@ jobs:
     needs: [test-minimal, test-full]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install 'build>=1.0,<2' 'twine>=5.0,<7'
@@ -155,7 +155,7 @@ jobs:
           (cd /tmp && /tmp/wheel-env/bin/python "$GITHUB_WORKSPACE/scripts/check_bare_core.py")
           CCP_BARE_CORE=1 /tmp/wheel-env/bin/python -m pytest -p no:cacheprovider \
             -m "not lmnn and not geo and not viz and not roundtrip" -o addopts="" -q
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -172,14 +172,14 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
       - run: pip install -e '.[docs]'
       - run: sphinx-build -W --keep-going -b html docs/src public
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docs-html
           path: public/

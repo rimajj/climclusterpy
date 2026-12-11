@@ -145,6 +145,8 @@ def test_supervision_ecoregions(synthetic_data, tmp_path):
     assert sup.n_classes == 2
 
 
+# Without geopandas the missing extra is reported first (ImportError).
+@pytest.mark.geo
 def test_supervision_ecoregions_requires_registry_and_shapefile():
     with pytest.raises(ValueError, match=r"registry.*ecoregions_shapefile|ecoregions_shapefile"):
         compute_supervision("ecoregions")

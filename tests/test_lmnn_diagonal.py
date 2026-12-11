@@ -190,6 +190,7 @@ def test_removed_modes_raise_everywhere(toy, mode):
 
 
 def test_cli_explains_a_removed_mode():
+    import click
     from typer.testing import CliRunner
 
     from climclusterpy.cli import app
@@ -198,7 +199,9 @@ def test_cli_explains_a_removed_mode():
         app, ["create-clusters", "x", "-k", "3", "--locally-weighted", "--lmnn-mode", "enhanced"]
     )
     assert result.exit_code == 2
-    text = " ".join(result.output.replace("│", " ").split())
+    # typer colours its error panel when GITHUB_ACTIONS / FORCE_COLOR is set (as in CI): drop
+    # the colour codes and the panel's borders and line breaks before matching.
+    text = " ".join(click.unstyle(result.output).replace("│", " ").split())
     assert "removed in climclusterpy 0.6.0" in text
 
 

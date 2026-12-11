@@ -274,6 +274,8 @@ class TestPartialCoverageIsRefused:
                 output_dir=str(tmp_path / "r"),
             )
 
+    # Without geopandas the missing extra is reported first (ImportError).
+    @pytest.mark.geo
     def test_ecoregions_without_a_shapefile_says_so(self, synthetic_dir, synthetic_data, tmp_path):
         with pytest.raises(ValueError, match="ecoregions_shapefile"):
             create_regions(synthetic_dir, "ecoregions", output_dir=str(tmp_path / "r"))
