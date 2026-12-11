@@ -74,7 +74,7 @@ Requires Python 3.11 or later. Create a virtual environment, then install from G
 ```bash
 python -m venv climclusterpy-env
 source climclusterpy-env/bin/activate
-pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v0.8.0"
+pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
 ```
 
 Optional features are extras in square brackets, for example
@@ -403,7 +403,7 @@ If you use `climclusterpy` in published work, please cite the software. The meta
   title   = {climclusterpy: ecologically informed clustering of climate and soil grids
              for reduced vegetation-model runs},
   url     = {https://github.com/rimajj/climclusterpy},
-  version = {0.8.0},
+  version = {1.0.0},
   year    = {2026},
 }
 ```

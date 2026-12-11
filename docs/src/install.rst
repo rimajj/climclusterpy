@@ -21,7 +21,7 @@ Then install the package from its GitHub repository:
 
 .. code-block:: console
 
-   $ pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v0.8.0"
+   $ pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
 
 pip downloads the code from GitHub, so ``github.com`` must be reachable from your computer.
 
@@ -43,7 +43,7 @@ distances:
 
 .. code-block:: console
 
-   $ pip install "climclusterpy-base[lmnn] @ git+https://github.com/rimajj/climclusterpy@v0.8.0"
+   $ pip install "climclusterpy-base[lmnn] @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
 
 Several extras are separated by commas, for example ``[lmnn,ecoregions]``. ``[all]`` installs
 all of them.
@@ -84,7 +84,7 @@ build. Install these two from conda-forge first, then the package:
 .. code-block:: console
 
    $ conda install -c conda-forge cartopy geopandas
-   $ pip install "climclusterpy-base[lmnn,spei] @ git+https://github.com/rimajj/climclusterpy@v0.8.0"
+   $ pip install "climclusterpy-base[lmnn,spei] @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
 
 To choose a CPU-only or a specific CUDA build of PyTorch, install PyTorch from its own index
 first, then the package:
@@ -92,7 +92,7 @@ first, then the package:
 .. code-block:: console
 
    $ pip install torch --index-url https://download.pytorch.org/whl/cpu
-   $ pip install "climclusterpy-base[lmnn] @ git+https://github.com/rimajj/climclusterpy@v0.8.0"
+   $ pip install "climclusterpy-base[lmnn] @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
 
 The learned distance is trained on a GPU when PyTorch finds one, and on the CPU otherwise.
 

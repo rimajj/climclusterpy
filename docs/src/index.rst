@@ -26,7 +26,7 @@ Install
 
    $ python -m venv climclusterpy-env
    $ source climclusterpy-env/bin/activate
-   $ pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v0.8.0"
+   $ pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
 
 :doc:`install` explains the optional features and what to do if the install fails.
 

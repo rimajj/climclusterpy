@@ -33,7 +33,7 @@ on a minimal install.
 
 # Single source of truth for the version. pyproject.toml reads this literal via
 # [tool.setuptools.dynamic] version = {attr = "climclusterpy.__version__"}.
-__version__ = "0.8.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "ArtificialGrid",

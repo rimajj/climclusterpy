@@ -13,7 +13,7 @@ authors:
   - family-names: Priesner
     given-names: Jamir
     email: jamir.priesner@pik-potsdam.de
-version: 0.8.0
+version: 1.0.0
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/rimajj/climclusterpy"

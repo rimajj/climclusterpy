@@ -4,6 +4,19 @@ All notable changes to `climclusterpy` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-11
+
+First published version: the version described in the paper on climclusterpy (Priesner et al., in
+preparation for Geoscientific Model Development), whose results are reproduced by the defaults of
+this version. Package behaviour and results are the same as in 0.8.0.
+
+### Changed
+
+- Continuous integration on GitHub Actions passes in every job; the actions run on Node 24.
+- Tests that need PyTorch or geopandas are marked `lmnn` / `geo`, so the bare-core test run
+  skips them; a CLI test ignores terminal colour codes.
+- The minimum-versions constraints file pins `dask` without the `[array]` extra.
+
 ## [0.8.0] - 2026-12-11
 
 ### Results change
