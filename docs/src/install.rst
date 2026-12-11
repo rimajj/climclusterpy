@@ -17,13 +17,14 @@ other projects:
 On Windows, the second command is ``climclusterpy-env\Scripts\activate``. A conda
 environment works too.
 
-Then install the package from its GitHub repository:
+Then install the package from PyPI:
 
 .. code-block:: console
 
-   $ pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
+   $ pip install climclusterpy-base
 
-pip downloads the code from GitHub, so ``github.com`` must be reachable from your computer.
+To install the newest code from GitHub instead of a released version, use
+``pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy"``.
 
 Check that it worked:
 
@@ -43,10 +44,11 @@ distances:
 
 .. code-block:: console
 
-   $ pip install "climclusterpy-base[lmnn] @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
+   $ pip install "climclusterpy-base[lmnn]"
 
 Several extras are separated by commas, for example ``[lmnn,ecoregions]``. ``[all]`` installs
-all of them.
+all of them. ``pip install climclusterpy`` is the same as
+``pip install "climclusterpy-base[lmnn,ecoregions,viz]"``.
 
 .. list-table::
    :header-rows: 1
@@ -84,7 +86,7 @@ build. Install these two from conda-forge first, then the package:
 .. code-block:: console
 
    $ conda install -c conda-forge cartopy geopandas
-   $ pip install "climclusterpy-base[lmnn,spei] @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
+   $ pip install "climclusterpy-base[lmnn,spei]"
 
 To choose a CPU-only or a specific CUDA build of PyTorch, install PyTorch from its own index
 first, then the package:
@@ -92,7 +94,7 @@ first, then the package:
 .. code-block:: console
 
    $ pip install torch --index-url https://download.pytorch.org/whl/cpu
-   $ pip install "climclusterpy-base[lmnn] @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
+   $ pip install "climclusterpy-base[lmnn]"
 
 The learned distance is trained on a GPU when PyTorch finds one, and on the CPU otherwise.
 

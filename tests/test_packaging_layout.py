@@ -69,13 +69,13 @@ INSTALL_PAGES = ["README.md", "docs/src/index.rst", "docs/src/install.rst"]
 
 @pytest.mark.parametrize("page", INSTALL_PAGES)
 def test_install_commands_name_the_current_release(page):
-    # The documentation installs a tagged release from GitHub. At a release the tag in these
-    # commands must move with the version, or the pages describe one version and install
-    # another.
+    # The documentation installs the released package from PyPI. A command that installs from
+    # GitHub either takes the newest code (no tag) or must name the current release tag, or the
+    # pages describe one version and install another.
     text = (ROOT / page).read_text(encoding="utf-8")
+    assert "pip install climclusterpy-base" in text, f"{page} has no PyPI install command"
     tags = re.findall(r"git\+https://github\.com/rimajj/climclusterpy@(v[\w.]+)", text)
-    assert tags, f"{page} has no install command"
-    assert set(tags) == {f"v{climclusterpy.__version__}"}
+    assert set(tags) <= {f"v{climclusterpy.__version__}"}
     assert "gitlab.pik-potsdam.de" not in text
 
 

@@ -2,6 +2,7 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/rimajj/climclusterpy/main/docs/src/_static/logo-wordmark.svg" alt="climclusterpy" width="420"></p>
 
+[![PyPI](https://img.shields.io/pypi/v/climclusterpy-base.svg)](https://pypi.org/project/climclusterpy-base/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/rimajj/climclusterpy/blob/main/LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
@@ -69,16 +70,17 @@ clusters = create_clusters(
 
 ## Installation
 
-Requires Python 3.11 or later. Create a virtual environment, then install from GitHub:
+Requires Python 3.11 or later. Create a virtual environment, then install from PyPI:
 
 ```bash
 python -m venv climclusterpy-env
 source climclusterpy-env/bin/activate
-pip install "climclusterpy-base @ git+https://github.com/rimajj/climclusterpy@v1.0.0"
+pip install climclusterpy-base
 ```
 
 Optional features are extras in square brackets, for example
-`"climclusterpy-base[lmnn] @ git+https://..."`:
+`pip install "climclusterpy-base[lmnn]"`; `pip install climclusterpy` installs the package
+with PyTorch, GeoPandas and Cartopy:
 
 | Extra | Installs | Install it when you want to |
 |---|---|---|

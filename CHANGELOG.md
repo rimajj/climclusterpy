@@ -4,6 +4,15 @@ All notable changes to `climclusterpy` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The installation guide installs from PyPI (`pip install climclusterpy-base`, or
+  `pip install climclusterpy` with PyTorch, GeoPandas and Cartopy).
+- A workflow publishes both distributions to PyPI when a GitHub release is published, built
+  from the release tag (PyPI trusted publishing, no stored token).
+
 ## [1.0.0] - 2026-12-11
 
 First published version: the version described in the paper on climclusterpy (Priesner et al., in
