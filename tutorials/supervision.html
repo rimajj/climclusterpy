@@ -1,0 +1,505 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial 3: make the classes for a learned distance yourself &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tutorial 4: rebuild the full grid after the model run" href="reconstruction.html" />
+    <link rel="prev" title="Tutorial 2: cluster with a learned distance" href="lmnn_clustering.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-to guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/cell_selection.html">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/supervision.html">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Background</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/methods.html">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Tutorial 3: make the classes for a learned distance yourself</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/rimajj/climclusterpy/blob/main/docs/src/tutorials/supervision.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tutorial-3-make-the-classes-for-a-learned-distance-yourself">
+<h1>Tutorial 3: make the classes for a learned distance yourself<a class="headerlink" href="#tutorial-3-make-the-classes-for-a-learned-distance-yourself" title="Link to this heading"></a></h1>
+<p>In <a class="reference internal" href="lmnn_clustering.html"><span class="doc">Tutorial 2: cluster with a learned distance</span></a>, <code class="docutils literal notranslate"><span class="pre">create_clusters</span></code> made the classes that guide the learned
+distance by itself. In this tutorial you make them with
+<a class="reference internal" href="../reference/api.html#climclusterpy.compute_supervision" title="climclusterpy.compute_supervision"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_supervision()</span></code></a>, so that you can look at them, save them and reuse
+them. You will learn how to:</p>
+<ul class="simple">
+<li><p>compute the Köppen–Geiger climate zone of every cell;</p></li>
+<li><p>group cells by the output of an earlier model run.</p></li>
+</ul>
+<p>You need the basic install (<a class="reference internal" href="../install.html"><span class="doc">Install climclusterpy</span></a>); this tutorial trains no distance. The steps
+are the <a class="reference internal" href="#tutorial3-script"><span class="std std-ref">whole script</span></a>, split into parts.</p>
+<ol class="arabic simple">
+<li><p>Write the example input and read it.</p></li>
+<li><p>Compute the climate zones.</p></li>
+<li><p>Group the cells by model output.</p></li>
+</ol>
+<section id="step-1-write-the-example-input-and-read-it">
+<h2>Step 1: write the example input and read it<a class="headerlink" href="#step-1-write-the-example-input-and-read-it" title="Link to this heading"></a></h2>
+<p>As in <a class="reference internal" href="euclidean_clustering.html"><span class="doc">Tutorial 1: choose the features and cluster the cells yourself</span></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">load_climate_and_soil_data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_trait_features_df</span><span class="p">,</span> <span class="n">summarize_climate_features</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.supervision</span><span class="w"> </span><span class="kn">import</span> <span class="n">KG_LABELS</span>
+
+<span class="n">example</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">write_example_inputs</span><span class="p">(</span><span class="s2">"tutorial_output/input"</span><span class="p">)</span>
+<span class="n">datasets</span><span class="p">,</span> <span class="n">registry</span> <span class="o">=</span> <span class="n">load_climate_and_soil_data</span><span class="p">(</span><span class="n">DataPaths</span><span class="p">(</span><span class="o">**</span><span class="n">example</span><span class="o">.</span><span class="n">paths</span><span class="p">))</span>
+
+</pre></div>
+</div>
+</section>
+<section id="step-2-compute-the-climate-zones">
+<h2>Step 2: compute the climate zones<a class="headerlink" href="#step-2-compute-the-climate-zones" title="Link to this heading"></a></h2>
+<p>The Köppen–Geiger classification assigns a climate zone from the 12 monthly mean
+temperatures (°C) and precipitation sums (mm per month) of a cell, for example <code class="docutils literal notranslate"><span class="pre">Cfa</span></code>
+(temperate, no dry season, hot summer) or <code class="docutils literal notranslate"><span class="pre">BSk</span></code> (cold steppe). The package follows the rules
+of Peel et al. (2007), the definition that the maps of Beck et al. (2018, 2023) use.
+<a class="reference internal" href="../reference/features.html#climclusterpy.features.summarize_climate_features" title="climclusterpy.features.summarize_climate_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">summarize_climate_features()</span></code></a> computes the monthly values, and
+<code class="docutils literal notranslate"><span class="pre">compute_supervision(&quot;koppen_geiger&quot;,</span> <span class="pre">...)</span></code> the zones:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Labels 1: the Koeppen-Geiger climate zone of every cell.</span>
+<span class="n">climate</span> <span class="o">=</span> <span class="n">summarize_climate_features</span><span class="p">(</span><span class="n">datasets</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"tas"</span><span class="p">,</span> <span class="s2">"pr"</span><span class="p">])</span>
+<span class="n">zones</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">compute_supervision</span><span class="p">(</span>
+    <span class="s2">"koppen_geiger"</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">climate</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">"tutorial_output/labels"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">zones</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">KG_LABELS</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">zones.labels</span></code> is a table with <code class="docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code> and the zone as a
+number in <code class="docutils literal notranslate"><span class="pre">cluster_label</span></code>; <code class="docutils literal notranslate"><span class="pre">KG_LABELS</span></code> turns the number into the usual letter code. The
+script prints how many cells fall into each zone. The table is also saved as a CSV file in
+<code class="docutils literal notranslate"><span class="pre">tutorial_output/labels</span></code>.</p>
+<p>Versions before 0.7.0 used slightly different rules. <code class="docutils literal notranslate"><span class="pre">koppen_rules=&quot;climclusterpy-0.6&quot;</span></code>
+reproduces them (<a class="reference internal" href="../howto/supervision.html"><span class="doc">Build an LMNN supervision signal</span></a>).</p>
+</section>
+<section id="step-3-group-the-cells-by-model-output">
+<h2>Step 3: group the cells by model output<a class="headerlink" href="#step-3-group-the-cells-by-model-output" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="../reference/toplevel.html#climclusterpy.write_example_model_output" title="climclusterpy.write_example_model_output"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_example_model_output()</span></code></a> writes invented output of an earlier model
+run on the full grid: vegetation carbon and tree height.
+<a class="reference internal" href="../reference/features.html#climclusterpy.features.build_trait_features_df" title="climclusterpy.features.build_trait_features_df"><code class="xref py py-func docutils literal notranslate"><span class="pre">build_trait_features_df()</span></code></a> reads it into a table with one row per
+cell, averaged over time. <code class="docutils literal notranslate"><span class="pre">compute_supervision(&quot;output&quot;,</span> <span class="pre">...)</span></code> then groups the cells by
+these two columns into <code class="docutils literal notranslate"><span class="pre">supervision_granularity</span></code> groups:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Labels 2: groups of cells where an earlier model run simulated similar output.</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">write_example_model_output</span><span class="p">(</span><span class="s2">"tutorial_output/full_grid_model_output"</span><span class="p">)</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">build_trait_features_df</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="n">traits</span><span class="o">=</span><span class="p">[</span><span class="s2">"vegc"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">])</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">compute_supervision</span><span class="p">(</span>
+    <span class="s2">"output"</span><span class="p">,</span>
+    <span class="n">features</span><span class="o">=</span><span class="n">outputs</span><span class="p">,</span>
+    <span class="n">cell_ids</span><span class="o">=</span><span class="n">outputs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">],</span>
+    <span class="n">latitudes</span><span class="o">=</span><span class="n">outputs</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">],</span>
+    <span class="n">longitudes</span><span class="o">=</span><span class="n">outputs</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">],</span>
+    <span class="n">continuous_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"vegc"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">],</span>
+    <span class="n">supervision_granularity</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"tutorial_output/labels"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Label files:"</span><span class="p">,</span> <span class="n">zones</span><span class="o">.</span><span class="n">labels_csv</span><span class="p">,</span> <span class="n">groups</span><span class="o">.</span><span class="n">labels_csv</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-result">
+<h2>The result<a class="headerlink" href="#the-result" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cluster_label
+Cfa    34
+Cfb    12
+Dfb    11
+Csa     4
+BSk     2
+Dfa     1
+Name: count, dtype: int64
+cluster_label
+2    19
+4    18
+3    16
+1    11
+Name: count, dtype: int64
+Label files: tutorial_output/labels/koppen_geiger_labels_koppen_geiger.csv tutorial_output/labels/cluster_labels_output_4.csv
+</pre></div>
+</div>
+<p>To use the classes, pass them to <code class="docutils literal notranslate"><span class="pre">create_clusters</span></code> (this needs the <code class="docutils literal notranslate"><span class="pre">[lmnn]</span></code> extra):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clusters</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">create_clusters</span><span class="p">(</span>
+    <span class="n">climate</span><span class="o">=</span><span class="n">example</span><span class="o">.</span><span class="n">climate</span><span class="p">,</span>
+    <span class="n">static</span><span class="o">=</span><span class="n">example</span><span class="o">.</span><span class="n">static</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">locally_weighted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">supervision</span><span class="o">=</span><span class="n">zones</span><span class="p">,</span>          <span class="c1"># or groups, or the path of a saved label CSV</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"tutorial_output/clusters_by_my_labels"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-whole-script">
+<span id="tutorial3-script"></span><h2>The whole script<a class="headerlink" href="#the-whole-script" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">example_3_supervision.py</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""Tutorial 3: make the class labels for a learned distance yourself.</span>
+
+<span class="sd">Runs right after installation, with the core dependencies only::</span>
+
+<span class="sd">    python example_3_supervision.py</span>
+
+<span class="sd">It writes everything into ``./tutorial_output``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">load_climate_and_soil_data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_trait_features_df</span><span class="p">,</span> <span class="n">summarize_climate_features</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.supervision</span><span class="w"> </span><span class="kn">import</span> <span class="n">KG_LABELS</span>
+
+<span class="n">example</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">write_example_inputs</span><span class="p">(</span><span class="s2">"tutorial_output/input"</span><span class="p">)</span>
+<span class="n">datasets</span><span class="p">,</span> <span class="n">registry</span> <span class="o">=</span> <span class="n">load_climate_and_soil_data</span><span class="p">(</span><span class="n">DataPaths</span><span class="p">(</span><span class="o">**</span><span class="n">example</span><span class="o">.</span><span class="n">paths</span><span class="p">))</span>
+
+<span class="c1"># Labels 1: the Koeppen-Geiger climate zone of every cell.</span>
+<span class="n">climate</span> <span class="o">=</span> <span class="n">summarize_climate_features</span><span class="p">(</span><span class="n">datasets</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="p">[</span><span class="s2">"tas"</span><span class="p">,</span> <span class="s2">"pr"</span><span class="p">])</span>
+<span class="n">zones</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">compute_supervision</span><span class="p">(</span>
+    <span class="s2">"koppen_geiger"</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">climate</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">"tutorial_output/labels"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">zones</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">KG_LABELS</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+
+<span class="c1"># Labels 2: groups of cells where an earlier model run simulated similar output.</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">write_example_model_output</span><span class="p">(</span><span class="s2">"tutorial_output/full_grid_model_output"</span><span class="p">)</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">build_trait_features_df</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="n">traits</span><span class="o">=</span><span class="p">[</span><span class="s2">"vegc"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">])</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="n">ccp</span><span class="o">.</span><span class="n">compute_supervision</span><span class="p">(</span>
+    <span class="s2">"output"</span><span class="p">,</span>
+    <span class="n">features</span><span class="o">=</span><span class="n">outputs</span><span class="p">,</span>
+    <span class="n">cell_ids</span><span class="o">=</span><span class="n">outputs</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">],</span>
+    <span class="n">latitudes</span><span class="o">=</span><span class="n">outputs</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">],</span>
+    <span class="n">longitudes</span><span class="o">=</span><span class="n">outputs</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">],</span>
+    <span class="n">continuous_cols</span><span class="o">=</span><span class="p">[</span><span class="s2">"vegc"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">],</span>
+    <span class="n">supervision_granularity</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"tutorial_output/labels"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Label files:"</span><span class="p">,</span> <span class="n">zones</span><span class="o">.</span><span class="n">labels_csv</span><span class="p">,</span> <span class="n">groups</span><span class="o">.</span><span class="n">labels_csv</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Ecoregions from a shapefile as the third kind of class, and all options:
+<a class="reference internal" href="../howto/supervision.html"><span class="doc">Build an LMNN supervision signal</span></a>.</p></li>
+<li><p>Rebuild the full grid after the model run: <a class="reference internal" href="reconstruction.html"><span class="doc">Tutorial 4: rebuild the full grid after the model run</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lmnn_clustering.html" class="btn btn-neutral float-left" title="Tutorial 2: cluster with a learned distance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="reconstruction.html" class="btn btn-neutral float-right" title="Tutorial 4: rebuild the full grid after the model run" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

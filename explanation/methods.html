@@ -1,0 +1,1152 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methods &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fc97db16"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "displayMath": [["$$", "$$"], ["\\[", "\\]"]]}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="What a reduced grid cannot represent" href="limits.html" />
+    <link rel="prev" title="Overview" href="overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/supervision.html">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-to guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/cell_selection.html">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/supervision.html">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Background</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Background</a></li>
+      <li class="breadcrumb-item active">Methods</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/rimajj/climclusterpy/blob/main/docs/src/explanation/methods.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="methods">
+<h1>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h1>
+<p>This page describes the algorithms and data transformations that <code class="docutils literal notranslate"><span class="pre">climclusterpy</span></code>
+implements, in the order in which a run applies them. It ends with the reduced grid and the
+check that a reconstruction is correct.</p>
+<section id="data-acquisition-and-preprocessing">
+<h2>Data acquisition and preprocessing<a class="headerlink" href="#data-acquisition-and-preprocessing" title="Link to this heading"></a></h2>
+<section id="climate-and-static-field-loading">
+<h3>Climate and static-field loading<a class="headerlink" href="#climate-and-static-field-loading" title="Link to this heading"></a></h3>
+<p>The package reads NetCDF input with <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.data.loader</span></code> (the fixed LPJmL-FIT file layout)
+and <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.data.generic_input</span></code> (any named climate and static fields). Both
+share the characteristics below, and both align every field to one grid that the land mask
+or cell list defines.</p>
+<p>Chunked processing:</p>
+<p>The package loads climate datasets with Dask in chunks of configurable size (default 500 time steps):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">chunks</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="mi">500</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>Chunking allows:</p>
+<ul class="simple">
+<li><p>parallel computation across chunks,</p></li>
+<li><p>memory-efficient processing of large datasets (&gt;10 GB) and</p></li>
+<li><p>lazy evaluation of array operations.</p></li>
+</ul>
+<p>Memory optimization:</p>
+<p>The package converts all float64 data variables to float32:</p>
+<div class="math notranslate nohighlight">
+\[\text{Memory}_{\text{optimized}} = 0.5 \times \text{Memory}_{\text{original}}\]</div>
+<p>This conversion keeps 7 significant digits, which is enough for climate data, and halves memory consumption.</p>
+<p>Coordinate standardization:</p>
+<p>The package processes latitude and longitude coordinates in three steps:</p>
+<ol class="arabic simple">
+<li><p>It renames them to the standard names <code class="docutils literal notranslate"><span class="pre">latitude</span></code> and <code class="docutils literal notranslate"><span class="pre">longitude</span></code>.</p></li>
+<li><p>It rounds them to 5 decimal places (<span class="math notranslate nohighlight">\(10^{-5}\)</span> degrees ≈ 1.1 m spatial resolution).</p></li>
+<li><p>It validates grid compatibility across datasets.</p></li>
+</ol>
+<p>The two input routes find variables differently.</p>
+<p>The LPJmL-FIT layout (<a class="reference internal" href="../reference/toplevel.html#climclusterpy.data.DataPaths" title="climclusterpy.data.DataPaths"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataPaths</span></code></a>) looks for each of its fixed
+fields in the file under these names, ignoring case. A file with a single data variable is
+used whatever the variable is called, unless its name is that of another field (two paths may
+be swapped), which is an error:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>precipitation: tpr, pr, precip, precipitation_flux, tp
+temperature: TMean, tmean, tas, t2m, temp
+short-wave radiation: SWR, rsds, SWdown, swdown
+long-wave radiation: LWR, rlds, LWdown, lwdown
+humidity: hurs, rh, humidity, relative_humidity
+soil code: soiltexture, soil_tex, soilcode
+soil depth: soildepth, soild, depth, soil_depth_m
+</pre></div>
+</div>
+<p>With the generic input (<code class="docutils literal notranslate"><span class="pre">climate=</span></code>) every field is read under the name you give it
+(or <code class="docutils literal notranslate"><span class="pre">ClimateField(path,</span> <span class="pre">variable=...)</span></code>). A climate field is recognised as one of the five
+variables the package has a recipe for when one of the names below is its whole name, or a
+whole part of it between underscores, dots, dashes or spaces (<code class="docutils literal notranslate"><span class="pre">pr</span></code> in <code class="docutils literal notranslate"><span class="pre">pr_daily</span></code>),
+ignoring case. The key, the variable’s name and its name in the file are all tried. A name
+that only contains the letters (<code class="docutils literal notranslate"><span class="pre">pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">tasmax</span></code>) does not match. Two fields that
+claim the same role equally are an error. Any other field is summarised generically.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tas: tas, temperature, temp, t2m, tmean
+pr: pr, precip, precipitation, prec, tp, tpr
+rsds: rsds, short_wave, shortwave, rsd, swdown, swr
+rlds: rlds, long_wave, longwave, rld, lwdown, lwr
+hurs: hurs, humid, rh, relative_humidity
+</pre></div>
+</div>
+<p>Grid compatibility validation:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">climclusterpy.data.coords.check_grid_compatibility()</span></code> function checks spatial alignment:</p>
+<div class="math notranslate nohighlight">
+\[\forall i,j: |\text{lat}^A_i - \text{lat}^B_i| &lt; \epsilon \land |\text{lon}^A_j - \text{lon}^B_j| &lt; \epsilon\]</div>
+<p>where <span class="math notranslate nohighlight">\(\epsilon = 10^{-5}\)</span> degrees, i.e. the coordinates must be identical after rounding
+to 5 decimals. A climate input that is not on the grid of the land mask (or cell list, or
+first field) raises an error and is not regridded, so regrid it before loading. Static fields
+can sit on a slightly different grid, and the package then maps them onto the reference grid
+by nearest neighbour and warns.</p>
+</section>
+<section id="data-registry">
+<h3>Data registry<a class="headerlink" href="#data-registry" title="Link to this heading"></a></h3>
+<p>The <a class="reference internal" href="../reference/toplevel.html#climclusterpy.data.DataRegistry" title="climclusterpy.data.DataRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">climclusterpy.data.DataRegistry</span></code></a> manages spatial grids and identifies valid cells.</p>
+<p>Valid cell identification:</p>
+<p>A boolean mask <span class="math notranslate nohighlight">\(\mathbf{M} \in \{0,1\}^{n_{\text{lat}} \times n_{\text{lon}}}\)</span> identifies valid cells.
+It is built from whatever defines the model’s cells: a land-mask file (non-zero and not
+missing), a list of cell coordinates, or, with neither, every cell where all fields have data.
+For the LPJmL-FIT file layout the mask is the soil code:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M_{ij} = \begin{cases}
+1 &amp; \text{if soil\_code}_{ij} \neq \text{sentinel} \land \neg \text{isnan}(\text{soil\_code}_{ij}) \\
+0 &amp; \text{otherwise}
+\end{cases}\end{split}\]</div>
+<p>The package detects missing values in a mask file or soil code in this order:</p>
+<ol class="arabic simple">
+<li><p>NetCDF encoding attributes (<code class="docutils literal notranslate"><span class="pre">_FillValue</span></code>, <code class="docutils literal notranslate"><span class="pre">missing_value</span></code>)</p></li>
+<li><p>Common integer sentinels, when neither attribute is set: <span class="math notranslate nohighlight">\(-9999, -999, 9999, -32768, -10^6\)</span></p></li>
+<li><p>NaN values in floating-point arrays</p></li>
+</ol>
+<p>Flattening operation:</p>
+<p>The <a class="reference internal" href="../reference/toplevel.html#climclusterpy.data.DataRegistry.flatten_on_valid" title="climclusterpy.data.DataRegistry.flatten_on_valid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">climclusterpy.data.DataRegistry.flatten_on_valid()</span></code></a> method projects multi-dimensional arrays onto the 1D valid cell space:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{X}_{\text{flat}} = \text{extract}(\mathbf{X}_{\text{grid}}, \mathbf{M}) \in \mathbb{R}^{n_{\text{valid}} \times n_{\text{time}}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(n_{\text{valid}} = \sum_{i,j} M_{ij}\)</span>.</p>
+<p>This operation reduces memory by dropping invalid cells (ocean, missing data), speeds up
+computation by working on contiguous arrays, and keeps the spatial correspondence through the
+registry’s ID mapping.</p>
+</section>
+</section>
+<section id="koppengeiger-classes">
+<h2>Köppen–Geiger classes<a class="headerlink" href="#koppengeiger-classes" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="../reference/supervision.html#climclusterpy.supervision.classify_koppen_from_features" title="climclusterpy.supervision.classify_koppen_from_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.supervision.classify_koppen_from_features()</span></code></a> assigns each cell one of the
+30 Köppen–Geiger classes from its monthly climatology (12 monthly mean temperatures in °C and
+12 monthly precipitation totals in mm, averaged over the whole record that was given). Since
+0.7.0 the rules are those of Peel et al. (2007, Table 1), which Beck et al. (2018, 2023) use
+unchanged for the current standard maps. With MAT the annual mean temperature, MAP the annual
+precipitation, <span class="math notranslate nohighlight">\(T_\text{hot}\)</span> / <span class="math notranslate nohighlight">\(T_\text{cold}\)</span> the warmest / coldest month,
+<span class="math notranslate nohighlight">\(T_\text{mon10}\)</span> the number of months above 10 °C, <span class="math notranslate nohighlight">\(P_\text{dry}\)</span> the driest
+month, and <span class="math notranslate nohighlight">\(P_\text{sdry}\)</span>, <span class="math notranslate nohighlight">\(P_\text{swet}\)</span>, <span class="math notranslate nohighlight">\(P_\text{wdry}\)</span>,
+<span class="math notranslate nohighlight">\(P_\text{wwet}\)</span> the driest and wettest month of summer and winter:</p>
+<ul class="simple">
+<li><p><strong>B</strong> (arid) takes precedence over every other class: B if MAP &lt; 10 <span class="math notranslate nohighlight">\(P_\text{th}\)</span>,
+BW if MAP &lt; 5 <span class="math notranslate nohighlight">\(P_\text{th}\)</span>, otherwise BS; h if MAT ≥ 18 °C, otherwise k.
+<span class="math notranslate nohighlight">\(P_\text{th}\)</span> = 2 MAT if more than 70 % of MAP falls in winter, 2 MAT + 28 if more
+than 70 % falls in summer, otherwise 2 MAT + 14.</p></li>
+<li><p><strong>A</strong>: <span class="math notranslate nohighlight">\(T_\text{cold}\)</span> ≥ 18 °C. f if <span class="math notranslate nohighlight">\(P_\text{dry}\)</span> ≥ 60 mm; m if not f and
+<span class="math notranslate nohighlight">\(P_\text{dry}\)</span> ≥ 100 − MAP/25; w otherwise.</p></li>
+<li><p><strong>C</strong>: <span class="math notranslate nohighlight">\(T_\text{hot}\)</span> &gt; 10 °C and 0 °C &lt; <span class="math notranslate nohighlight">\(T_\text{cold}\)</span> &lt; 18 °C. <strong>D</strong>:
+<span class="math notranslate nohighlight">\(T_\text{hot}\)</span> &gt; 10 °C and <span class="math notranslate nohighlight">\(T_\text{cold}\)</span> ≤ 0 °C (<code class="docutils literal notranslate"><span class="pre">cold_threshold</span></code> moves
+this boundary, e.g. to −3 °C). <strong>E</strong>: <span class="math notranslate nohighlight">\(T_\text{hot}\)</span> ≤ 10 °C; ET if
+<span class="math notranslate nohighlight">\(T_\text{hot}\)</span> &gt; 0 °C, EF otherwise.</p></li>
+<li><p>Second letter of C and D: s if <span class="math notranslate nohighlight">\(P_\text{sdry}\)</span> &lt; 40 mm and
+<span class="math notranslate nohighlight">\(P_\text{sdry}\)</span> &lt; <span class="math notranslate nohighlight">\(P_\text{wwet}\)</span>/3; w if
+<span class="math notranslate nohighlight">\(P_\text{wdry}\)</span> &lt; <span class="math notranslate nohighlight">\(P_\text{swet}\)</span>/10; f otherwise. When both s and w hold,
+s if more precipitation falls in winter than in summer, otherwise w (Beck et al. 2018).</p></li>
+<li><p>Third letter: a if <span class="math notranslate nohighlight">\(T_\text{hot}\)</span> ≥ 22 °C; b if not a and
+<span class="math notranslate nohighlight">\(T_\text{mon10}\)</span> ≥ 4; for D, d if neither a nor b and <span class="math notranslate nohighlight">\(T_\text{cold}\)</span> &lt; −38 °C;
+c otherwise.</p></li>
+<li><p>Summer and winter are the warmer and the colder of the half-years April–September and
+October–March, decided for each cell from its own temperatures.</p></li>
+</ul>
+<p>A cell with missing monthly values is left out of the labels; a single missing month is
+classified from the other eleven.</p>
+<p><code class="docutils literal notranslate"><span class="pre">koppen_rules=&quot;climclusterpy-0.6&quot;</span></code> (in <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a>,
+<a class="reference internal" href="../reference/api.html#climclusterpy.create_regions" title="climclusterpy.create_regions"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_regions()</span></code></a> and <a class="reference internal" href="../reference/api.html#climclusterpy.compute_supervision" title="climclusterpy.compute_supervision"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_supervision()</span></code></a>)
+reproduces the rules of 0.6 and earlier. They differ from Peel et al. in six points: the dry
+summer and dry winter of C compare the driest month with MAP/3 and MAP/10 instead of with the
+wettest month of the other half-year; D used 30 mm and its own dry-season tests; when s and w
+both held, C became w and D became s; E was assigned over B, so a cold arid cell became
+tundra; d overrode a and b; summer was April–September in the northern and October–March in
+the southern hemisphere; and a cell whose warmest month was exactly 10.0 °C got no class. On
+the global half-degree grid (67,420 cells, GSWP3-W5E5 1901–2019) the two rule sets give
+another class for 1,414 cells (2.1 %), another main class for 201.</p>
+</section>
+<section id="ecoregion-assignment">
+<h2>Ecoregion assignment<a class="headerlink" href="#ecoregion-assignment" title="Link to this heading"></a></h2>
+<p>The <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.supervision.ecoregions</span></code> module assigns grid cells to ecological regions through spatial intersection.</p>
+<p>Spatial join algorithm:</p>
+<p>Given:</p>
+<ul class="simple">
+<li><p>Ecoregion polygons <span class="math notranslate nohighlight">\(\{P_1, P_2, \ldots, P_K\}\)</span> with identifiers <span class="math notranslate nohighlight">\(\{e_1, e_2, \ldots, e_K\}\)</span></p></li>
+<li><p>Grid cell points <span class="math notranslate nohighlight">\(\{\mathbf{p}_1, \mathbf{p}_2, \ldots, \mathbf{p}_n\}\)</span> where <span class="math notranslate nohighlight">\(\mathbf{p}_i = (\text{lat}_i, \text{lon}_i)\)</span></p></li>
+</ul>
+<p>The assignment function is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\text{ecoregion}(\mathbf{p}_i) = \begin{cases}
+e_k &amp; \text{if } \mathbf{p}_i \cap P_k \neq \emptyset \\
+e_{\text{nearest}(i)} &amp; \text{otherwise, if within 2,000 km}
+\end{cases}\end{split}\]</div>
+<p>A cell whose centre lies in no polygon (on the global half-degree grid 9 % of the land cells,
+mostly on coasts and islands) takes the nearest polygon, chosen in degrees; the great-circle
+distance to it was 10 km in the median and at most 1,437 km. A cell farther than
+<code class="docutils literal notranslate"><span class="pre">max_nearest_km</span></code> (default 2,000 km) raises, because it means the shapefile does not cover the
+grid. A shapefile without a coordinate system whose coordinates are not longitudes and
+latitudes raises as well. Ecoregions with fewer cells than <code class="docutils literal notranslate"><span class="pre">ecoregion_min_cells</span></code> are then
+merged into the nearest larger one of the same biome and realm (see
+<a class="reference internal" href="../reference/supervision.html#climclusterpy.supervision.merge_small_ecoregions" title="climclusterpy.supervision.merge_small_ecoregions"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.supervision.merge_small_ecoregions()</span></code></a>).</p>
+<p>Coordinate normalization:</p>
+<p>Longitude coordinates are normalized to <span class="math notranslate nohighlight">\([-180, 180)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\text{lon}_{\text{norm}} = ((\text{lon} + 180) \mod 360) - 180\]</div>
+<p>This matches the convention of standard ecoregion shapefiles (e.g., Ecoregions2017 from Dinerstein et al., 2017).</p>
+<p>Implementation:</p>
+<p>The <a class="reference internal" href="../reference/supervision.html#climclusterpy.supervision.assign_cells_to_ecoregions" title="climclusterpy.supervision.assign_cells_to_ecoregions"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.supervision.assign_cells_to_ecoregions()</span></code></a> function uses a vectorized GeoPandas spatial join:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matched</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">sjoin</span><span class="p">(</span>
+    <span class="n">points_gdf</span><span class="p">,</span>
+    <span class="n">ecoregions_gdf</span><span class="p">,</span>
+    <span class="n">how</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span>
+    <span class="n">predicate</span><span class="o">=</span><span class="s1">'intersects'</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">intersects</span></code> predicate (rather than <code class="docutils literal notranslate"><span class="pre">within</span></code>) includes cells that lie exactly on polygon boundaries, which maximizes spatial coverage.</p>
+</section>
+<section id="ecological-feature-summarization">
+<h2>Ecological feature summarization<a class="headerlink" href="#ecological-feature-summarization" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="../reference/features.html#module-climclusterpy.features" title="climclusterpy.features"><code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.features</span></code></a> module turns climate time series into interpretable ecological summary statistics. <a class="reference internal" href="../howto/features.html"><span class="doc">Choose the features</span></a> lists the columns that <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a> builds and explains how to choose them. <code class="docutils literal notranslate"><span class="pre">create_clusters</span></code> does not apply the ecology diagnostics and the block PCA below; they are building blocks.</p>
+<section id="temperature-features">
+<h3>Temperature features<a class="headerlink" href="#temperature-features" title="Link to this heading"></a></h3>
+<p>For temperature time series <span class="math notranslate nohighlight">\(\{T_1, T_2, \ldots, T_{n_t}\}\)</span>, <code class="docutils literal notranslate"><span class="pre">climclusterpy.features.climate._summarize_temperature()</span></code> computes the following statistics:</p>
+<p>Annual mean:</p>
+<div class="math notranslate nohighlight">
+\[\mu_T = \frac{1}{n_t} \sum_{t=1}^{n_t} T_t\]</div>
+<p>Annual standard deviation:</p>
+<div class="math notranslate nohighlight">
+\[\sigma_T = \sqrt{\frac{1}{n_t} \sum_{t=1}^{n_t} (T_t - \mu_T)^2}\]</div>
+<p>Annual range:</p>
+<div class="math notranslate nohighlight">
+\[R_T = \max_t(T_t) - \min_t(T_t)\]</div>
+<p>Seasonality:</p>
+<p>The monthly climatology averages each calendar month across all years:</p>
+<div class="math notranslate nohighlight">
+\[\bar{T}_m = \frac{1}{n_y} \sum_{y=1}^{n_y} T_{y,m} \quad \text{for } m \in \{1, 2, \ldots, 12\}\]</div>
+<p>Seasonality is the standard deviation of the monthly means:</p>
+<div class="math notranslate nohighlight">
+\[S_T = \sqrt{\frac{1}{12} \sum_{m=1}^{12} (\bar{T}_m - \mu_T)^2}\]</div>
+<p>It measures the amplitude of seasonal temperature variation.</p>
+</section>
+<section id="precipitation-features">
+<h3>Precipitation features<a class="headerlink" href="#precipitation-features" title="Link to this heading"></a></h3>
+<p>For precipitation time series <span class="math notranslate nohighlight">\(\{P_1, P_2, \ldots, P_{n_t}\}\)</span>, <code class="docutils literal notranslate"><span class="pre">climclusterpy.features.climate._summarize_precipitation()</span></code> computes:</p>
+<p>Annual mean:</p>
+<div class="math notranslate nohighlight">
+\[\mu_P = \frac{1}{n_t} \sum_{t=1}^{n_t} P_t\]</div>
+<p>Coefficient of variation:</p>
+<div class="math notranslate nohighlight">
+\[\text{CV}_P = \frac{\sigma_P}{\mu_P}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\sigma_P\)</span> is the temporal standard deviation. CV measures relative precipitation variability.</p>
+<p>Wet-Day frequency:</p>
+<div class="math notranslate nohighlight">
+\[f_{\text{wet}} = \frac{1}{n_t} \sum_{t=1}^{n_t} \mathbb{1}(P_t &gt; \theta)\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta = 1\)</span> mm is the wet-day threshold and <span class="math notranslate nohighlight">\(\mathbb{1}(\cdot)\)</span> is the indicator function.</p>
+<p>Maximum monthly precipitation:</p>
+<div class="math notranslate nohighlight">
+\[P_{\max} = \max_{t \in \{1, \ldots, n_t\}} P_t\]</div>
+<p>It captures extreme precipitation events.</p>
+</section>
+<section id="radiation-features">
+<h3>Radiation features<a class="headerlink" href="#radiation-features" title="Link to this heading"></a></h3>
+<p>For shortwave (<span class="math notranslate nohighlight">\(R_s\)</span>) and longwave (<span class="math notranslate nohighlight">\(R_l\)</span>) radiation, <code class="docutils literal notranslate"><span class="pre">climclusterpy.features.climate._summarize_radiation()</span></code> computes:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align}
+\mu_R &amp;= \frac{1}{n_t} \sum_{t=1}^{n_t} R_t \quad \text{(annual mean)} \\
+\sigma_R &amp;= \sqrt{\frac{1}{n_t} \sum_{t=1}^{n_t} (R_t - \mu_R)^2} \quad \text{(annual std)} \\
+A_R &amp;= \max_t(R_t) - \min_t(R_t) \quad \text{(seasonal amplitude)}
+\end{align}\end{split}\]</div>
+</section>
+<section id="humidity-features">
+<h3>Humidity features<a class="headerlink" href="#humidity-features" title="Link to this heading"></a></h3>
+<p>For relative humidity <span class="math notranslate nohighlight">\(\{H_1, H_2, \ldots, H_{n_t}\}\)</span>, <code class="docutils literal notranslate"><span class="pre">climclusterpy.features.climate._summarize_humidity()</span></code> computes:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align}
+\mu_H &amp;= \frac{1}{n_t} \sum_{t=1}^{n_t} H_t \quad \text{(annual mean)} \\
+\sigma_H &amp;= \sqrt{\frac{1}{n_t} \sum_{t=1}^{n_t} (H_t - \mu_H)^2} \quad \text{(annual std)} \\
+H_{\min} &amp;= \min_t(H_t) \quad \text{(dry-season minimum)}
+\end{align}\end{split}\]</div>
+</section>
+<section id="spei-features">
+<h3>SPEI features<a class="headerlink" href="#spei-features" title="Link to this heading"></a></h3>
+<p>Only when <code class="docutils literal notranslate"><span class="pre">&quot;spei&quot;</span></code> is requested (needs <code class="docutils literal notranslate"><span class="pre">pyet</span></code>). Potential evapotranspiration follows
+Priestley–Taylor (<code class="docutils literal notranslate"><span class="pre">pyet</span></code>) from mean temperature, net radiation taken as 0.77 times the
+short-wave radiation, relative humidity if present, and elevation 0; for monthly input it is
+multiplied by the days of each month. The water balance P − PET is summed per calendar month
+and over moving windows of 3, 6 and 12 months. For each cell and window <strong>one</strong> gamma
+distribution (location 0) is fitted to all window sums of the record, over every calendar
+month together, after shifting the series by its minimum plus 0.01 when the minimum is 0 or
+below; each sum is mapped to a standard normal value through the fitted CDF (clipped to
+[0.001, 0.999]). The features are the time mean and standard deviation of that series,
+<code class="docutils literal notranslate"><span class="pre">spei_&lt;k&gt;_mean</span></code> and <code class="docutils literal notranslate"><span class="pre">spei_&lt;k&gt;_std</span></code>. This differs from the usual SPEI (a log-logistic
+fit per calendar month). Since each cell is standardized on its own record, the means are
+near 0 and the standard deviations near 1 in every cell: the features describe the shape of
+a cell’s water-balance distribution, not how dry the cell is.</p>
+</section>
+<section id="static-field-features">
+<h3>Static-field features<a class="headerlink" href="#static-field-features" title="Link to this heading"></a></h3>
+<p>Every static field (soil, elevation, land cover, …) is declared <code class="docutils literal notranslate"><span class="pre">&quot;continuous&quot;</span></code> (kept as one
+numeric feature) or <code class="docutils literal notranslate"><span class="pre">&quot;categorical&quot;</span></code> (an integer class code, one-hot encoded so all classes
+are equally far apart). For the LPJmL-FIT layout,
+<a class="reference internal" href="../reference/features.html#climclusterpy.features.summarize_soil_features" title="climclusterpy.features.summarize_soil_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.summarize_soil_features()</span></code></a> extracts the soil depth as a continuous
+feature and the soil code as a categorical one.</p>
+<p>For a static field with a time dimension, the first time step is used, under the assumption of temporal invariance.</p>
+</section>
+<section id="koppengeiger-diagnostic-scalar-features">
+<h3>Köppen–Geiger diagnostic scalar features<a class="headerlink" href="#koppengeiger-diagnostic-scalar-features" title="Link to this heading"></a></h3>
+<p>Eight continuous KG-diagnostic scalar features are computed directly from the monthly climatologies and latitude by <a class="reference internal" href="../reference/features.html#climclusterpy.features.compute_kg_diagnostic_features" title="climclusterpy.features.compute_kg_diagnostic_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.compute_kg_diagnostic_features()</span></code></a>, capturing the core rule quantities used by Köppen–Geiger classification:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">kg_diag_T_cold</span></code>, <code class="docutils literal notranslate"><span class="pre">kg_diag_T_warm</span></code>: Coldest and warmest month temperature</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kg_diag_P_dry_min</span></code>, <code class="docutils literal notranslate"><span class="pre">kg_diag_P_wet_max</span></code>: Driest and wettest month precipitation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kg_diag_P_dry_summer</span></code>, <code class="docutils literal notranslate"><span class="pre">kg_diag_P_dry_winter</span></code>: Hemisphere-aware dry-season precipitation minima</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kg_diag_P_seasonality_ratio</span></code>: Wettest-to-driest precipitation ratio, clipped to <span class="math notranslate nohighlight">\([1, 100]\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kg_diag_aridity_index</span></code>: <span class="math notranslate nohighlight">\(P_{\text{ann}} - 10\,P_{\text{th}}\)</span>, annual
+precipitation in mm minus the arid threshold of the climate-zone rules in mm (see
+“Köppen–Geiger classes”), so that negative values are arid (<code class="docutils literal notranslate"><span class="pre">aridity_index=&quot;peel2007&quot;</span></code>,
+the default since 0.8.0). Versions up to 0.7.0 computed
+<span class="math notranslate nohighlight">\(P_{\text{ann}} - (2 T_{\text{ann}} + 28)\)</span> with temperature in °C: the subtracted
+term is Köppen’s arid threshold in cm, so that feature is nearly a copy of annual
+precipitation. It is reproduced with <code class="docutils literal notranslate"><span class="pre">aridity_index=&quot;climclusterpy-0.6&quot;</span></code>; the published
+feature tables and saved metrics were made with it.</p></li>
+</ul>
+<p>These <code class="docutils literal notranslate"><span class="pre">kg_diag_</span></code> features are protected from removal in the filtering stages.</p>
+</section>
+<section id="ecology-diagnostic-features">
+<h3>Ecology diagnostic features<a class="headerlink" href="#ecology-diagnostic-features" title="Link to this heading"></a></h3>
+<p>Thirteen ecophysiological features are computed from the monthly climatologies by <a class="reference internal" href="../reference/features.html#climclusterpy.features.compute_all_ecology_diagnostic_features" title="climclusterpy.features.compute_all_ecology_diagnostic_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.compute_all_ecology_diagnostic_features()</span></code></a>, capturing water-balance characteristics and thermal thresholds relevant to vegetation dynamics. These <code class="docutils literal notranslate"><span class="pre">eco_diag_</span></code> features are protected from removal during correlation and PCA filtering stages.</p>
+<p>The formulas below are those the code uses (0.7.0 corrected this page, which described
+other ones; <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a> does not use these features).</p>
+<p>Vapour pressure deficit (VPD):</p>
+<p>Monthly VPD is computed from monthly temperature <span class="math notranslate nohighlight">\(\bar{T}_m\)</span> and the <strong>annual mean
+specific humidity</strong> <span class="math notranslate nohighlight">\(q\)</span> (kg/kg), converted to relative humidity at a standard pressure of
+101.325 kPa:</p>
+<div class="math notranslate nohighlight">
+\[e_s(T) = 0.611 \exp\!\left(\frac{17.27\,T}{T + 237.3}\right)\ \text{[kPa]}, \qquad
+H_m = \min\!\left(100,\ \frac{100\, q \cdot 101.325}{0.622\, e_s(\bar{T}_m)}\right), \qquad
+\mathrm{VPD}_m = \max\!\big(0,\ e_s(\bar{T}_m)\,(1 - H_m / 100)\big)\]</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_vpd_mean</span></code>: Annual mean <span class="math notranslate nohighlight">\(\tfrac{1}{12}\sum_m \mathrm{VPD}_m\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_vpd_max_monthly</span></code>: <span class="math notranslate nohighlight">\(\max_m \mathrm{VPD}_m\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_vpd_stress_months</span></code>: Count of months with <span class="math notranslate nohighlight">\(\mathrm{VPD}_m &gt; 1.0\)</span> kPa</p></li>
+</ul>
+<p>Growing degree days (GDD), from monthly means without daily reconstruction:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{GDD}_b = \sum_{m=1}^{12} \max(0,\;\bar{T}_m - b)\,\cdot\, n_{\mathrm{days},m}\]</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_gdd_5</span></code>: Base <span class="math notranslate nohighlight">\(b = 5\,°\text{C}\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_gdd_10</span></code>: Base <span class="math notranslate nohighlight">\(b = 10\,°\text{C}\)</span></p></li>
+</ul>
+<p>Frost-free days, a linear ramp between −2.5 °C and +2.5 °C of the monthly mean:</p>
+<div class="math notranslate nohighlight">
+\[F = \sum_{m=1}^{12} \operatorname{clip}\!\left(\frac{\bar{T}_m}{5} + 0.5,\ 0,\ 1\right)\,\cdot\, n_{\mathrm{days},m}\]</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_frost_free_days</span></code></p></li>
+</ul>
+<p>Potential evapotranspiration and moisture balance:</p>
+<p>Priestley–Taylor only, from the monthly temperature and the <strong>annual mean</strong> short-wave
+radiation <span class="math notranslate nohighlight">\(R_s\)</span> (W m<sup>-2</sup>): <span class="math notranslate nohighlight">\(R_n = 0.77 \cdot 0.0864\, R_s\)</span> (MJ m<sup>-2</sup>
+day<sup>-1</sup>), <span class="math notranslate nohighlight">\(\mathrm{PET}_m = 1.26\, \frac{\Delta}{\Delta + \gamma}\, \frac{R_n}{2.45}\,
+n_{\mathrm{days},m}\)</span> (mm per month), with <span class="math notranslate nohighlight">\(\gamma = 0.066\)</span> kPa/°C and <span class="math notranslate nohighlight">\(\Delta\)</span> the
+slope of <span class="math notranslate nohighlight">\(e_s\)</span> at <span class="math notranslate nohighlight">\(\bar{T}_m\)</span>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_pet_mean</span></code>: mean of <span class="math notranslate nohighlight">\(\mathrm{PET}_m\)</span>, in <strong>mm per month</strong></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_p_pet_ratio</span></code>: annual precipitation over annual PET, clipped to [0.01, 10]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_water_deficit_months</span></code>: Count of months where <span class="math notranslate nohighlight">\(\bar{P}_m &lt; \mathrm{PET}_m\)</span></p></li>
+</ul>
+<p>Dry spells and intensity, from the wet-day fraction <span class="math notranslate nohighlight">\(p\)</span> (share of time steps above
+1 mm) under a geometric model of independent wet days, not from runs of months:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_dry_spell_max</span></code>: <span class="math notranslate nohighlight">\(-\ln 365 / \ln(1 - p)\)</span> with <span class="math notranslate nohighlight">\(1 - p\)</span> clipped to
+[0.01, 0.99], clipped to 1–365 days</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_dry_spell_mean</span></code>: <span class="math notranslate nohighlight">\(1 / \max(p, 0.01)\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_precip_intensity_wet_days</span></code>: mean daily precipitation divided by
+<span class="math notranslate nohighlight">\(\max(p, 0.01)\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eco_diag_precip_wettest_quarter_frac</span></code>: fraction of annual precipitation in the wettest
+three consecutive months (from the monthly totals)</p></li>
+</ul>
+</section>
+<section id="feature-combination">
+<h3>Feature combination<a class="headerlink" href="#feature-combination" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../reference/features.html#climclusterpy.features.combine_features" title="climclusterpy.features.combine_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.combine_features()</span></code></a> merges climate and soil DataFrames through an inner join on <code class="docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, and <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, producing the raw feature matrix:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{X}_{\text{raw}} \in \mathbb{R}^{n \times p}\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is the number of cells and <span class="math notranslate nohighlight">\(p\)</span> is the total feature count (typically <span class="math notranslate nohighlight">\(p \approx 20\)</span>–50 before filtering).</p>
+</section>
+</section>
+<section id="feature-standardization-and-filtering">
+<h2>Feature standardization and filtering<a class="headerlink" href="#feature-standardization-and-filtering" title="Link to this heading"></a></h2>
+<section id="z-score-standardization">
+<h3>Z-score standardization<a class="headerlink" href="#z-score-standardization" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../reference/features.html#climclusterpy.features.standardize_features" title="climclusterpy.features.standardize_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.standardize_features()</span></code></a> applies z-score transformation:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{X}_{ij}^{\text{std}} = \frac{\mathbf{X}_{ij}^{\text{raw}} - \mu_j}{\sigma_j}\]</div>
+<p>where:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align}
+\mu_j &amp;= \frac{1}{n} \sum_{i=1}^n \mathbf{X}_{ij}^{\text{raw}} \\
+\sigma_j &amp;= \sqrt{\frac{1}{n} \sum_{i=1}^n (\mathbf{X}_{ij}^{\text{raw}} - \mu_j)^2}
+\end{align}\end{split}\]</div>
+<p>This ensures:</p>
+<ul class="simple">
+<li><p>Zero mean: <span class="math notranslate nohighlight">\(\mathbb{E}[\mathbf{X}_{:j}^{\text{std}}] = 0\)</span></p></li>
+<li><p>Unit variance: <span class="math notranslate nohighlight">\(\text{Var}(\mathbf{X}_{:j}^{\text{std}}) = 1\)</span></p></li>
+<li><p>Comparability across features with disparate units</p></li>
+</ul>
+</section>
+<section id="correlation-based-feature-removal">
+<h3>Correlation-based feature removal<a class="headerlink" href="#correlation-based-feature-removal" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../reference/features.html#climclusterpy.features.remove_correlated_features" title="climclusterpy.features.remove_correlated_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.remove_correlated_features()</span></code></a> eliminates highly correlated features to mitigate multicollinearity.</p>
+<p>Correlation computation:</p>
+<p>The package computes Spearman rank correlation coefficients for all feature pairs:</p>
+<div class="math notranslate nohighlight">
+\[\rho_{jk} = \text{corr}_{\text{Spearman}}(\mathbf{X}_{:j}^{\text{std}}, \mathbf{X}_{:k}^{\text{std}})\]</div>
+<p>The package uses Spearman instead of Pearson correlation because Spearman captures monotonic (not only linear) relationships and is less sensitive to outliers.</p>
+<p>Iterative removal:</p>
+<p>For each pair <span class="math notranslate nohighlight">\((j, k)\)</span> satisfying <span class="math notranslate nohighlight">\(|\rho_{jk}| &gt; \theta_{\text{corr}}\)</span> (default <span class="math notranslate nohighlight">\(\theta_{\text{corr}} = 0.9\)</span>):</p>
+<ol class="arabic">
+<li><p>Compute mean absolute correlation for each feature:</p>
+<div class="math notranslate nohighlight">
+\[\bar{\rho}_j = \frac{1}{p-1} \sum_{k \neq j} |\rho_{jk}|\]</div>
+</li>
+<li><p>Remove the feature with higher <span class="math notranslate nohighlight">\(\bar{\rho}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\text{remove}(j) \text{ if } \bar{\rho}_j &gt; \bar{\rho}_k\]</div>
+</li>
+</ol>
+<p>This greedy strategy keeps the features with lower overall correlation.</p>
+<p>A feature with the same value in every cell has no defined correlation. The mean in step 1
+leaves such undefined values out (<code class="docutils literal notranslate"><span class="pre">correlation_ignores_constant=True</span></code>, the default since
+0.8.0). Versions up to 0.7.0 took the plain mean, which is then undefined for
+every feature, so the comparison in step 2 was always false and the later feature of each pair
+was removed whatever its correlations; <code class="docutils literal notranslate"><span class="pre">correlation_ignores_constant=False</span></code> reproduces this.
+Without a constant feature both give the same result.</p>
+<p>Columns whose names start with <code class="docutils literal notranslate"><span class="pre">tas_month_</span></code>, <code class="docutils literal notranslate"><span class="pre">pr_month_</span></code>, <code class="docutils literal notranslate"><span class="pre">kg_diag_</span></code>, <code class="docutils literal notranslate"><span class="pre">soil_</span></code> or
+<code class="docutils literal notranslate"><span class="pre">eco_diag_</span></code> are protected and skip the correlation filter. A static field with another name
+(for example <code class="docutils literal notranslate"><span class="pre">elevation</span></code> or a one-hot land-cover column) is filtered column by column like
+the rest.</p>
+</section>
+<section id="block-pca-compression-of-monthly-profiles">
+<h3>Block PCA compression of monthly profiles<a class="headerlink" href="#block-pca-compression-of-monthly-profiles" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../reference/features.html#climclusterpy.features.apply_block_pca_compression" title="climclusterpy.features.apply_block_pca_compression"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.apply_block_pca_compression()</span></code></a> reduces redundancy in the 12-dimensional monthly climatology profiles while preserving seasonal structure.</p>
+<p>A separate PCA is fit to the temperature-monthly block (<code class="docutils literal notranslate"><span class="pre">tas_month_01..12</span></code>) and the precipitation-monthly block (<code class="docutils literal notranslate"><span class="pre">pr_month_01..12</span></code>). For each block, the minimum number of components explaining at least 99% of within-block variance is retained. Raw monthly columns are dropped and replaced by whitened PC scores:</p>
+<div class="math notranslate nohighlight">
+\[\tilde{z}_{ik} = \frac{z_{ik}}{\sqrt{\lambda_k^{\text{block}}}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(z_{ik}\)</span> is the raw PCA score of cell <span class="math notranslate nohighlight">\(i\)</span> on block-PC <span class="math notranslate nohighlight">\(k\)</span> and <span class="math notranslate nohighlight">\(\lambda_k^{\text{block}}\)</span> is the corresponding eigenvalue (explained variance). Whitening ensures that all PC scores have unit variance, consistent with the z-scored summary features, and prevents high-variance leading PCs from dominating the downstream LMNN metric.</p>
+<p>The resulting features are named <code class="docutils literal notranslate"><span class="pre">tas_month_PC1..N_T</span></code> and <code class="docutils literal notranslate"><span class="pre">pr_month_PC1..N_P</span></code>. Fitted PCA objects are cached to disk (<code class="docutils literal notranslate"><span class="pre">block_pca_tas.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">block_pca_pr.pkl</span></code>) to ensure consistent reuse across runs: a file found there is applied to the new data, which is how features of a future scenario are projected through the PCA of the historical climate. Since 0.7.0 <a class="reference internal" href="../reference/features.html#climclusterpy.features.fit_block_pca" title="climclusterpy.features.fit_block_pca"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.fit_block_pca()</span></code></a> and <a class="reference internal" href="../reference/features.html#climclusterpy.features.apply_block_pca" title="climclusterpy.features.apply_block_pca"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.apply_block_pca()</span></code></a> make the two steps explicit; a saved PCA is refused for columns other than those it was fitted on. The soil encoder has the same pair, <a class="reference internal" href="../reference/features.html#climclusterpy.features.fit_categorical_encoder" title="climclusterpy.features.fit_categorical_encoder"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.fit_categorical_encoder()</span></code></a> and <a class="reference internal" href="../reference/features.html#climclusterpy.features.apply_categorical_encoder" title="climclusterpy.features.apply_categorical_encoder"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.apply_categorical_encoder()</span></code></a>, which refuses classes the fit has not seen.</p>
+</section>
+<section id="pca-based-diagnostic-filtering">
+<h3>PCA-based diagnostic filtering<a class="headerlink" href="#pca-based-diagnostic-filtering" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../reference/features.html#climclusterpy.features.diagnostic_pca_filter" title="climclusterpy.features.diagnostic_pca_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.features.diagnostic_pca_filter()</span></code></a> uses PCA to identify low-contribution features without dimensionality reduction.</p>
+<p>Algorithm:</p>
+<ol class="arabic">
+<li><p>Compute full PCA decomposition of <span class="math notranslate nohighlight">\(\mathbf{X}^{\text{decorr}}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{X}^{\text{decorr}} = \sum_{i=1}^p \lambda_i \mathbf{u}_i \mathbf{v}_i^\top\]</div>
+<p>where <span class="math notranslate nohighlight">\(\lambda_i\)</span> are eigenvalues (explained variances) and <span class="math notranslate nohighlight">\(\mathbf{v}_i\)</span> are principal component loadings.</p>
+</li>
+<li><p>Determine minimum <span class="math notranslate nohighlight">\(m\)</span> satisfying variance threshold <span class="math notranslate nohighlight">\(\theta_{\text{var}} = 0.95\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[m = \min \left\{ k : \sum_{i=1}^k \lambda_i \geq \theta_{\text{var}} \sum_{i=1}^p \lambda_i \right\}\]</div>
+</li>
+<li><p>For each original feature <span class="math notranslate nohighlight">\(j\)</span>, compute total absolute contribution across the first <span class="math notranslate nohighlight">\(m\)</span> components:</p>
+<div class="math notranslate nohighlight">
+\[C_j = \frac{1}{m} \sum_{i=1}^m |v_{ij}|\]</div>
+</li>
+<li><p>Normalize contributions:</p>
+<div class="math notranslate nohighlight">
+\[C_j^{\text{norm}} = \frac{C_j}{\sum_{k=1}^p C_k}\]</div>
+</li>
+<li><p>Remove features with <span class="math notranslate nohighlight">\(C_j^{\text{norm}} &lt; \theta_{\text{contrib}}\)</span> (default <span class="math notranslate nohighlight">\(\theta_{\text{contrib}} = 0.01\)</span>).</p></li>
+</ol>
+<p>This retains features substantially contributing to the dominant variance modes while eliminating redundant or low-information variables.</p>
+<p>Output:</p>
+<p>The final feature set <span class="math notranslate nohighlight">\(\mathbf{X} \in \mathbb{R}^{n \times d}\)</span> (where <span class="math notranslate nohighlight">\(d \ll p\)</span>) combines:</p>
+<ul class="simple">
+<li><p>Filtered climate features (correlation + PCA filtered)</p></li>
+<li><p>Protected columns (names starting with <code class="docutils literal notranslate"><span class="pre">tas_month_</span></code>, <code class="docutils literal notranslate"><span class="pre">pr_month_</span></code>, <code class="docutils literal notranslate"><span class="pre">kg_diag_</span></code>, <code class="docutils literal notranslate"><span class="pre">soil_</span></code> or <code class="docutils literal notranslate"><span class="pre">eco_diag_</span></code>), which the filters leave in; other static fields are filtered</p></li>
+</ul>
+</section>
+</section>
+<section id="large-margin-nearest-neighbor-lmnn-metric-learning">
+<h2>Large margin nearest neighbor (LMNN) metric learning<a class="headerlink" href="#large-margin-nearest-neighbor-lmnn-metric-learning" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="../reference/clustering.html#module-climclusterpy.clustering" title="climclusterpy.clustering"><code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.clustering</span></code></a> module learns a distance from a supervision signal in one of three modes (<code class="docutils literal notranslate"><span class="pre">lmnn_mode</span></code>): <code class="docutils literal notranslate"><span class="pre">&quot;global&quot;</span></code>, and the per-cell <code class="docutils literal notranslate"><span class="pre">&quot;lowrank&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;diagonal&quot;</span></code> forms.</p>
+<section id="global-lmnn">
+<h3>Global LMNN<a class="headerlink" href="#global-lmnn" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../reference/clustering.html#module-climclusterpy.clustering.lmnn" title="climclusterpy.clustering.lmnn"><code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.clustering.lmnn</span></code></a> implements classic LMNN (Weinberger &amp; Saul, 2009) with a single global Mahalanobis distance.</p>
+<p>Mahalanobis distance:</p>
+<p>The learned metric is defined by transformation matrix <span class="math notranslate nohighlight">\(\mathbf{L} \in \mathbb{R}^{d' \times d}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[D_M(\mathbf{x}_i, \mathbf{x}_j) = \sqrt{(\mathbf{x}_i - \mathbf{x}_j)^\top \mathbf{M} (\mathbf{x}_i - \mathbf{x}_j)}\]</div>
+<p>where:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{M} = \mathbf{L}^\top \mathbf{L} \in \mathbb{R}^{d \times d}\]</div>
+<p>is the learned Mahalanobis matrix.</p>
+<p>Optimization objective:</p>
+<p>LMNN minimizes:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}_{\text{LMNN}} = (1-\mu) \mathcal{L}_{\text{pull}} + \mu \mathcal{L}_{\text{margin}}\]</div>
+<p>where:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align}
+\mathcal{L}_{\text{pull}} &amp;= \sum_{i=1}^n \sum_{j \in \mathcal{T}_i} D_M^2(\mathbf{x}_i, \mathbf{x}_j) \\
+\mathcal{L}_{\text{margin}} &amp;= \sum_{i=1}^n \sum_{j \in \mathcal{T}_i} \sum_{l \notin \mathcal{T}_i} \xi_{ijl}
+\end{align}\end{split}\]</div>
+<p>subject to:</p>
+<div class="math notranslate nohighlight">
+\[D_M^2(\mathbf{x}_i, \mathbf{x}_l) - D_M^2(\mathbf{x}_i, \mathbf{x}_j) \geq 1 - \xi_{ijl}, \quad \xi_{ijl} \geq 0\]</div>
+<p>Here:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathcal{T}_i\)</span> = set of <span class="math notranslate nohighlight">\(k\)</span> nearest same-ecoregion neighbors (target neighbors)</p></li>
+<li><p><span class="math notranslate nohighlight">\(l\)</span> indexes different-ecoregion cells (impostors)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mu \in [0,1]\)</span> balances pull vs. margin terms</p></li>
+<li><p><span class="math notranslate nohighlight">\(\xi_{ijl}\)</span> are slack variables for soft constraints</p></li>
+</ul>
+<p>Interpretation:</p>
+<ul class="simple">
+<li><p>The pull term minimizes distances to same-ecoregion neighbors.</p></li>
+<li><p>The margin term enforces separation from different-ecoregion cells with margin = 1.</p></li>
+</ul>
+<p>Feature importance:</p>
+<p>Feature importance is extracted from the diagonal of <span class="math notranslate nohighlight">\(\mathbf{M}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[I_j = M_{jj}\]</div>
+<p>with normalization:</p>
+<div class="math notranslate nohighlight">
+\[I_j^{\text{norm}} = \frac{I_j}{\sum_{k=1}^d I_k}\]</div>
+<p>Large values indicate features strongly influencing the learned metric.</p>
+<p>Feature transformation:</p>
+<p><a class="reference internal" href="../reference/clustering.html#climclusterpy.clustering.lmnn.transform_features" title="climclusterpy.clustering.lmnn.transform_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.clustering.lmnn.transform_features()</span></code></a> projects data into the learned metric space:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{X}^{\text{LMNN}} = \mathbf{X} \mathbf{L}^\top\]</div>
+<p>In this space, Euclidean distance equals the original Mahalanobis distance:</p>
+<div class="math notranslate nohighlight">
+\[\|\mathbf{x}_i^{\text{LMNN}} - \mathbf{x}_j^{\text{LMNN}}\|_2 = D_M(\mathbf{x}_i, \mathbf{x}_j)\]</div>
+</section>
+<section id="per-cell-metrics-low-rank-and-diagonal">
+<h3>Per-cell metrics: low-rank and diagonal<a class="headerlink" href="#per-cell-metrics-low-rank-and-diagonal" title="Link to this heading"></a></h3>
+<p>The global metric weights the features the same way everywhere. In the per-cell modes a small
+network predicts the metric of each cell from that cell’s features, so the weighting can differ
+between regions. There are two forms of the per-cell metric, selected by <code class="docutils literal notranslate"><span class="pre">lmnn_mode</span></code>; both are
+trained by one trainer
+(<code class="xref py py-func docutils literal notranslate"><span class="pre">train_local_mahalanobis_lmnn()</span></code>) with one loss, and differ
+only in what the network predicts and in how that is turned into a distance.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">lmnn_mode=&quot;lowrank&quot;</span></code> (default)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">lmnn_mode=&quot;diagonal&quot;</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Network output per cell</p></td>
+<td><p>a factor <span class="math notranslate nohighlight">\(\mathbf{L}_i \in \mathbb{R}^{d \times r}\)</span></p></td>
+<td><p>weights <span class="math notranslate nohighlight">\(\mathbf{w}_i \in \mathbb{R}^{d}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Metric of the cell</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{M}_i = \mathbf{L}_i \mathbf{L}_i^\top\)</span> (positive semi-definite)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{M}_i = \mathrm{diag}(\mathbf{w}_i)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Interaction between features</p></td>
+<td><p>yes, through the off-diagonal entries</p></td>
+<td><p>no: the feature axes are only rescaled</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rank</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rank</span></code> (default 16, at most <span class="math notranslate nohighlight">\(d\)</span>)</p></td>
+<td><p>none; <code class="docutils literal notranslate"><span class="pre">rank</span></code> is refused</p></td>
+</tr>
+<tr class="row-even"><td><p>Regulariser</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lambda_{\text{reg}} \|\mathbf{M}_i - \mathbf{I}\|_F^2\)</span></p></td>
+<td><p>none; <code class="docutils literal notranslate"><span class="pre">lambda_reg</span></code> is refused</p></td>
+</tr>
+</tbody>
+</table>
+<p>The weights of the diagonal form are positive (a softplus) and normalized to sum to one.</p>
+<p>Distance: The distance between two cells uses the mean of their two metrics, which makes it
+symmetric:</p>
+<div class="math notranslate nohighlight">
+\[D^2(\mathbf{x}_i, \mathbf{x}_j) = \tfrac{1}{2}\left[(\mathbf{x}_i - \mathbf{x}_j)^\top \mathbf{M}_i (\mathbf{x}_i - \mathbf{x}_j)
++ (\mathbf{x}_i - \mathbf{x}_j)^\top \mathbf{M}_j (\mathbf{x}_i - \mathbf{x}_j)\right].\]</div>
+<p>For the low-rank form this is computed as <span class="math notranslate nohighlight">\(\tfrac12(\|\mathbf{L}_i^\top \mathbf{d}\|^2 + \|\mathbf{L}_j^\top \mathbf{d}\|^2)\)</span> with
+<span class="math notranslate nohighlight">\(\mathbf{d} = \mathbf{x}_i - \mathbf{x}_j\)</span>, so no <span class="math notranslate nohighlight">\(d \times d\)</span> matrix is formed; for the
+diagonal form it is <span class="math notranslate nohighlight">\(\tfrac12 \sum_k (w_{ik} + w_{jk})\, d_k^2\)</span>.
+<code class="xref py py-func docutils literal notranslate"><span class="pre">compute_local_mahalanobis_distance_matrix()</span></code> and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">compute_distance_matrix_local()</span></code> return the full
+<span class="math notranslate nohighlight">\(n \times n\)</span> matrix of the two forms.</p>
+<p>Loss: For each anchor <span class="math notranslate nohighlight">\(i\)</span>, the target neighbours <span class="math notranslate nohighlight">\(\mathcal{T}_i\)</span> are its nearest
+same-class cells under the current metric, and the impostors <span class="math notranslate nohighlight">\(\mathcal{I}_i\)</span> are the cells
+of other classes:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L} = (1-\alpha)\,\overline{D^2(i, j)}_{j \in \mathcal{T}_i}
++ \alpha\,\overline{\max\!\big(0,\; \Delta + D^2(i, j) - D^2(i, l)\big)}_{j \in \mathcal{T}_i,\, l \in \mathcal{I}_i}
++ \lambda_{\text{reg}}\,\mathcal{L}_{\text{reg}},\]</div>
+<p>a pull term, a linear hinge on squared distances and, for the low-rank form only, the identity
+regulariser. The loss is computed within batches of cells. The number of targets per anchor
+grows with the size of its class:</p>
+<div class="math notranslate nohighlight">
+\[k_i = \min\!\big(n_i,\; k_{\max},\; \max(k_{\min},\; \lfloor \beta\,(n_i + 1) \rfloor)\big),\]</div>
+<p>with <span class="math notranslate nohighlight">\(n_i\)</span> the number of other cells of the anchor’s class in the batch and defaults
+<span class="math notranslate nohighlight">\(k_{\min} = 3\)</span>, <span class="math notranslate nohighlight">\(k_{\max} = 15\)</span>, <span class="math notranslate nohighlight">\(\beta = 0.005\)</span>. The margin is
+<span class="math notranslate nohighlight">\(\Delta = \texttt{delta\_scale}\sqrt{d / d_0}\)</span> with <code class="docutils literal notranslate"><span class="pre">delta_scale</span></code> 1 and <span class="math notranslate nohighlight">\(d_0\)</span>
+(<code class="docutils literal notranslate"><span class="pre">margin_d0</span></code>) equal to the number of features unless set; <span class="math notranslate nohighlight">\(\alpha\)</span> is 0.7 and
+<span class="math notranslate nohighlight">\(\lambda_{\text{reg}}\)</span> is <span class="math notranslate nohighlight">\(10^{-3}\)</span>. Classes with fewer than 20 cells are oversampled
+with a small jitter so that they can supply targets. Training uses AdamW with early stopping on a
+20 % validation split; <code class="docutils literal notranslate"><span class="pre">seed</span></code> fixes every random stream.</p>
+<p>Training settings, as the code runs them: <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a> and
+<a class="reference internal" href="../reference/api.html#climclusterpy.cluster_matrix" title="climclusterpy.cluster_matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">cluster_matrix()</span></code></a> call <a class="reference internal" href="../reference/clustering.html#climclusterpy.clustering.lmnn.train_lmnn" title="climclusterpy.clustering.lmnn.train_lmnn"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_lmnn()</span></code></a>,
+whose own defaults apply and are passed on to the per-cell trainer: batch size 128, weight
+decay <span class="math notranslate nohighlight">\(10^{-4}\)</span>, patience 10 epochs, at most 100 epochs, learning rate
+<span class="math notranslate nohighlight">\(10^{-3}\)</span>, rank 16. The defaults of
+<code class="xref py py-func docutils literal notranslate"><span class="pre">train_local_mahalanobis_lmnn()</span></code> itself (batch 512,
+weight decay <span class="math notranslate nohighlight">\(10^{-3}\)</span>, patience 25) apply only when it is called directly. Any of
+them can be set with <code class="docutils literal notranslate"><span class="pre">lmnn_kwargs</span></code>. Three consequences of the batch-wise loss:</p>
+<ul class="simple">
+<li><p>Target neighbours and impostors are searched <strong>within the batch</strong>, not on the whole
+grid. With many classes, many anchors have no cell of their own class in the batch and
+contribute no pull term (for 213 classes of equal size, 59 % of the anchors at batch size
+128, 9 % at 512).</p></li>
+<li><p>Because <span class="math notranslate nohighlight">\(n_i\)</span> counts same-class cells in the batch, <span class="math notranslate nohighlight">\(\lfloor \beta (n_i + 1)
+\rfloor\)</span> exceeds <span class="math notranslate nohighlight">\(k_{\min}\)</span> only from 799 such cells, which no batch of 128 or 512
+holds. In practice every anchor has <span class="math notranslate nohighlight">\(k_{\min}\)</span> targets; <span class="math notranslate nohighlight">\(k_{\max}\)</span> and
+<span class="math notranslate nohighlight">\(\beta\)</span> have no effect at these batch sizes.</p></li>
+<li><p>The jittered copies of small classes are clipped to <span class="math notranslate nohighlight">\([-5, 5]\)</span> in standardized
+units, and the jitter uses its own fixed seed (42), independent of <code class="docutils literal notranslate"><span class="pre">seed</span></code>.</p></li>
+</ul>
+<p>These are the settings of the package, not those of the published studies, which passed
+their own values (for example batch size 512, weight decay <span class="math notranslate nohighlight">\(1.1 \times 10^{-3}\)</span>,
+patience 15 to 25 for the first study; batch size 256, weight decay
+<span class="math notranslate nohighlight">\(2.3 \times 10^{-4}\)</span>, patience 25 and 5 to 22 targets for the metric deployed in the
+second, trained with the research code’s own trainer). Results that depend on these
+settings should state them.</p>
+<p>Networks: Both networks are multilayer perceptrons with ReLU and dropout. The low-rank
+network (<code class="xref py py-class docutils literal notranslate"><span class="pre">LocalMahalanobisMLP</span></code>) has two hidden layers
+of <span class="math notranslate nohighlight">\(\lfloor d \cdot \texttt{hidden\_width\_factor} \rfloor\)</span> units (factor 2 by default) and an output of
+<span class="math notranslate nohighlight">\(d \cdot r\)</span> units. The diagonal network
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">LocalWeightNetwork</span></code>) has hidden layers of
+<span class="math notranslate nohighlight">\(\max(16, \mathrm{round}(d \cdot \texttt{hidden\_width\_factor}))\)</span> and half that, and an output of <span class="math notranslate nohighlight">\(d\)</span> units.</p>
+<p>Feature importance: The package returns the trained model (<code class="docutils literal notranslate"><span class="pre">return_model=True</span></code>); from it, the importance of feature <span class="math notranslate nohighlight">\(j\)</span> can be read, for the low-rank form, as
+the diagonal of the mean metric <span class="math notranslate nohighlight">\([\tfrac1n \sum_i \mathbf{M}_i]_{jj}\)</span> and, for the diagonal form, as the mean weight
+<span class="math notranslate nohighlight">\(\tfrac1n \sum_i w_{ij}\)</span>. The off-diagonal entries of the mean low-rank metric show which
+pairs of features act together.</p>
+</section>
+</section>
+<section id="hierarchical-clustering">
+<h2>Hierarchical clustering<a class="headerlink" href="#hierarchical-clustering" title="Link to this heading"></a></h2>
+<p><code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.clustering.hierarchical</span></code> implements agglomerative hierarchical
+clustering. <code class="docutils literal notranslate"><span class="pre">linkage_method</span></code> accepts the criteria of SciPy; the default is <code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code>.
+Complete linkage bounds the largest distance within a group, so every member of a group is
+similar to the cell simulated for it.</p>
+<section id="linkage-methods">
+<h3>Linkage methods<a class="headerlink" href="#linkage-methods" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html#scipy.cluster.hierarchy.linkage" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.cluster.hierarchy.linkage()</span></code></a> (called through
+<a class="reference internal" href="../reference/clustering.html#climclusterpy.clustering.compute_dendrogram" title="climclusterpy.clustering.compute_dendrogram"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.clustering.compute_dendrogram()</span></code></a>) computes the distance between two
+groups <span class="math notranslate nohighlight">\(C_1\)</span> and <span class="math notranslate nohighlight">\(C_2\)</span> of sizes <span class="math notranslate nohighlight">\(n_1\)</span> and <span class="math notranslate nohighlight">\(n_2\)</span>. Ward linkage is
+defined for Euclidean distances only. Complete and average linkage accept the precomputed
+distance matrix of a learned per-cell distance.</p>
+<div class="math notranslate nohighlight">
+\[d_{\text{Ward}}(C_1, C_2) = \sqrt{\frac{2 n_1 n_2}{n_1 + n_2}} \|\mathbf{c}_1 - \mathbf{c}_2\|_2,
+\qquad
+d_{\text{complete}}(C_1, C_2) = \max_{\mathbf{x} \in C_1,\, \mathbf{y} \in C_2} d(\mathbf{x}, \mathbf{y}),
+\qquad
+d_{\text{average}}(C_1, C_2) = \frac{1}{n_1 n_2} \sum_{\mathbf{x} \in C_1} \sum_{\mathbf{y} \in C_2} d(\mathbf{x}, \mathbf{y}),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{c}_k\)</span> is the centroid of <span class="math notranslate nohighlight">\(C_k\)</span>.</p>
+<p>The dendrogram: the linkage matrix <span class="math notranslate nohighlight">\(\mathbf{Z} \in \mathbb{R}^{(n-1) \times 4}\)</span> holds, per
+merge, the indices of the two merged groups, the merge distance and the size of the new group.
+<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.fcluster.html#scipy.cluster.hierarchy.fcluster" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.cluster.hierarchy.fcluster()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">criterion='maxclust'</span></code> cuts it into
+<span class="math notranslate nohighlight">\(K\)</span> groups, with labels <span class="math notranslate nohighlight">\(1, \ldots, K\)</span>. One dendrogram serves every <span class="math notranslate nohighlight">\(K\)</span>.</p>
+</section>
+<section id="group-sizes">
+<span id="cluster-sizes"></span><h3>Group sizes<a class="headerlink" href="#group-sizes" title="Link to this heading"></a></h3>
+<p>Complete linkage limits how different the cells of one group can be. It does not make the
+groups equally large. Where the climate changes quickly over a short distance (mountains,
+very wet coasts), few cells fit within the limit, and such places take many small groups.
+Large uniform regions (boreal plains, deserts) end up in a few large groups. For 2 000
+Euclidean groups on the global half-degree grid (67 420 cells; daily temperature,
+precipitation, short-wave and long-wave radiation, and the soil type), the package gave 160
+groups of a single cell and 499 of at most three cells. Half of the groups had 9 cells or
+fewer, and the largest had 1 254. An independent LPJmL 6 test with nearly the same input
+reported 144 groups of one cell, 493 of at most three and a largest group of 1 275.</p>
+<p>The consequences:</p>
+<ul class="simple">
+<li><p>A large share of the simulated cells goes to places with unusual climate, which cover
+little area.</p></li>
+<li><p>One simulated cell stands for more than a thousand cells in the largest groups. If that
+cell is unusual in something the grouping did not see, or the model result in it is one
+of several possible outcomes, the error reaches all of them
+(<a class="reference internal" href="limits.html"><span class="doc">What a reduced grid cannot represent</span></a>, <a class="reference internal" href="../howto/cell_selection.html#stochastic-models"><span class="std std-ref">Models with random processes or more than one stable state</span></a>).</p></li>
+</ul>
+<p>What you can do with the present options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">linkage_method=&quot;ward&quot;</span></code> (Euclidean clustering only) merges groups so that the variance
+within groups grows as little as possible, which gives groups of more even size. On the
+same grid with temperature, precipitation and soil type, 2 000 groups with complete
+linkage had 204 groups of a single cell and a largest group of 2 040 cells; with Ward
+linkage there were 16 and 359. Ward linkage does not limit the largest difference within
+a group. Whether it reconstructs model output better has not been tested.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cell_selection=&quot;distributed&quot;</span></code> simulates several cells of every group, so a large group
+no longer depends on one cell.</p></li>
+<li><p>Check the sizes before you run the model:
+<code class="docutils literal notranslate"><span class="pre">clusters.labels[&quot;cluster_label&quot;].value_counts()</span></code>.</p></li>
+</ul>
+<p>The package has no option for a minimum group size.</p>
+</section>
+</section>
+<section id="cell-selection">
+<h2>Cell selection<a class="headerlink" href="#cell-selection" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cell_selection</span></code> sets which cells of a group the model simulates
+(<a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.timeseries" title="climclusterpy.timeseries"><code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy.timeseries</span></code></a>; recipes in <a class="reference internal" href="../howto/cell_selection.html"><span class="doc">Choose the simulated cells</span></a>). In the
+<em>representative mode</em> one cell per group is simulated:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code>: the member with the smallest summed distance to the other members of its
+group under the learned distance, <span class="math notranslate nohighlight">\(i^* = \arg\min_{i \in C_k} \sum_{j \in C_k} d(i, j)\)</span>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code>: the member nearest the group mean <span class="math notranslate nohighlight">\(\boldsymbol{\mu}_k\)</span> in feature
+space, <span class="math notranslate nohighlight">\(i^* = \arg\min_{i \in C_k} \|\mathbf{x}_i - \boldsymbol{\mu}_k\|_2\)</span>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (default): the medoid when a learned distance exists, otherwise the centroid.</p></li>
+</ul>
+<p>In the <em>random mode</em> (<code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>) one member is drawn, <span class="math notranslate nohighlight">\(i^* \sim
+\mathrm{Uniform}(C_k)\)</span>. In the <em>distributed mode</em> (<code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code>)
+<code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code> members are drawn at random and the group’s <code class="docutils literal notranslate"><span class="pre">npatch</span></code> patches are
+divided evenly between them. Both drawn modes compute no distance and no centroid.</p>
+<section id="parallel-processing-and-memory">
+<h3>Parallel processing and memory<a class="headerlink" href="#parallel-processing-and-memory" title="Link to this heading"></a></h3>
+<p>The number of workers is the <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> argument of <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a>.
+The default <code class="docutils literal notranslate"><span class="pre">-1</span></code> means the cores of the batch job, or all cores the process may use
+(<a class="reference internal" href="../howto/resources.html#resources"><span class="std std-ref">Run large inputs: memory, time and threads</span></a>). A climate field is read block by block along time, and only the land
+cells are kept: for the features all land cells, for the reduced grid only the selected
+cells. The whole grid of a field is never held in memory. Environment variables tune how
+much is read at once and never change what is computed (<a class="reference internal" href="../howto/resources.html#environment-variables"><span class="std std-ref">Environment variables</span></a>). Intermediate results (a dendrogram, an ecoregion
+assignment) are saved in the output folder and reused only when a fingerprint of their inputs
+matches.</p>
+</section>
+</section>
+<section id="the-reduced-grid">
+<h2>The reduced grid<a class="headerlink" href="#the-reduced-grid" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="../reference/grid.html#climclusterpy.grid.build_reduced_grid" title="climclusterpy.grid.build_reduced_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.grid.build_reduced_grid()</span></code></a> writes the selected cells as NetCDF input of
+their own. Every cell is written at the latitude of the cell whose climate it carries; the
+cells of one latitude row are packed side by side along the longitude axis, so their
+longitudes are not those of the source cells (the distributed mode keeps both coordinates). Its per-group dataset carries <code class="docutils literal notranslate"><span class="pre">cluster_label</span></code> (the group, <span class="math notranslate nohighlight">\(1, \ldots, K\)</span>),
+<code class="docutils literal notranslate"><span class="pre">latitude</span></code> and <code class="docutils literal notranslate"><span class="pre">longitude</span></code> (coordinates of the selected cell), <code class="docutils literal notranslate"><span class="pre">soil_code</span></code>,
+<code class="docutils literal notranslate"><span class="pre">soil_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">center_lat</span></code> and <code class="docutils literal notranslate"><span class="pre">center_lon</span></code> (the group’s centre: the latitude of the
+member nearest the median absolute latitude of the group, and the mean longitude of its
+members; not the selected cell) and the climate variables, on the dimensions <code class="docutils literal notranslate"><span class="pre">cluster</span></code>
+(<span class="math notranslate nohighlight">\(K\)</span>) and <code class="docutils literal notranslate"><span class="pre">time</span></code>. It has no cell count.
+Besides the NetCDF files it writes the two mapping tables that reconstruction needs:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">cluster_id_mapping_&lt;K&gt;.csv</span></code></dt><dd><p>One row per original valid cell: <code class="docutils literal notranslate"><span class="pre">original_cell_id</span></code>, <code class="docutils literal notranslate"><span class="pre">new_cell_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cluster_index</span></code> and <code class="docutils literal notranslate"><span class="pre">cluster_label</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cluster_compact_map_&lt;K&gt;.csv</span></code></dt><dd><p>One row per group: <code class="docutils literal notranslate"><span class="pre">cluster_label</span></code>, <code class="docutils literal notranslate"><span class="pre">lat_index</span></code> (its latitude row on the reduced
+grid) and <code class="docutils literal notranslate"><span class="pre">cluster_index_start</span></code>, <code class="docutils literal notranslate"><span class="pre">cluster_index_end</span></code> (its first and last column in
+that row).</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="../reference/grid.html#climclusterpy.io.convert_netcdf_to_clm" title="climclusterpy.io.convert_netcdf_to_clm"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.io.convert_netcdf_to_clm()</span></code></a> converts the NetCDF files to the binary
+format LPJmL reads by calling LPJmL’s <code class="docutils literal notranslate"><span class="pre">cdf2clm</span></code> and <code class="docutils literal notranslate"><span class="pre">cdf2soil</span></code>. The function takes
+<code class="docutils literal notranslate"><span class="pre">tools_dir=</span></code>; the tools are looked up there, then in <code class="docutils literal notranslate"><span class="pre">$LPJROOT/bin</span></code>, then on the <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.
+The converter class <code class="xref py py-class docutils literal notranslate"><span class="pre">CLMConverter</span></code> also accepts <code class="docutils literal notranslate"><span class="pre">cdf2clm_path</span></code>
+and <code class="docutils literal notranslate"><span class="pre">cdf2soil_path</span></code>, which come first.</p>
+</section>
+<section id="reconstruction">
+<h2>Reconstruction<a class="headerlink" href="#reconstruction" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="../reference/api.html#climclusterpy.reconstruct_original_grid" title="climclusterpy.reconstruct_original_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">climclusterpy.reconstruct_original_grid()</span></code></a> gives every original cell the value
+simulated for its group. Writing <span class="math notranslate nohighlight">\(g(i)\)</span> for the group of original cell <span class="math notranslate nohighlight">\(i\)</span>,
+<span class="math notranslate nohighlight">\(o_g(t)\)</span> for the output simulated for group <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(\hat{y}_i(t)\)</span> for the
+reconstructed value,</p>
+<div class="math notranslate nohighlight">
+\[\hat{y}_i(t) = o_{g(i)}(t) \quad \text{for every valid cell } i \text{ and time step } t,\]</div>
+<p>and cells that are not valid stay missing. In the representative and random modes
+<span class="math notranslate nohighlight">\(o_g\)</span> is the output of the group’s one simulated cell
+(<a class="reference internal" href="../reference/grid.html#climclusterpy.grid.reconstruct_output_netcdf" title="climclusterpy.grid.reconstruct_output_netcdf"><code class="xref py py-func docutils literal notranslate"><span class="pre">reconstruct_output_netcdf()</span></code></a>). In the distributed mode it is the
+mean, or the median with <code class="docutils literal notranslate"><span class="pre">aggregate=&quot;median&quot;</span></code>, over the group’s drawn cells, ignoring
+missing values (<a class="reference internal" href="../reference/grid.html#climclusterpy.grid.reconstruct_from_distributed" title="climclusterpy.grid.reconstruct_from_distributed"><code class="xref py py-func docutils literal notranslate"><span class="pre">reconstruct_from_distributed()</span></code></a>). Cells of the
+original grid are matched to groups by group label through the mapping tables. The cells in
+the model output are found by their coordinates (within a quarter of a grid step).</p>
+<section id="checking-a-reconstruction">
+<span id="reconstruction-check"></span><h3>Checking a reconstruction<a class="headerlink" href="#checking-a-reconstruction" title="Link to this heading"></a></h3>
+<p>Why check: the reduced grid is a re-arrangement of the original one: groups are packed into
+latitude rows, and when <span class="math notranslate nohighlight">\(K\)</span> approaches the number of cells several groups share a row.
+A reconstruction that took a value from a neighbouring group’s column, or placed a value in
+the wrong cell, would look plausible on a map. The error would then be attributed to the
+clustering, which is judged by how closely the reconstructed field agrees with a full-grid
+simulation. The checks below separate the two: if the mapping is exact, any remaining
+difference comes from the grouping and the cell selection.</p>
+<p>What is checked: three things, in three places.</p>
+<ol class="arabic simple">
+<li><p><em>Before anything is written</em>, every reconstruction checks that the inputs belong
+together. The ID mapping and the compact map must describe the same groups; the number of
+groups must equal the <code class="docutils literal notranslate"><span class="pre">n_clusters</span></code> attribute of the model output, when it has one;
+every group’s columns must exist in the output; the output must hold no values in
+columns that no group owns (which would mean it comes from another run); and every
+mapped cell must exist on the original grid. A violation raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that
+names the files and counts. A group whose cells are all missing in the output stays
+missing on the full grid, with a warning.</p></li>
+<li><p><em>After writing</em>, <a class="reference internal" href="../reference/grid.html#climclusterpy.grid.validate_reconstruction_grid" title="climclusterpy.grid.validate_reconstruction_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_reconstruction_grid()</span></code></a> compares the
+reconstructed file with the original grid. It returns <code class="docutils literal notranslate"><span class="pre">True</span></code> only if the variable is
+present, the latitude and longitude arrays have the original shape and values, and the
+cells that are missing are exactly the cells that are not valid on the original grid.
+On failure it returns <code class="docutils literal notranslate"><span class="pre">False</span></code> and logs which of the three failed.</p></li>
+<li><p><em>The mapping itself</em> is tested by the round-trip test of the test suite (marker
+<code class="docutils literal notranslate"><span class="pre">roundtrip</span></code>, always run). It clusters a grid, writes a synthetic model output in which
+group <span class="math notranslate nohighlight">\(g\)</span> has the known value <span class="math notranslate nohighlight">\(10 g + t\)</span> at time step <span class="math notranslate nohighlight">\(t\)</span>,
+reconstructs it, and asserts that every valid cell holds the value of its group and every invalid cell is
+missing.</p></li>
+</ol>
+<p>How it is computed, in a small example: six valid cells with labels
+<span class="math notranslate nohighlight">\(g = (1, 1, 2, 3, 3, 3)\)</span> and a model output with one value per group at <span class="math notranslate nohighlight">\(t = 0\)</span>:
+<span class="math notranslate nohighlight">\(o = (10, 20, 30)\)</span>. The reconstruction is <span class="math notranslate nohighlight">\(\hat{y} = (10, 10, 20, 30, 30, 30)\)</span>.
+The round-trip test compares, for every valid cell and time step, the reconstructed value
+with the value of its group’s column in the model output:</p>
+<div class="math notranslate nohighlight">
+\[\max_{i,t} \left| \hat{y}_i(t) - o_{g(i)}(t) \right| \approx 0.\]</div>
+<p>The comparison is <code class="docutils literal notranslate"><span class="pre">numpy.allclose</span></code>, so it tolerates floating-point rounding and nothing
+larger. Every cell of group 3 reads <span class="math notranslate nohighlight">\(30\)</span>; had the reconstruction read the column of
+group 2 for one of them, the difference would be <span class="math notranslate nohighlight">\(10\)</span> and the test would fail. The test
+also requires every cell outside the valid mask to be missing.</p>
+<p>What passes and what fails: the round-trip test passes only when every valid cell matches its group’s
+value and every invalid cell is missing. The paper reports that the mapping reproduced
+all 28 reduced grids it reconstructed (two clusterings, sixteen cluster counts from 7 to
+60 678) bit for bit. The check does <em>not</em> measure how well the groups represent their cells:
+that is the accuracy against a full-grid simulation described in the paper, computed in the
+<code class="docutils literal notranslate"><span class="pre">climclusterpy-research</span></code> repository.</p>
+<p>To run the checks:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">reconstruct_original_grid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_reconstruction_grid</span>
+
+<span class="n">full</span> <span class="o">=</span> <span class="n">reconstruct_original_grid</span><span class="p">(</span><span class="s2">"vegc.nc"</span><span class="p">,</span> <span class="n">clusters</span><span class="o">=</span><span class="n">clusters</span><span class="p">)</span>   <span class="c1"># step 1 runs inside</span>
+<span class="k">assert</span> <span class="n">validate_reconstruction_grid</span><span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">clusters</span><span class="o">.</span><span class="n">registry</span><span class="p">,</span> <span class="n">var_name</span><span class="o">=</span><span class="s2">"vegc"</span><span class="p">)</span>  <span class="c1"># step 2</span>
+</pre></div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pytest<span class="w"> </span>-m<span class="w"> </span>roundtrip<span class="w">     </span><span class="c1"># step 3, in a clone of the repository, on the test suite's data</span>
+</pre></div>
+</div>
+<p>You can check your own model output the same way. The reconstructed value of every cell of a
+group must equal the value in the reduced-grid output at that group’s column, and a
+<code class="docutils literal notranslate"><span class="pre">numpy</span></code> comparison of the two files verifies this directly.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview.html" class="btn btn-neutral float-left" title="Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="limits.html" class="btn btn-neutral float-right" title="What a reduced grid cannot represent" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

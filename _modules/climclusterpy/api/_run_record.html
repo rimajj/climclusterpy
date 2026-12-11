@@ -1,0 +1,598 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>climclusterpy.api._run_record &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/logo.svg"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/supervision.html">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">How-to guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/cell_selection.html">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/supervision.html">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../explanation/index.html">Background</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/methods.html">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">climclusterpy.api._run_record</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for climclusterpy.api._run_record</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The run record of a finished run and :func:`load_clusters`, which reads it back."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._common</span><span class="w"> </span><span class="kn">import</span> <span class="n">_SAMPLED_CELL_CHOICES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._results</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreateClustersResult</span><span class="p">,</span> <span class="n">SupervisionResult</span>
+
+<span class="c1">#: The file in a create_clusters output folder that :func:`load_clusters` reads.</span>
+<span class="n">RUN_RECORD</span> <span class="o">=</span> <span class="s2">"climclusterpy_run.json"</span>
+
+
+<span class="c1">#: The saved original-grid description beside it (see :meth:`DataRegistry.save`).</span>
+<span class="n">ORIGINAL_GRID_FILE</span> <span class="o">=</span> <span class="s2">"original_grid.nc"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_json_safe</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``value`` with numpy scalars unwrapped and anything JSON cannot hold dropped."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">_json_safe</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_DROP</span><span class="p">:</span>
+                <span class="n">out</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span> <span class="o">=</span> <span class="n">v</span>
+        <span class="k">return</span> <span class="n">out</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">_json_safe</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">value</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_DROP</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">generic</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;=</span> <span class="mi">1000</span> <span class="k">else</span> <span class="n">_DROP</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">_DROP</span>
+
+
+<span class="n">_DROP</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_save_run_record</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">CreateClustersResult</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write what :func:`load_clusters` needs to rebuild ``result`` in a later session.</span>
+
+<span class="sd">    Paths are stored relative to the output folder, with ``/`` on every system, so the folder</span>
+<span class="sd">    can be moved or copied to another machine as a whole. A supervision table from outside</span>
+<span class="sd">    the folder is copied into ``&lt;output_dir&gt;/supervision/`` first, so that it moves with it</span>
+<span class="sd">    (finding 2.19; before, it was stored as a ``..`` path, which raised on Windows across</span>
+<span class="sd">    drives and pointed nowhere after a move). The record is written to a temporary name and</span>
+<span class="sd">    renamed, so a failure never leaves a half-written one.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">PurePath</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span>
+
+    <span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">inside</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">out</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">".."</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>  <span class="c1"># Windows: another drive</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">rel</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">inside</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PurePath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">PurePath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">out</span><span class="p">))</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+
+    <span class="n">supervision_csv</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">supervision</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">supervision</span><span class="o">.</span><span class="n">labels_csv</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">supervision_csv</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">supervision_csv</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="n">inside</span><span class="p">(</span><span class="n">supervision_csv</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="s2">"supervision"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">supervision_csv</span><span class="p">))</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">target</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">supervision_csv</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+        <span class="n">supervision_csv</span> <span class="o">=</span> <span class="n">target</span>
+
+    <span class="n">result</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">ORIGINAL_GRID_FILE</span><span class="p">))</span>
+    <span class="n">selected_csv</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">selected_cells</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">selected_csv</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"selected_cells_</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">n_clusters</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">selected_cells</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">selected_csv</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"climclusterpy create_clusters run"</span><span class="p">,</span>
+        <span class="s2">"climclusterpy_version"</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span>
+        <span class="s2">"written"</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">),</span>
+        <span class="s2">"n_clusters"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">,</span>
+        <span class="s2">"mode"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+        <span class="s2">"cell_selection"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">cell_selection</span><span class="p">,</span>
+        <span class="s2">"placement"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">placement</span><span class="p">,</span>
+        <span class="s2">"cells_per_cluster"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">cells_per_cluster</span><span class="p">,</span>
+        <span class="s2">"patches_per_cell"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">patches_per_cell</span><span class="p">,</span>
+        <span class="s2">"netcdf_files"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">netcdf_files</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="s2">"labels_csv"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">labels_csv</span><span class="p">),</span>
+        <span class="s2">"id_mapping_csv"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">id_mapping_csv</span><span class="p">),</span>
+        <span class="s2">"compact_map_csv"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">compact_map_csv</span><span class="p">),</span>
+        <span class="s2">"distributed_mapping_csv"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">distributed_mapping_csv</span><span class="p">),</span>
+        <span class="s2">"learned_metric_dir"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">learned_metric_dir</span><span class="p">),</span>
+        <span class="s2">"selected_cells_csv"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">selected_csv</span><span class="p">),</span>
+        <span class="s2">"original_grid"</span><span class="p">:</span> <span class="n">ORIGINAL_GRID_FILE</span><span class="p">,</span>
+        <span class="s2">"feature_columns"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">),</span>
+        <span class="s2">"supervision"</span><span class="p">:</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">supervision</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="p">{</span>
+            <span class="s2">"kind"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">supervision</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span>
+            <span class="s2">"n_classes"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">supervision</span><span class="o">.</span><span class="n">n_classes</span><span class="p">,</span>
+            <span class="s2">"labels_csv"</span><span class="p">:</span> <span class="n">rel</span><span class="p">(</span><span class="n">supervision_csv</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="s2">"diagnostics"</span><span class="p">:</span> <span class="n">_json_safe</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">final</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">RUN_RECORD</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">final</span> <span class="o">+</span> <span class="s2">".tmp"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">fh</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">final</span> <span class="o">+</span> <span class="s2">".tmp"</span><span class="p">,</span> <span class="n">final</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="load_clusters">
+<a class="viewcode-back" href="../../../reference/api.html#climclusterpy.load_clusters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_clusters</span><span class="p">(</span><span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CreateClustersResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reload the result of an earlier :func:`create_clusters` (or :func:`create_regions`) run.</span>
+
+<span class="sd">    The vegetation-model run between clustering and reconstruction usually takes days, so</span>
+<span class="sd">    this is how a later Python session gets back everything</span>
+<span class="sd">    :func:`reconstruct_original_grid` needs -- the mapping files, the per-cell labels and the</span>
+<span class="sd">    original-grid description -- from the run's output folder alone::</span>
+
+<span class="sd">        clusters = load_clusters("./clusters_2000")</span>
+<span class="sd">        full = reconstruct_original_grid("vegc.nc", clusters=clusters)</span>
+
+<span class="sd">    ``reconstruct_original_grid(..., clusters="./clusters_2000")`` does the same in one step.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    output_dir : str</span>
+<span class="sd">        The ``output_dir`` the run wrote to. It holds ``climclusterpy_run.json`` (written by</span>
+<span class="sd">        every run since version 0.3.0) and ``original_grid.nc``. The folder may have been moved:</span>
+<span class="sd">        paths are resolved relative to it.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    CreateClustersResult</span>
+<span class="sd">        As the original call returned it, except that ``supervision`` carries only the</span>
+<span class="sd">        label table (``labels`` is re-read from its CSV when it still exists) and</span>
+<span class="sd">        ``diagnostics`` only what could be stored as JSON.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If the folder, its run record, or a file the record names is missing.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..data.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataRegistry</span>
+
+    <span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">record_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">RUN_RECORD</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">record_path</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">out</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No such folder: </span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">RUN_RECORD</span><span class="si">}</span><span class="s2">. It is written by create_clusters/create_regions since "</span>
+            <span class="s2">"climclusterpy 0.3.0; for an older run, pass the pieces to reconstruct_original_grid "</span>
+            <span class="s2">"directly: registry=DataRegistry.from_soil_code(&lt;the soil_code input&gt;), "</span>
+            <span class="s2">"id_mapping_csv= and compact_map_csv= (both in that folder)."</span>
+        <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">record_path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+            <span class="n">record</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">,</span> <span class="ne">UnicodeDecodeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">record_path</span><span class="si">}</span><span class="s2"> is not a readable run record (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="n">required_keys</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"labels_csv"</span><span class="p">,</span>
+        <span class="s2">"netcdf_files"</span><span class="p">,</span>
+        <span class="s2">"id_mapping_csv"</span><span class="p">,</span>
+        <span class="s2">"compact_map_csv"</span><span class="p">,</span>
+        <span class="s2">"n_clusters"</span><span class="p">,</span>
+        <span class="s2">"mode"</span><span class="p">,</span>
+        <span class="s2">"original_grid"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">missing_keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">required_keys</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">record</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing_keys</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cell_selection"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"representative"</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">record_path</span><span class="si">}</span><span class="s2"> lacks the entries </span><span class="si">{</span><span class="n">missing_keys</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">[</span><span class="s1">'cell_selection'</span><span class="p">]</span><span class="si">}</span><span class="s2">; it was not "</span>
+            <span class="s2">"written by create_clusters/create_regions, or it was edited."</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="n">rel</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="c1"># Records written on Windows before 0.7.0 used backslashes.</span>
+        <span class="n">rel</span> <span class="o">=</span> <span class="n">rel</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">)</span>
+        <span class="n">full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">rel</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">required</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">full</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">RUN_RECORD</span><span class="si">}</span><span class="s2"> names </span><span class="si">{</span><span class="n">rel</span><span class="si">}</span><span class="s2">, which is missing from </span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">full</span>
+
+    <span class="n">labels_csv</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"labels_csv"</span><span class="p">])</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">labels_csv</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"cluster_label"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">labels</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">labels_csv</span><span class="si">}</span><span class="s2"> has no 'cluster_label' column; it is not a labels table."</span><span class="p">)</span>
+    <span class="c1"># The types create_clusters returned (finding 3.27).</span>
+    <span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">labels</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">labels</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="c1"># Reconstruction needs the mapping tables, the labels and the original grid; the forcing</span>
+    <span class="c1"># files may have been converted and deleted (finding 3.27).</span>
+    <span class="n">netcdf_files</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">gone</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rel_path</span> <span class="ow">in</span> <span class="n">record</span><span class="p">[</span><span class="s2">"netcdf_files"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">full</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span><span class="n">rel_path</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">full</span><span class="p">):</span>
+            <span class="n">gone</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">netcdf_files</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">full</span>
+    <span class="k">if</span> <span class="n">gone</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">gone</span><span class="p">)</span><span class="si">}</span><span class="s2"> reduced-grid NetCDF file(s) of </span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2"> are missing (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gone</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', ...'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">gone</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">); reconstruction does not need them."</span><span class="p">,</span>
+            <span class="ne">UserWarning</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"selected_cells_csv"</span><span class="p">),</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">supervision</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"supervision"</span><span class="p">):</span>
+        <span class="n">sup</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="s2">"supervision"</span><span class="p">]</span>
+        <span class="n">sup_csv</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span><span class="n">sup</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"labels_csv"</span><span class="p">),</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">sup_labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sup_csv</span><span class="p">)</span> <span class="k">if</span> <span class="n">sup_csv</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">sup_csv</span><span class="p">)</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+        <span class="n">supervision</span> <span class="o">=</span> <span class="n">SupervisionResult</span><span class="p">(</span>
+            <span class="n">labels</span><span class="o">=</span><span class="n">sup_labels</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">sup</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">],</span> <span class="n">n_classes</span><span class="o">=</span><span class="n">sup</span><span class="p">[</span><span class="s2">"n_classes"</span><span class="p">],</span> <span class="n">labels_csv</span><span class="o">=</span><span class="n">sup_csv</span>
+        <span class="p">)</span>
+    <span class="n">cell_selection_saved</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cell_selection"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">record</span><span class="p">[</span><span class="s2">"representative"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">CreateClustersResult</span><span class="p">(</span>
+        <span class="n">netcdf_files</span><span class="o">=</span><span class="n">netcdf_files</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+        <span class="n">labels_csv</span><span class="o">=</span><span class="n">labels_csv</span><span class="p">,</span>
+        <span class="n">id_mapping_csv</span><span class="o">=</span><span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"id_mapping_csv"</span><span class="p">]),</span>
+        <span class="n">compact_map_csv</span><span class="o">=</span><span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"compact_map_csv"</span><span class="p">]),</span>
+        <span class="n">registry</span><span class="o">=</span><span class="n">DataRegistry</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"original_grid"</span><span class="p">])),</span>
+        <span class="n">n_clusters</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"n_clusters"</span><span class="p">]),</span>
+        <span class="n">mode</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"mode"</span><span class="p">],</span>
+        <span class="n">cell_selection</span><span class="o">=</span><span class="n">cell_selection_saved</span><span class="p">,</span>
+        <span class="n">output_dir</span><span class="o">=</span><span class="n">out</span><span class="p">,</span>
+        <span class="n">supervision</span><span class="o">=</span><span class="n">supervision</span><span class="p">,</span>
+        <span class="n">feature_columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"feature_columns"</span><span class="p">,</span> <span class="p">[])),</span>
+        <span class="n">diagnostics</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"diagnostics"</span><span class="p">,</span> <span class="p">{})),</span>
+        <span class="n">cells_per_cluster</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cells_per_cluster"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+        <span class="n">patches_per_cell</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"patches_per_cell"</span><span class="p">),</span>
+        <span class="n">selected_cells</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="k">if</span> <span class="n">selected</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">distributed_mapping_csv</span><span class="o">=</span><span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"distributed_mapping_csv"</span><span class="p">)),</span>
+        <span class="n">learned_metric_dir</span><span class="o">=</span><span class="n">path</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"learned_metric_dir"</span><span class="p">),</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="c1"># Records from before the placement choice existed: the drawn choices were always</span>
+        <span class="c1"># written at their own position, medoid/centroid at the cluster's centre latitude.</span>
+        <span class="n">placement</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"placement"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="p">(</span><span class="s2">"native"</span> <span class="k">if</span> <span class="n">cell_selection_saved</span> <span class="ow">in</span> <span class="n">_SAMPLED_CELL_CHOICES</span> <span class="k">else</span> <span class="s2">"cluster_center"</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

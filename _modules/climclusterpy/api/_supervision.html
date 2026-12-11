@@ -1,0 +1,878 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>climclusterpy.api._supervision &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/logo.svg"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/supervision.html">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">How-to guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/cell_selection.html">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/supervision.html">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../explanation/index.html">Background</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/methods.html">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">climclusterpy.api._supervision</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for climclusterpy.api._supervision</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Supervision labels: :func:`compute_supervision` and the helpers that feed metric learning."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._compat</span><span class="w"> </span><span class="kn">import</span> <span class="n">renamed_arguments</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_CELLS_PER_SUPERVISION_CLASS</span><span class="p">,</span>
+    <span class="n">_DEFAULT_SUPERVISION_TRAITS</span><span class="p">,</span>
+    <span class="n">_MAX_SUPERVISION_CLASSES</span><span class="p">,</span>
+    <span class="n">_MIN_SUPERVISION_CLASSES</span><span class="p">,</span>
+    <span class="n">_REGION_SUPERVISION</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._results</span><span class="w"> </span><span class="kn">import</span> <span class="n">SupervisionResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_refuse_without_effect</span><span class="p">,</span>
+    <span class="n">_require_installed</span><span class="p">,</span>
+    <span class="n">_require_koppen_rules</span><span class="p">,</span>
+    <span class="n">_require_linkage</span><span class="p">,</span>
+    <span class="n">_require_n_clusters</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_supervision_labels</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">n_cells</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Extract a 1D label array from a SupervisionResult or array-like, checking length."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">SupervisionResult</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">supervision</span><span class="o">.</span><span class="n">y</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n_cells</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"supervision length (</span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">) must match the number of cells "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">n_cells</span><span class="si">}</span><span class="s2">). Supervision labels must be aligned row-for-row with features."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">y</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_supervision_granularity</span><span class="p">(</span><span class="n">n_cells</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of supervision classes to use when the caller does not say.</span>
+
+<span class="sd">    Roughly one class per :data:`_CELLS_PER_SUPERVISION_CLASS` cells, clamped to</span>
+<span class="sd">    ``[30, 674]``: enough classes to describe real ecological variation, few enough</span>
+<span class="sd">    that each still holds the neighbours LMNN needs to learn from.</span>
+<span class="sd">    """</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_cells</span> <span class="o">/</span> <span class="n">_CELLS_PER_SUPERVISION_CLASS</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">_MIN_SUPERVISION_CLASSES</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">_MAX_SUPERVISION_CLASSES</span><span class="p">,</span> <span class="n">target</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_supervision_for_lmnn</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">traits</span><span class="p">,</span>
+    <span class="n">supervision_data</span><span class="p">,</span>
+    <span class="n">ecoregions_shapefile</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ecoregion_id_column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">ecoregion_min_cells</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">include_dominant_type</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">supervision_granularity</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">features_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">climate_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">registry</span><span class="p">,</span>
+    <span class="n">linkage_method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">koppen_rules</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"peel2007"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SupervisionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Produce the LMNN label signal: from model-output traits, climate zones or ecoregions.</span>
+
+<span class="sd">    Trait labels come from clustering the model's own output traits — the strongest signal,</span>
+<span class="sd">    because it groups cells by the very quantity the reduced grid must reproduce.</span>
+<span class="sd">    Köppen–Geiger classes are derived from the climate input itself, and ecoregions from a</span>
+<span class="sd">    polygon file, so neither needs model output.</span>
+<span class="sd">    """</span>
+    <span class="n">n_cells</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">features_df</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">supervision_granularity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">k_sup</span> <span class="o">=</span> <span class="n">_default_supervision_granularity</span><span class="p">(</span><span class="n">n_cells</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">k_sup</span> <span class="o">=</span> <span class="n">_require_n_clusters</span><span class="p">(</span><span class="n">supervision_granularity</span><span class="p">,</span> <span class="n">n_cells</span><span class="p">,</span> <span class="s2">"supervision_granularity"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"given"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_given_supervision</span><span class="p">(</span><span class="n">traits</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"koppen_geiger"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">compute_supervision</span><span class="p">(</span>
+            <span class="s2">"koppen_geiger"</span><span class="p">,</span>
+            <span class="n">features</span><span class="o">=</span><span class="n">climate_df</span><span class="p">,</span>
+            <span class="n">koppen_rules</span><span class="o">=</span><span class="n">koppen_rules</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"supervision"</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"ecoregions"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">compute_supervision</span><span class="p">(</span>
+            <span class="s2">"ecoregions"</span><span class="p">,</span>
+            <span class="n">registry</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span>
+            <span class="n">ecoregions_shapefile</span><span class="o">=</span><span class="n">ecoregions_shapefile</span><span class="p">,</span>
+            <span class="n">ecoregion_id_column</span><span class="o">=</span><span class="n">ecoregion_id_column</span><span class="p">,</span>
+            <span class="n">ecoregion_min_cells</span><span class="o">=</span><span class="n">ecoregion_min_cells</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"supervision"</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..data.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_valid_cell_alignment</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..features.trait_ingest</span><span class="w"> </span><span class="kn">import</span> <span class="n">DOMINANT_TYPE_COLUMN</span><span class="p">,</span> <span class="n">build_trait_features_df</span>
+
+    <span class="n">traits_df</span> <span class="o">=</span> <span class="n">build_trait_features_df</span><span class="p">(</span>
+        <span class="n">supervision_data</span><span class="p">,</span>
+        <span class="n">registry</span><span class="p">,</span>
+        <span class="n">traits</span><span class="o">=</span><span class="n">traits</span><span class="p">,</span>
+        <span class="n">include_dominant_type</span><span class="o">=</span><span class="n">include_dominant_type</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">traits_df</span> <span class="o">=</span> <span class="n">require_valid_cell_alignment</span><span class="p">(</span><span class="n">traits_df</span><span class="p">,</span> <span class="n">registry</span><span class="p">,</span> <span class="s2">"The trait supervision table"</span><span class="p">)</span>
+
+    <span class="n">categorical</span> <span class="o">=</span> <span class="n">DOMINANT_TYPE_COLUMN</span> <span class="k">if</span> <span class="n">DOMINANT_TYPE_COLUMN</span> <span class="ow">in</span> <span class="n">traits_df</span><span class="o">.</span><span class="n">columns</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">compute_supervision</span><span class="p">(</span>
+        <span class="s2">"output"</span><span class="p">,</span>
+        <span class="n">features</span><span class="o">=</span><span class="n">traits_df</span><span class="p">,</span>
+        <span class="n">cell_ids</span><span class="o">=</span><span class="n">traits_df</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+        <span class="n">latitudes</span><span class="o">=</span><span class="n">traits_df</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+        <span class="n">longitudes</span><span class="o">=</span><span class="n">traits_df</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+        <span class="n">continuous_cols</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">traits</span><span class="p">),</span>
+        <span class="n">categorical_col</span><span class="o">=</span><span class="n">categorical</span><span class="p">,</span>
+        <span class="n">supervision_granularity</span><span class="o">=</span><span class="n">k_sup</span><span class="p">,</span>
+        <span class="n">supervision_linkage</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span>
+        <span class="n">output_dir</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"supervision"</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_aligned_supervision_labels</span><span class="p">(</span>
+    <span class="n">supervision</span><span class="p">:</span> <span class="n">SupervisionResult</span><span class="p">,</span> <span class="n">features_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return supervision labels in the exact row order of ``features_df``.</span>
+
+<span class="sd">    Length-only checks are not enough here: a label vector of the right size but the</span>
+<span class="sd">    wrong order trains the metric on mislabelled neighbours and produces clusters</span>
+<span class="sd">    that look plausible and are wrong. Matching is therefore by ``cell_id``.</span>
+<span class="sd">    """</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">supervision</span><span class="o">.</span><span class="n">labels</span>
+    <span class="k">if</span> <span class="s2">"cell_id"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">labels</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">supervision</span><span class="o">.</span><span class="n">y</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">features_df</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Supervision has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2"> labels for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">features_df</span><span class="p">)</span><span class="si">}</span><span class="s2"> cells and no 'cell_id' "</span>
+                <span class="s2">"column to align on."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">y</span>
+
+    <span class="k">if</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"The supervision labels name some cell ids more than once (e.g. "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">labels</span><span class="p">[</span><span class="s1">'cell_id'</span><span class="p">][</span><span class="n">labels</span><span class="p">[</span><span class="s1">'cell_id'</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">); each cell needs "</span>
+            <span class="s2">"one label."</span>
+        <span class="p">)</span>
+    <span class="n">merged</span> <span class="o">=</span> <span class="n">features_df</span><span class="p">[[</span><span class="s2">"cell_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+        <span class="n">labels</span><span class="p">[[</span><span class="s2">"cell_id"</span><span class="p">,</span> <span class="s2">"cluster_label"</span><span class="p">]],</span> <span class="n">on</span><span class="o">=</span><span class="s2">"cell_id"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">merged</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">n_missing</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">merged</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Supervision covers only </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n_missing</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="si">}</span><span class="s2"> clustered cells "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">n_missing</span><span class="si">}</span><span class="s2"> without a label). Supervision and climate input must describe the "</span>
+            <span class="s2">"same grid."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">merged</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_given_labels</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Labels handed in ready-made: a SupervisionResult, a table, an array or a ``.csv`` path."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="p">(</span><span class="n">SupervisionResult</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".csv"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_given_supervision</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SupervisionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wrap labels handed to ``create_clusters(supervision=)`` as a SupervisionResult."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">SupervisionResult</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">supervision</span>
+    <span class="n">labels_csv</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">)):</span>
+        <span class="n">labels_csv</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">labels_csv</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"supervision labels CSV not found: </span><span class="si">{</span><span class="n">labels_csv</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">supervision</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">labels_csv</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">"cluster_label"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">supervision</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"A supervision table needs a 'cluster_label' column (and a 'cell_id' column to "</span>
+                <span class="sa">f</span><span class="s2">"be matched to the grid by id); got columns </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">supervision</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">supervision</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"cluster_label"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="n">SupervisionResult</span><span class="p">(</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">table</span><span class="p">,</span>
+        <span class="n">kind</span><span class="o">=</span><span class="s2">"given"</span><span class="p">,</span>
+        <span class="n">n_classes</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()),</span>
+        <span class="n">labels_csv</span><span class="o">=</span><span class="n">labels_csv</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_supervision</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">supervision_data</span><span class="p">,</span> <span class="n">ecoregions_shapefile</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Turn ``create_clusters(supervision=...)`` into ``(source, traits)``.</span>
+
+<span class="sd">    ``source`` is ``"koppen_geiger"``, ``"ecoregions"``, ``"traits"`` or ``"given"``; the second</span>
+<span class="sd">    value is the tuple of trait names for ``"traits"``, the labels themselves for ``"given"``,</span>
+<span class="sd">    and ``None`` otherwise.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">_is_given_labels</span><span class="p">(</span><span class="n">supervision</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">supervision_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">ecoregions_shapefile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"supervision= already holds the labels, so supervision_data and "</span>
+                <span class="s2">"ecoregions_shapefile would be ignored. Drop them."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"given"</span><span class="p">,</span> <span class="n">supervision</span>
+    <span class="k">if</span> <span class="n">supervision</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">supervision_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">source</span><span class="p">,</span> <span class="n">traits</span> <span class="o">=</span> <span class="s2">"traits"</span><span class="p">,</span> <span class="n">_DEFAULT_SUPERVISION_TRAITS</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">source</span><span class="p">,</span> <span class="n">traits</span> <span class="o">=</span> <span class="s2">"koppen_geiger"</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">supervision</span> <span class="ow">in</span> <span class="n">_REGION_SUPERVISION</span><span class="p">:</span>
+            <span class="n">source</span><span class="p">,</span> <span class="n">traits</span> <span class="o">=</span> <span class="n">supervision</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">source</span><span class="p">,</span> <span class="n">traits</span> <span class="o">=</span> <span class="s2">"traits"</span><span class="p">,</span> <span class="p">(</span><span class="n">supervision</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">traits</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">supervision</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">traits</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">traits</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"supervision must be 'koppen_geiger', 'ecoregions', a trait name or a sequence "</span>
+                <span class="sa">f</span><span class="s2">"of trait names; got </span><span class="si">{</span><span class="n">supervision</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">clash</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">traits</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">_REGION_SUPERVISION</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">clash</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"supervision=</span><span class="si">{</span><span class="n">supervision</span><span class="si">!r}</span><span class="s2"> mixes </span><span class="si">{</span><span class="n">clash</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> with model-output traits. "</span>
+                <span class="sa">f</span><span class="s2">"Pass supervision=</span><span class="si">{</span><span class="n">clash</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> on its own, or only trait names."</span>
+            <span class="p">)</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="s2">"traits"</span>
+
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"traits"</span> <span class="ow">and</span> <span class="n">supervision_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"supervision=</span><span class="si">{</span><span class="n">supervision</span><span class="si">!r}</span><span class="s2"> names model-output trait(s), which are read from "</span>
+            <span class="s2">"supervision_data=: pass the model output (a directory of per-trait NetCDFs or a "</span>
+            <span class="s2">"per-cell CSV). supervision='koppen_geiger' or 'ecoregions' need no model output."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">!=</span> <span class="s2">"traits"</span> <span class="ow">and</span> <span class="n">supervision_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"supervision_data is only read for trait supervision; supervision=</span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2"> would "</span>
+            <span class="s2">"ignore it. Drop it, or name the trait(s) to learn from in supervision=."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"ecoregions"</span> <span class="ow">and</span> <span class="n">ecoregions_shapefile</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"supervision='ecoregions' needs ecoregions_shapefile=&lt;path to the polygon .shp&gt;."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">!=</span> <span class="s2">"ecoregions"</span> <span class="ow">and</span> <span class="n">ecoregions_shapefile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ecoregions_shapefile is only used with supervision='ecoregions'."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">source</span><span class="p">,</span> <span class="n">traits</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_labels_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read a supervision labels CSV and validate the canonical schema."""</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"cluster_label"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Supervision labels CSV </span><span class="si">{</span><span class="n">csv_path</span><span class="si">!r}</span><span class="s2"> is missing a 'cluster_label' column; "</span>
+            <span class="sa">f</span><span class="s2">"found columns </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">df</span>
+
+
+<div class="viewcode-block" id="compute_supervision">
+<a class="viewcode-back" href="../../../reference/api.html#climclusterpy.compute_supervision">[docs]</a>
+<span class="nd">@renamed_arguments</span><span class="p">(</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">"source"</span><span class="p">,</span>
+    <span class="n">features_df</span><span class="o">=</span><span class="s2">"features"</span><span class="p">,</span>
+    <span class="n">force_recompute</span><span class="o">=</span><span class="s2">"overwrite"</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="o">=</span><span class="s2">"supervision_granularity"</span><span class="p">,</span>
+    <span class="n">linkage_method</span><span class="o">=</span><span class="s2">"supervision_linkage"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_supervision</span><span class="p">(</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">features</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">registry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">ecoregions_shapefile</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ecoregion_id_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ECO_ID"</span><span class="p">,</span>
+    <span class="n">ecoregion_min_cells</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">cell_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">latitudes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">longitudes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">continuous_cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">categorical_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">cold_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">koppen_rules</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"peel2007"</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">supervision_granularity</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">supervision_linkage</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"complete"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SupervisionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the LMNN supervision label signal.</span>
+
+<span class="sd">    Three sources are supported via ``source``:</span>
+
+<span class="sd">    * ``"koppen_geiger"`` — climate classes derived from monthly climatology</span>
+<span class="sd">      features. Requires ``features`` carrying ``cell_id``, ``latitude``,</span>
+<span class="sd">      ``longitude`` and the monthly columns ``tas_month_01..12`` (°C) and</span>
+<span class="sd">      ``pr_month_01..12`` (mm/month). Import-light (no optional extras).</span>
+<span class="sd">    * ``"ecoregions"`` — WWF Ecoregions2017 polygons. Requires a</span>
+<span class="sd">      :class:`~climclusterpy.data.registry.DataRegistry` and a shapefile path.</span>
+<span class="sd">      **Needs the ``[ecoregions]`` extra** (``geopandas``); imported lazily.</span>
+<span class="sd">    * ``"output"`` — model-output trait clustering. Requires ``features`` with</span>
+<span class="sd">      the trait columns named in ``continuous_cols`` (plus an optional</span>
+<span class="sd">      ``categorical_col``), the parallel ``cell_ids``/``latitudes``/``longitudes``</span>
+<span class="sd">      arrays, and ``supervision_granularity``. Import-light.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source : str</span>
+<span class="sd">        ``"koppen_geiger"``, ``"ecoregions"`` or ``"output"``. Former name ``kind``</span>
+<span class="sd">        (deprecated).</span>
+<span class="sd">    features : pandas.DataFrame, optional</span>
+<span class="sd">        One row per grid cell. Required for ``"koppen_geiger"``: columns ``cell_id``,</span>
+<span class="sd">        ``latitude``, ``longitude`` (degrees), ``tas_month_01`` … ``tas_month_12`` (monthly</span>
+<span class="sd">        mean temperature, °C) and ``pr_month_01`` … ``pr_month_12`` (monthly precipitation,</span>
+<span class="sd">        mm per month); cells that cannot be classified (missing values) are left out of the</span>
+<span class="sd">        labels. Required for ``"output"``: the columns named in ``continuous_cols`` and, if</span>
+<span class="sd">        given, ``categorical_col``. Not used for ``"ecoregions"``. Former name</span>
+<span class="sd">        ``features_df`` (deprecated), now the name :func:`cluster_matrix` uses.</span>
+<span class="sd">    registry : DataRegistry, optional</span>
+<span class="sd">        ``"ecoregions"`` only, and required there: the grid whose land cells are assigned to</span>
+<span class="sd">        ecoregions (e.g. ``clusters.registry``, or one built with</span>
+<span class="sd">        :meth:`~climclusterpy.data.registry.DataRegistry.from_soil_code`).</span>
+<span class="sd">    ecoregions_shapefile : str, optional</span>
+<span class="sd">        ``"ecoregions"`` only, and required there: path to the polygon shapefile. A cell gets</span>
+<span class="sd">        the polygon its centre falls in or on, and a cell in no polygon gets the nearest</span>
+<span class="sd">        one. Polygons in another coordinate system are converted to longitude/latitude; a</span>
+<span class="sd">        file without one is assumed to be in longitude/latitude already.</span>
+<span class="sd">    ecoregion_id_column : str, optional</span>
+<span class="sd">        ``"ecoregions"`` only: the attribute column holding the region id (default</span>
+<span class="sd">        ``"ECO_ID"``). Its values become the class labels, so they must convert to integers.</span>
+<span class="sd">    ecoregion_min_cells : int, optional</span>
+<span class="sd">        ``"ecoregions"`` only: an ecoregion with fewer cells than this on the grid is merged</span>
+<span class="sd">        into the nearest larger one, preferring the same biome and realm within 1,500 km (see</span>
+<span class="sd">        :func:`climclusterpy.supervision.merge_small_ecoregions`), because metric learning</span>
+<span class="sd">        needs several same-class neighbours for every cell. Default 10; ``0`` keeps one class</span>
+<span class="sd">        per ecoregion. The merges are listed in ``ecoregion_merges_min&lt;n&gt;.csv`` beside the</span>
+<span class="sd">        labels.</span>
+<span class="sd">    cell_ids, latitudes, longitudes : array-like, optional</span>
+<span class="sd">        ``"output"`` only, and all three required there: the cell id and coordinates</span>
+<span class="sd">        (degrees) of each row of ``features``, in the same order. They are copied into</span>
+<span class="sd">        the labels table as given; a length other than that of ``features`` raises.</span>
+<span class="sd">    continuous_cols : list of str, optional</span>
+<span class="sd">        ``"output"`` only, and required there: the continuous trait columns of</span>
+<span class="sd">        ``features`` to cluster on. Each is standardized on its own (zero mean, unit</span>
+<span class="sd">        variance); a missing value is replaced by its column's mean first.</span>
+<span class="sd">    categorical_col : str, optional</span>
+<span class="sd">        ``"output"`` only: a column of integer category codes (e.g. a dominant vegetation</span>
+<span class="sd">        type) added to the continuous traits as unscaled one-hot indicator columns. Default</span>
+<span class="sd">        ``None``: no categorical trait.</span>
+<span class="sd">    supervision_granularity : int, optional</span>
+<span class="sd">        ``"output"`` only, and required there: how many classes to cut the trait dendrogram</span>
+<span class="sd">        into; the name :func:`create_clusters` uses. It is an upper bound; the dendrogram can</span>
+<span class="sd">        yield fewer, and the result's ``n_classes`` is the number actually obtained. Former</span>
+<span class="sd">        name ``n_clusters`` (deprecated).</span>
+<span class="sd">    supervision_linkage : str, optional</span>
+<span class="sd">        ``"output"`` only: the SciPy linkage method of the trait dendrogram, built under the</span>
+<span class="sd">        Euclidean distance (default ``"complete"``, as in the published results; it was</span>
+<span class="sd">        ``"average"`` before 0.4.0); the name :func:`create_clusters` uses. Former name</span>
+<span class="sd">        ``linkage_method`` (deprecated).</span>
+<span class="sd">    cold_threshold : float, optional</span>
+<span class="sd">        ``"koppen_geiger"`` only: the coldest-month mean temperature, in °C, that separates</span>
+<span class="sd">        temperate (C) from continental (D) climates (default 0.0; -3.0 is the other common</span>
+<span class="sd">        convention). A cell is temperate when its coldest month is warmer than this.</span>
+<span class="sd">    koppen_rules : str, optional</span>
+<span class="sd">        ``"koppen_geiger"`` only: the rule set. ``"peel2007"`` (default since 0.7.0) is the</span>
+<span class="sd">        definition of Peel et al. (2007), used unchanged by Beck et al. (2018, 2023) for the</span>
+<span class="sd">        current standard maps; ``"climclusterpy-0.6"`` reproduces the labels of climclusterpy</span>
+<span class="sd">        0.6 and earlier, which differ from Peel et al. in six points. See</span>
+<span class="sd">        :func:`climclusterpy.supervision.classify_koppen_from_features`.</span>
+<span class="sd">    output_dir : str, optional</span>
+<span class="sd">        Directory the underlying generator writes the labels CSV to. If ``None`` a</span>
+<span class="sd">        temporary directory is created. Earlier results in it are reused **only for the</span>
+<span class="sd">        same inputs**: for ``"ecoregions"`` the cell assignment is read back when the grid,</span>
+<span class="sd">        the shapefile (path, size and modification time) and ``ecoregion_id_column`` all</span>
+<span class="sd">        match the call that wrote it; for ``"output"`` the trait dendrogram is re-cut when</span>
+<span class="sd">        the trait matrix and ``supervision_linkage`` match. Anything else is computed afresh.</span>
+<span class="sd">        (Before 0.3.0 both were reused on the file name alone, so a second call with other</span>
+<span class="sd">        inputs in the same folder silently got the first call's labels.)</span>
+<span class="sd">    overwrite : bool, optional</span>
+<span class="sd">        ``"ecoregions"`` and ``"output"``: compute afresh even when a matching saved result</span>
+<span class="sd">        exists (default ``False``). Former name ``force_recompute`` (deprecated).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    SupervisionResult</span>
+<span class="sd">        The per-cell ``labels`` table (at least ``cell_id``, ``latitude``, ``longitude``</span>
+<span class="sd">        and ``cluster_label``), the ``source``, the number of classes ``n_classes`` and the path</span>
+<span class="sd">        of the written ``labels_csv``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        On an unknown ``source`` or missing required inputs.</span>
+<span class="sd">    ImportError</span>
+<span class="sd">        For ``source="ecoregions"`` without the ``[ecoregions]`` extra installed.</span>
+<span class="sd">    """</span>
+    <span class="n">n_clusters</span><span class="p">,</span> <span class="n">linkage_method</span> <span class="o">=</span> <span class="n">supervision_granularity</span><span class="p">,</span> <span class="n">supervision_linkage</span>
+    <span class="n">kinds</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"koppen_geiger"</span><span class="p">,</span> <span class="s2">"ecoregions"</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Unknown supervision source: </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">. Use 'koppen_geiger', 'ecoregions', or 'output'."</span>
+        <span class="p">)</span>
+    <span class="n">belongs</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"features"</span><span class="p">:</span> <span class="p">((</span><span class="n">features</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"koppen_geiger"</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)),</span>
+        <span class="s2">"registry"</span><span class="p">:</span> <span class="p">((</span><span class="n">registry</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ecoregions"</span><span class="p">,)),</span>
+        <span class="s2">"ecoregions_shapefile"</span><span class="p">:</span> <span class="p">((</span><span class="n">ecoregions_shapefile</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ecoregions"</span><span class="p">,)),</span>
+        <span class="s2">"ecoregion_id_column"</span><span class="p">:</span> <span class="p">((</span><span class="n">ecoregion_id_column</span><span class="p">,</span> <span class="s2">"ECO_ID"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ecoregions"</span><span class="p">,)),</span>
+        <span class="s2">"ecoregion_min_cells"</span><span class="p">:</span> <span class="p">((</span><span class="n">ecoregion_min_cells</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ecoregions"</span><span class="p">,)),</span>
+        <span class="s2">"cell_ids"</span><span class="p">:</span> <span class="p">((</span><span class="n">cell_ids</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"latitudes"</span><span class="p">:</span> <span class="p">((</span><span class="n">latitudes</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"longitudes"</span><span class="p">:</span> <span class="p">((</span><span class="n">longitudes</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"continuous_cols"</span><span class="p">:</span> <span class="p">((</span><span class="n">continuous_cols</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"categorical_col"</span><span class="p">:</span> <span class="p">((</span><span class="n">categorical_col</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"supervision_granularity"</span><span class="p">:</span> <span class="p">((</span><span class="n">n_clusters</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"supervision_linkage"</span><span class="p">:</span> <span class="p">((</span><span class="n">linkage_method</span><span class="p">,</span> <span class="s2">"complete"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)),</span>
+        <span class="s2">"cold_threshold"</span><span class="p">:</span> <span class="p">((</span><span class="n">cold_threshold</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"koppen_geiger"</span><span class="p">,)),</span>
+        <span class="s2">"koppen_rules"</span><span class="p">:</span> <span class="p">((</span><span class="n">koppen_rules</span><span class="p">,</span> <span class="s2">"peel2007"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"koppen_geiger"</span><span class="p">,)),</span>
+        <span class="s2">"overwrite"</span><span class="p">:</span> <span class="p">((</span><span class="n">overwrite</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ecoregions"</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="n">_refuse_without_effect</span><span class="p">(</span>
+        <span class="s2">"compute_supervision"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"for source=</span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">pair</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="n">kinds_of</span><span class="p">)</span> <span class="ow">in</span> <span class="n">belongs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kinds_of</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"koppen_geiger"</span><span class="p">:</span>
+        <span class="n">_require_koppen_rules</span><span class="p">(</span><span class="n">koppen_rules</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"output"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">continuous_cols</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">continuous_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">continuous_cols</span><span class="p">]</span>
+        <span class="n">_require_linkage</span><span class="p">(</span><span class="s2">"supervision_linkage"</span><span class="p">,</span> <span class="n">linkage_method</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">features</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">continuous_cols</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">c</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">continuous_cols</span><span class="p">,</span> <span class="o">*</span><span class="p">([</span><span class="n">categorical_col</span><span class="p">]</span> <span class="k">if</span> <span class="n">categorical_col</span> <span class="k">else</span> <span class="p">[])]</span>
+                <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">features</span><span class="o">.</span><span class="n">columns</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"source='output': features has no column(s) </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">; it has "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">columns</span><span class="p">)[:</span><span class="mi">20</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
+                <span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">arr</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="p">(</span><span class="s2">"cell_ids"</span><span class="p">,</span> <span class="n">cell_ids</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"latitudes"</span><span class="p">,</span> <span class="n">latitudes</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"longitudes"</span><span class="p">,</span> <span class="n">longitudes</span><span class="p">),</span>
+            <span class="p">):</span>
+                <span class="k">if</span> <span class="n">arr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"source='output': </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
+                        <span class="s2">"rows of features; they must describe the same rows, in order."</span>
+                    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"ecoregions"</span><span class="p">:</span>
+        <span class="n">_require_installed</span><span class="p">(</span><span class="s2">"geopandas"</span><span class="p">,</span> <span class="s2">"source='ecoregions'"</span><span class="p">,</span> <span class="s2">"ecoregions"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">output_dir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"climclu_supervision_"</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"koppen_geiger"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">features</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"source='koppen_geiger' requires features."</span><span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..supervision.koppen_geiger</span><span class="w"> </span><span class="kn">import</span> <span class="n">perform_koppen_geiger_assignment</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="n">perform_koppen_geiger_assignment</span><span class="p">(</span>
+            <span class="n">features_df</span><span class="o">=</span><span class="n">features</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">cold_threshold</span><span class="o">=</span><span class="n">cold_threshold</span><span class="p">,</span>
+            <span class="n">rules</span><span class="o">=</span><span class="n">koppen_rules</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">labels_csv</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"labels_csv"</span><span class="p">]</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">_read_labels_csv</span><span class="p">(</span><span class="n">labels_csv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SupervisionResult</span><span class="p">(</span>
+            <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"koppen_geiger"</span><span class="p">,</span>
+            <span class="n">n_classes</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"n_clusters"</span><span class="p">]),</span>
+            <span class="n">labels_csv</span><span class="o">=</span><span class="n">labels_csv</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"ecoregions"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">registry</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">ecoregions_shapefile</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"source='ecoregions' requires both `registry` and `ecoregions_shapefile`."</span>
+            <span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..supervision.ecoregions</span><span class="w"> </span><span class="kn">import</span> <span class="n">perform_ecoregion_assignment</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="n">perform_ecoregion_assignment</span><span class="p">(</span>
+            <span class="n">registry</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span>
+            <span class="n">ecoregions_shapefile</span><span class="o">=</span><span class="n">ecoregions_shapefile</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">ecoregion_id_column</span><span class="o">=</span><span class="n">ecoregion_id_column</span><span class="p">,</span>
+            <span class="n">force_recompute</span><span class="o">=</span><span class="n">overwrite</span><span class="p">,</span>
+            <span class="n">min_cells</span><span class="o">=</span><span class="n">ecoregion_min_cells</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">labels_csv</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"labels_csv"</span><span class="p">]</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">_read_labels_csv</span><span class="p">(</span><span class="n">labels_csv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SupervisionResult</span><span class="p">(</span>
+            <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"ecoregions"</span><span class="p">,</span>
+            <span class="n">n_classes</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"n_clusters"</span><span class="p">]),</span>
+            <span class="n">labels_csv</span><span class="o">=</span><span class="n">labels_csv</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"output"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">features</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">continuous_cols</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"source='output' requires features and continuous_cols."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cell_ids</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">latitudes</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">longitudes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"source='output' requires cell_ids, latitudes and longitudes arrays."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n_clusters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"source='output' requires supervision_granularity."</span><span class="p">)</span>
+        <span class="n">n_clusters</span> <span class="o">=</span> <span class="n">_require_n_clusters</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">))</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..supervision.traits</span><span class="w"> </span><span class="kn">import</span> <span class="n">perform_trait_assignment</span>
+
+        <span class="n">labels_csv</span> <span class="o">=</span> <span class="n">perform_trait_assignment</span><span class="p">(</span>
+            <span class="n">features_df</span><span class="o">=</span><span class="n">features</span><span class="p">,</span>
+            <span class="n">cell_ids</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cell_ids</span><span class="p">),</span>
+            <span class="n">latitudes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">latitudes</span><span class="p">),</span>
+            <span class="n">longitudes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">longitudes</span><span class="p">),</span>
+            <span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">continuous_cols</span><span class="o">=</span><span class="n">continuous_cols</span><span class="p">,</span>
+            <span class="n">categorical_col</span><span class="o">=</span><span class="n">categorical_col</span><span class="p">,</span>
+            <span class="n">linkage_method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span>
+            <span class="n">force_recompute</span><span class="o">=</span><span class="n">overwrite</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">_read_labels_csv</span><span class="p">(</span><span class="n">labels_csv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SupervisionResult</span><span class="p">(</span>
+            <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"output"</span><span class="p">,</span>
+            <span class="n">n_classes</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cluster_label"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()),</span>
+            <span class="n">labels_csv</span><span class="o">=</span><span class="n">labels_csv</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Unknown supervision source: </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">. Use 'koppen_geiger', 'ecoregions', or 'output'."</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

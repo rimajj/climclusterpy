@@ -1,0 +1,834 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supervision labels &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Grid building &amp; reconstruction" href="grid.html" />
+    <link rel="prev" title="Clustering &amp; metric learning" href="clustering.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/supervision.html">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-to guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../howto/inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/cell_selection.html">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/cell_selection.html#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../howto/resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../howto/resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Background</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/methods.html">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reference</a></li>
+      <li class="breadcrumb-item active">Supervision labels</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/rimajj/climclusterpy/blob/main/docs/src/reference/supervision.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="supervision-labels">
+<h1>Supervision labels<a class="headerlink" href="#supervision-labels" title="Link to this heading"></a></h1>
+<p>LMNN class labels come from three sources, and all three produce the same
+<code class="docutils literal notranslate"><span class="pre">cell_id,</span> <span class="pre">latitude,</span> <span class="pre">longitude,</span> <span class="pre">cluster_label</span></code> table. <a class="reference internal" href="api.html#climclusterpy.compute_supervision" title="climclusterpy.compute_supervision"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_supervision()</span></code></a>
+is the easiest way to reach them. The generators below, all importable from
+<code class="docutils literal notranslate"><span class="pre">climclusterpy.supervision</span></code>, give finer control.</p>
+<section id="koppengeiger-climate-zones">
+<span id="module-climclusterpy.supervision"></span><h2>Köppen–Geiger climate zones<a class="headerlink" href="#koppengeiger-climate-zones" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.perform_koppen_geiger_assignment">
+<span class="sig-name descname"><span class="pre">perform_koppen_geiger_assignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aggregation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'koppen_geiger'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cold_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'peel2007'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/koppen_geiger.html#perform_koppen_geiger_assignment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.perform_koppen_geiger_assignment" title="Link to this definition"></a></dt>
+<dd><p>Assign cells to Köppen–Geiger zones and save the result.</p>
+<p>This function mirrors the interface of perform_ecoregion_assignment()
+to allow seamless substitution in the LMNN pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features_df</strong> (<em>DataFrame</em>) – DataFrame with cell features including monthly climatologies</p></li>
+<li><p><strong>output_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Directory to save output files</p></li>
+<li><p><strong>aggregation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Part of the file name: the labels are written to
+<code class="docutils literal notranslate"><span class="pre">koppen_geiger_labels_&lt;aggregation&gt;.csv</span></code> (default <code class="docutils literal notranslate"><span class="pre">&quot;koppen_geiger&quot;</span></code>).</p></li>
+<li><p><strong>cold_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Temperature threshold for C/D boundary</p></li>
+<li><p><strong>rules</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <code class="docutils literal notranslate"><span class="pre">&quot;peel2007&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;climclusterpy-0.6&quot;</span></code>; see
+<a class="reference internal" href="#climclusterpy.supervision.classify_koppen_from_features" title="climclusterpy.supervision.classify_koppen_from_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_koppen_from_features()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span> <span class="pre">with</span> <span class="pre">keys</span></code></p></li>
+<li><p><strong>- labels_csv</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">saved</span> <span class="pre">labels</span> <span class="pre">CSV</span> <span class="pre">file</span></code>)</p></li>
+<li><p><strong>- n_clusters</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Number</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">KG</span> <span class="pre">zones</span> <span class="pre">found</span></code>)</p></li>
+<li><p><strong>- zone_counts</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span> <span class="pre">mapping</span> <span class="pre">KG</span> <span class="pre">codes</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">cell</span> <span class="pre">counts</span></code>)</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.assign_cells_to_koppen_geiger">
+<span class="sig-name descname"><span class="pre">assign_cells_to_koppen_geiger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cold_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'peel2007'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/koppen_geiger.html#assign_cells_to_koppen_geiger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.assign_cells_to_koppen_geiger" title="Link to this definition"></a></dt>
+<dd><p>Assign each cell to a Köppen-Geiger climate zone.</p>
+<p>Uses the monthly climatology features from the features DataFrame to
+classify cells. The output format matches the ecoregion assignment format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features_df</strong> (<em>DataFrame</em>) – DataFrame with columns:
+- cell_id, latitude, longitude
+- tas_month_01..tas_month_12 (monthly mean temperature °C)
+- pr_month_01..pr_month_12 (monthly precipitation mm/month)</p></li>
+<li><p><strong>cold_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Temperature threshold for C/D boundary (default 0.0°C)</p></li>
+<li><p><strong>rules</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <code class="docutils literal notranslate"><span class="pre">&quot;peel2007&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;climclusterpy-0.6&quot;</span></code>; see
+<a class="reference internal" href="#climclusterpy.supervision.classify_koppen_from_features" title="climclusterpy.supervision.classify_koppen_from_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_koppen_from_features()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>DataFrame with columns</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">cluster_label</span></code>)</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">where</span> <span class="pre">cluster_label</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">KG</span> <span class="pre">class</span> <span class="pre">code</span> <span class="pre">(1-30).</span></code></p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Cells</span> <span class="pre">with</span> <span class="pre">code</span> <span class="pre">0</span> <span class="pre">(unclassified)</span> <span class="pre">are</span> <span class="pre">excluded.</span></code></p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>DataFrame</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.classify_koppen_from_features">
+<span class="sig-name descname"><span class="pre">classify_koppen_from_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cold_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'peel2007'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/koppen_geiger.html#classify_koppen_from_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.classify_koppen_from_features" title="Link to this definition"></a></dt>
+<dd><p>Classify cells into the 30 Köppen–Geiger classes from their monthly climatology.</p>
+<p>The default rules (<code class="docutils literal notranslate"><span class="pre">rules=&quot;peel2007&quot;</span></code>) are the definition of Peel et al. (2007, Table 1),
+which Beck et al. (2018, <em>Sci. Data</em> 5:180214; 2023, <em>Sci. Data</em> 10:724) use unchanged for
+the current standard maps. With MAT the annual mean temperature, MAP the annual
+precipitation, Thot/Tcold the warmest/coldest month, Tmon10 the number of months above
+10 °C, Pdry the driest month, and Psdry/Pswet/Pwdry/Pwwet the driest and wettest month of
+summer and winter:</p>
+<ul class="simple">
+<li><p><strong>B</strong> (arid) takes precedence over all other classes: B if MAP &lt; 10 Pth, BW if
+MAP &lt; 5 Pth, else BS; h if MAT ≥ 18 °C, else k. Pth = 2 MAT if more than 70 % of MAP
+falls in winter, 2 MAT + 28 if more than 70 % falls in summer, else 2 MAT + 14.</p></li>
+<li><p><strong>A</strong>: not B, Tcold ≥ 18 °C. Af: Pdry ≥ 60 mm; Am: not Af, Pdry ≥ 100 − MAP/25;
+Aw: not Af, Pdry &lt; 100 − MAP/25.</p></li>
+<li><p><strong>C</strong>: not B, Thot &gt; 10 °C, <code class="docutils literal notranslate"><span class="pre">cold_threshold</span></code> &lt; Tcold &lt; 18 °C. <strong>D</strong>: not B,
+Thot &gt; 10 °C, Tcold ≤ <code class="docutils literal notranslate"><span class="pre">cold_threshold</span></code>. <strong>E</strong>: not B, Thot ≤ 10 °C (ET: Thot &gt; 0 °C,
+EF: Thot ≤ 0 °C).</p></li>
+<li><p>Second letter of C and D: s if Psdry &lt; 40 mm and Psdry &lt; Pwwet/3; w if
+Pwdry &lt; Pswet/10; f otherwise. When both s and w hold, s if more precipitation falls
+in winter than in summer, else w (Beck et al. 2018).</p></li>
+<li><p>Third letter: a if Thot ≥ 22 °C; b if not a and Tmon10 ≥ 4; d (D only) if not a or b
+and Tcold &lt; −38 °C; c otherwise.</p></li>
+<li><p>Summer and winter are the warmer and the colder of the half-years April–September and
+October–March, decided for each cell by their mean temperature (April–September counts
+as summer when the two are equal).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">rules=&quot;climclusterpy-0.6&quot;</span></code> reproduces the rules of climclusterpy 0.1 to 0.6. They differ
+from Peel et al. in six points: dry summer/winter in C compare the driest month with
+annual precipitation (MAP/3, MAP/10) instead of the wettest month of the other half-year;
+D uses 30 mm and its own dry-season tests; when both s and w hold, C becomes w and D
+becomes s; polar (E) overrides arid (B); d overrides a and b; summer is April–September
+in the northern and October–March in the southern hemisphere; and a cell whose warmest
+month is exactly 10 °C gets no class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – Columns <code class="docutils literal notranslate"><span class="pre">tas_month_01</span></code> … <code class="docutils literal notranslate"><span class="pre">tas_month_12</span></code> (monthly mean temperature, °C),
+<code class="docutils literal notranslate"><span class="pre">pr_month_01</span></code> … <code class="docutils literal notranslate"><span class="pre">pr_month_12</span></code> (monthly precipitation, mm per month) and
+<code class="docutils literal notranslate"><span class="pre">latitude</span></code> (degrees).</p></li>
+<li><p><strong>cold_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – The coldest-month temperature, in °C, that separates C from D (default 0.0, as in
+Peel et al.; −3.0 is the other common convention).</p></li>
+<li><p><strong>rules</strong> (<code class="docutils literal notranslate"><span class="pre">{&quot;peel2007&quot;,</span> <span class="pre">&quot;climclusterpy-0.6&quot;}</span></code>, <em>optional</em>) – The rule set (default <code class="docutils literal notranslate"><span class="pre">&quot;peel2007&quot;</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One integer code per cell (1-30, see <code class="xref py py-data docutils literal notranslate"><span class="pre">KG_LABELS</span></code>); 0 where the monthly values
+are missing.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a monthly column or <code class="docutils literal notranslate"><span class="pre">latitude</span></code> is missing, or <code class="docutils literal notranslate"><span class="pre">rules</span></code> is unknown.</p>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<p>Peel, M. C., Finlayson, B. L., McMahon, T. A. (2007): Updated world map of the
+Köppen-Geiger climate classification. <em>Hydrol. Earth Syst. Sci.</em> 11, 1633-1644.
+Beck, H. E. et al. (2018): Present and future Köppen-Geiger climate classification maps at
+1-km resolution. <em>Sci. Data</em> 5, 180214. Beck, H. E. et al. (2023): High-resolution (1 km)
+Köppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Sci. Data</em> 10, 724.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.get_koppen_geiger_label">
+<span class="sig-name descname"><span class="pre">get_koppen_geiger_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/koppen_geiger.html#get_koppen_geiger_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.get_koppen_geiger_label" title="Link to this definition"></a></dt>
+<dd><p>Get the string label for a KG class code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Integer class code (1-30)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">String</span> <span class="pre">label</span> <span class="pre">(e.g.</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Cfa&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;BWh&quot;</span></code><code class="xref py py-class docutils literal notranslate"><span class="pre">)</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;Unknown&quot;</span></code> if invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">KG_LABELS</span></code> maps each of the 30 Köppen–Geiger class codes to its name (<code class="docutils literal notranslate"><span class="pre">&quot;Af&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;BWh&quot;</span></code>, …), and <code class="docutils literal notranslate"><span class="pre">LABEL_TO_CODE</span></code> is the reverse.</p>
+</section>
+<section id="vegetation-model-output-traits">
+<h2>Vegetation-model output traits<a class="headerlink" href="#vegetation-model-output-traits" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.perform_trait_assignment">
+<span class="sig-name descname"><span class="pre">perform_trait_assignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">longitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_clusters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continuous_cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">categorical_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linkage_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'complete'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_recompute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/traits.html#perform_trait_assignment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.perform_trait_assignment" title="Link to this definition"></a></dt>
+<dd><p>Cluster output-derived features by hierarchical agglomeration.</p>
+<p>Uses direct Euclidean linkage on the multivariate feature matrix. The
+feature matrix does not depend on n_clusters, so the dendrogram is identical for
+every n_clusters value: it is saved in <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> and re-cut by later calls.
+It is reused only for the same feature matrix and linkage method – its file name
+carries a fingerprint of both – so a call with other traits, cells or values in
+the same folder builds its own. <code class="docutils literal notranslate"><span class="pre">force_recompute=True</span></code> rebuilds it regardless.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Absolute</span> <span class="pre">path</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">the</span> <span class="pre">cluster</span> <span class="pre">labels</span> <span class="pre">CSV</span> <span class="pre">with</span> <span class="pre">columns</span></code></p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">cluster_label.</span></code></p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>features_df</strong> (<em>DataFrame</em>)</p></li>
+<li><p><strong>cell_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>latitudes</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>longitudes</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>n_clusters</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>output_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>continuous_cols</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>categorical_col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>linkage_method</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>force_recompute</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.build_trait_feature_matrix">
+<span class="sig-name descname"><span class="pre">build_trait_feature_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continuous_cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">categorical_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/traits.html#build_trait_feature_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.build_trait_feature_matrix" title="Link to this definition"></a></dt>
+<dd><p>Build the multivariate feature matrix for clustering.</p>
+<dl class="simple">
+<dt>Steps:</dt><dd><ol class="arabic simple">
+<li><p>Z-score standardize each continuous column independently.</p></li>
+<li><p>One-hot encode the categorical column (if given), unscaled.</p></li>
+<li><p>Column-stack: [continuous_z…, type_onehot…].</p></li>
+</ol>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features_df</strong> (<em>DataFrame</em>) – DataFrame with one row per valid cell, containing at least
+the columns in <code class="docutils literal notranslate"><span class="pre">continuous_cols</span></code> (and <code class="docutils literal notranslate"><span class="pre">categorical_col</span></code> if set).</p></li>
+<li><p><strong>continuous_cols</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – Names of continuous feature columns to z-score.</p></li>
+<li><p><strong>categorical_col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Optional name of the categorical (integer) column to
+one-hot encode.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Feature</span> <span class="pre">matrix</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(n_cells</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">n_continuous</span> <span class="pre">+</span> <span class="pre">n_types).</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.build_trait_feature_table">
+<span class="sig-name descname"><span class="pre">build_trait_feature_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">longitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continuous_cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">categorical_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/traits.html#build_trait_feature_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.build_trait_feature_table" title="Link to this definition"></a></dt>
+<dd><p>Build a features DataFrame for selected-cell selection.</p>
+<p>Used with the existing <code class="docutils literal notranslate"><span class="pre">precomputed_features</span></code> selection method, which
+merges on (latitude, longitude) and picks the cell whose feature vector is
+closest (raw Euclidean) to the cluster centroid. Because that selector does
+NOT standardize, the continuous columns are z-scored here so that the
+representative is chosen in the same balanced, scale-free feature space used
+for clustering. Latitude/longitude are included only as plain metadata
+columns (for the merge), not as clustering features. The one-hot type
+columns are unit indicators, already comparable in magnitude to the
+z-scored continuous features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>DataFrame with columns</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">longitude,</span></code>)</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">&lt;continuous_cols...&gt;</span> <span class="pre">(z-scored)</span></code>, and <code class="xref py py-class docutils literal notranslate"><span class="pre">&lt;categorical&gt;_&lt;value&gt;...</span> <span class="pre">one-hot</span></code></p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">columns.</span></code></p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>features_df</strong> (<em>DataFrame</em>)</p></li>
+<li><p><strong>cell_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>latitudes</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>longitudes</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>continuous_cols</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>categorical_col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>DataFrame</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="ecoregion-polygons">
+<h2>Ecoregion polygons<a class="headerlink" href="#ecoregion-polygons" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ecoregion supervision needs the <code class="docutils literal notranslate"><span class="pre">[ecoregions]</span></code> extra (<code class="docutils literal notranslate"><span class="pre">geopandas</span></code>).
+See <a class="reference internal" href="../install.html"><span class="doc">Install climclusterpy</span></a>.</p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.perform_ecoregion_assignment">
+<span class="sig-name descname"><span class="pre">perform_ecoregion_assignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ecoregions_shapefile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aggregation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'monthly'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ecoregion_id_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ECO_ID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_recompute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_merge_km</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1500.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/ecoregions.html#perform_ecoregion_assignment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.perform_ecoregion_assignment" title="Link to this definition"></a></dt>
+<dd><p>Assign cells to ecoregions, in place of clustering.</p>
+<p>Returns the same structure as perform_hierarchical_clustering, so the ecoregions can
+stand in for a clustering.</p>
+<p>Reuses an existing labels CSV in <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>, skipping the expensive spatial
+assignment, only when it was written for the same grid, the same shapefile (path, size,
+modification time) and the same <code class="docutils literal notranslate"><span class="pre">ecoregion_id_column</span></code> – recorded in a <code class="docutils literal notranslate"><span class="pre">.inputs</span></code> file
+beside it. A labels CSV without that record, or with another one, is never reused.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>registry</strong> (<a class="reference internal" href="toplevel.html#climclusterpy.data.DataRegistry" title="climclusterpy.data.registry.DataRegistry"><em>DataRegistry</em></a>) – DataRegistry containing grid information</p></li>
+<li><p><strong>ecoregions_shapefile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Path to ecoregions .shp file</p></li>
+<li><p><strong>output_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Directory to save labels CSV</p></li>
+<li><p><strong>aggregation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Aggregation type (used for filename compatibility)</p></li>
+<li><p><strong>ecoregion_id_column</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Column name for ecoregion IDs in shapefile</p></li>
+<li><p><strong>force_recompute</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Assign afresh even when a matching labels CSV exists.</p></li>
+<li><p><strong>min_cells</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Merge every ecoregion with fewer cells than this into a larger neighbour
+(see <a class="reference internal" href="#climclusterpy.supervision.merge_small_ecoregions" title="climclusterpy.supervision.merge_small_ecoregions"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_small_ecoregions()</span></code></a>); the shapefile’s <code class="docutils literal notranslate"><span class="pre">BIOME_NUM</span></code> and <code class="docutils literal notranslate"><span class="pre">REALM</span></code>
+columns, when present, steer the merge. Default 0: no merge, one class per
+ecoregion. The merges are listed in <code class="docutils literal notranslate"><span class="pre">ecoregion_merges_min&lt;min_cells&gt;.csv</span></code>
+beside the labels.</p></li>
+<li><p><strong>max_merge_km</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance cap of the preferred merge targets, in km.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>dict with keys</strong> (<code class="docutils literal notranslate"><span class="pre">'n_clusters'</span></code> (number of <code class="xref py py-class docutils literal notranslate"><span class="pre">classes</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">after</span> <span class="pre">any</span> <span class="pre">merge)</span></code>, <code class="docutils literal notranslate"><span class="pre">'method'</span></code><code class="xref py py-class docutils literal notranslate"><span class="pre">,</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'labels_csv'</span></code>, <code class="docutils literal notranslate"><span class="pre">'ecoregion_id_column'</span></code>, <code class="docutils literal notranslate"><span class="pre">'min_cells'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'merges_csv'</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> without</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">a</span> <span class="pre">merge)</span></code></p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.assign_cells_to_ecoregions">
+<span class="sig-name descname"><span class="pre">assign_cells_to_ecoregions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ecoregions_gdf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ecoregion_id_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ECO_ID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nearest_km</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/ecoregions.html#assign_cells_to_ecoregions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.assign_cells_to_ecoregions" title="Link to this definition"></a></dt>
+<dd><p>Assign each valid grid cell to an ecoregion based on spatial intersection.</p>
+<p>Uses vectorized spatial join (geopandas.sjoin) for fast assignment. A cell whose centre
+lies in no polygon (a coastal cell, typically) gets the nearest polygon, as long as that
+polygon is at most <code class="docutils literal notranslate"><span class="pre">max_nearest_km</span></code> away (great-circle distance from the cell centre to
+the polygon’s nearest point). A cell farther away means the shapefile does not cover the
+grid, or is in other coordinates, and raises (finding 2.7; before, every cell took the
+nearest polygon at any distance, so a grid in Italy could be labelled with a region in
+Australia).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>registry</strong> (<a class="reference internal" href="toplevel.html#climclusterpy.data.DataRegistry" title="climclusterpy.data.DataRegistry"><em>DataRegistry</em></a>) – DataRegistry containing grid information and valid cell mask</p></li>
+<li><p><strong>ecoregions_gdf</strong> (<em>gpd.GeoDataFrame</em>) – GeoDataFrame with ecoregion polygons</p></li>
+<li><p><strong>ecoregion_id_column</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Column name in the shapefile containing ecoregion IDs</p></li>
+<li><p><strong>max_nearest_km</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – Largest distance, in km, at which a cell outside every polygon still
+takes the nearest one (default <code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_NEAREST_KM</span></code>). <code class="docutils literal notranslate"><span class="pre">None</span></code> removes the
+limit (the behaviour before 0.7.0).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>DataFrame with columns</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">cluster_label</span></code>)</p></li>
+<li><p><strong>where cluster_label is the ecoregion ID. Exactly one row per valid cell</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">a</span> <span class="pre">cell</span> <span class="pre">that</span></code>)</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matches</span> <span class="pre">several</span> <span class="pre">ecoregions</span> <span class="pre">(on</span> <span class="pre">a</span> <span class="pre">shared</span> <span class="pre">border</span></code>, or <code class="xref py py-class docutils literal notranslate"><span class="pre">equally</span> <span class="pre">near</span> <span class="pre">two)</span> <span class="pre">keeps</span> <span class="pre">the</span> <span class="pre">lowest</span></code></p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">id</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">with</span> <span class="pre">a</span> <span class="pre">warning.</span></code></p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – </p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.merge_small_ecoregions">
+<span class="sig-name descname"><span class="pre">merge_small_ecoregions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">biome</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">realm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_km</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1500.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/ecoregions.html#merge_small_ecoregions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.merge_small_ecoregions" title="Link to this definition"></a></dt>
+<dd><p>Absorb every ecoregion with fewer than <code class="docutils literal notranslate"><span class="pre">min_cells</span></code> cells into a larger neighbour.</p>
+<p>Metric learning draws several same-class neighbours for every cell, which a region with
+only a few cells on the grid cannot supply. Each such region is merged, in one pass, into
+the <em>nearest</em> region that has at least <code class="docutils literal notranslate"><span class="pre">min_cells</span></code> cells, where nearest is the smallest
+great-circle distance between any cell of the one and any cell of the other (so a region
+that touches the target wins over one whose middle happens to be closer). Among the
+regions within <code class="docutils literal notranslate"><span class="pre">max_km</span></code>, one of the same biome and realm is preferred, then one of the
+same realm, then any; only when no large region lies within <code class="docutils literal notranslate"><span class="pre">max_km</span></code> (a remote island)
+is the nearest one of the same biome, then any, taken at any distance. Only regions that
+are already large enough are targets, so no chains form and the order the small regions
+are processed in does not matter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – One row per grid cell with <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code> (degrees) and
+<code class="docutils literal notranslate"><span class="pre">cluster_label</span></code> (the ecoregion id), e.g. from <a class="reference internal" href="#climclusterpy.supervision.assign_cells_to_ecoregions" title="climclusterpy.supervision.assign_cells_to_ecoregions"><code class="xref py py-func docutils literal notranslate"><span class="pre">assign_cells_to_ecoregions()</span></code></a>.
+Other columns are carried through unchanged.</p></li>
+<li><p><strong>min_cells</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>optional</em>) – Smallest number of cells a region keeps its own class with (default 10). <code class="docutils literal notranslate"><span class="pre">0</span></code> or
+<code class="docutils literal notranslate"><span class="pre">1</span></code> merges nothing.</p></li>
+<li><p><strong>biome</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.Series.html#pandas.Series" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.Series</span></code></a>, <em>optional</em>) – Each region’s biome and realm (<code class="docutils literal notranslate"><span class="pre">{region</span> <span class="pre">id:</span> <span class="pre">value}</span></code>), e.g. the <code class="docutils literal notranslate"><span class="pre">BIOME_NUM</span></code> and
+<code class="docutils literal notranslate"><span class="pre">REALM</span></code> attributes of Ecoregions2017. Without one, the preference for it is left out
+and distance alone decides among the remaining candidates.</p></li>
+<li><p><strong>realm</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.Series.html#pandas.Series" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.Series</span></code></a>, <em>optional</em>) – Each region’s biome and realm (<code class="docutils literal notranslate"><span class="pre">{region</span> <span class="pre">id:</span> <span class="pre">value}</span></code>), e.g. the <code class="docutils literal notranslate"><span class="pre">BIOME_NUM</span></code> and
+<code class="docutils literal notranslate"><span class="pre">REALM</span></code> attributes of Ecoregions2017. Without one, the preference for it is left out
+and distance alone decides among the remaining candidates.</p></li>
+<li><p><strong>max_km</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – Distance cap of the preferred targets, in km (default 1,500).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>merged</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">labels</span></code> with <code class="docutils literal notranslate"><span class="pre">cluster_label</span></code> replaced by the merged class (the id of the region
+it was absorbed into, or its own).</p></li>
+<li><p><strong>merges</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – One row per absorbed region: <code class="docutils literal notranslate"><span class="pre">source_id</span></code>, <code class="docutils literal notranslate"><span class="pre">source_cells</span></code>, <code class="docutils literal notranslate"><span class="pre">target_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">target_cells</span></code>, <code class="docutils literal notranslate"><span class="pre">rule</span></code> (which preference chose the target), <code class="docutils literal notranslate"><span class="pre">distance_km</span></code> and,
+when given, the biome and realm of both.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">min_cells</span></code> is negative, a required column is missing, a region lacks a biome or
+    realm entry, or no region has <code class="docutils literal notranslate"><span class="pre">min_cells</span></code> cells.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<em>DataFrame</em>, <em>DataFrame</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="climclusterpy.supervision.DEFAULT_MERGE_MAX_KM">
+<span class="sig-name descname"><span class="pre">DEFAULT_MERGE_MAX_KM</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1500.0</span></em><a class="headerlink" href="#climclusterpy.supervision.DEFAULT_MERGE_MAX_KM" title="Link to this definition"></a></dt>
+<dd><p>Convert a string or number to a floating point number, if possible.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.load_ecoregions_shapefile">
+<span class="sig-name descname"><span class="pre">load_ecoregions_shapefile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shapefile_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/ecoregions.html#load_ecoregions_shapefile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.load_ecoregions_shapefile" title="Link to this definition"></a></dt>
+<dd><p>Load an ecoregions shapefile.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shapefile_path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Path to the .shp file</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">GeoDataFrame</span> <span class="pre">with</span> <span class="pre">ecoregion</span> <span class="pre">polygons</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">attributes</span></code></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – </p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.supervision.compute_ecoregion_centers">
+<span class="sig-name descname"><span class="pre">compute_ecoregion_centers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_labels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/supervision/ecoregions.html#compute_ecoregion_centers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.supervision.compute_ecoregion_centers" title="Link to this definition"></a></dt>
+<dd><p>Compute center coordinates for each ecoregion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df_labels</strong> (<em>DataFrame</em>) – DataFrame with columns: cell_id, latitude, longitude, cluster_label</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>DataFrame with columns</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">cluster_label</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">center_lat</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">center_lon</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="daily-input-helpers">
+<h2>Daily-input helpers<a class="headerlink" href="#daily-input-helpers" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.features.monthly_climatology_from_daily">
+<span class="sig-name descname"><span class="pre">monthly_climatology_from_daily</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp_da</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prec_da</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/features/climate.html#monthly_climatology_from_daily"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.features.monthly_climatology_from_daily" title="Link to this definition"></a></dt>
+<dd><p>Reduce daily temperature and precipitation to 12-month climatologies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>temp_da</strong> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>) – Daily mean temperature with a <code class="docutils literal notranslate"><span class="pre">time</span></code> dimension (°C).</p></li>
+<li><p><strong>prec_da</strong> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>) – Daily precipitation with a <code class="docutils literal notranslate"><span class="pre">time</span></code> dimension (mm/day).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>temp_clim</strong> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>) – Mean temperature per calendar month, dims <code class="docutils literal notranslate"><span class="pre">(month,</span> <span class="pre">...)</span></code> with
+<code class="docutils literal notranslate"><span class="pre">month</span></code> in 1–12 (°C).</p></li>
+<li><p><strong>prec_clim</strong> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>) – Mean precipitation <em>total</em> per calendar month, dims <code class="docutils literal notranslate"><span class="pre">(month,</span> <span class="pre">...)</span></code>
+(mm/month).</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><em>DataArray</em></a>, <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><em>DataArray</em></a>]</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Precipitation needs two steps, not one. Grouping daily values by calendar
+month and summing would add up every year’s rain into one figure; resampling
+to monthly totals first and only then averaging across years gives the
+per-month total the classification rules are defined on.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="climclusterpy.features.to_celsius">
+<span class="sig-name descname"><span class="pre">to_celsius</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">da</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/climclusterpy/features/climate.html#to_celsius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#climclusterpy.features.to_celsius" title="Link to this definition"></a></dt>
+<dd><p>Return the temperature series in °C, converting from Kelvin if needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>da</strong> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>) – Temperature series in either °C or K.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The same series in °C.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="clustering.html" class="btn btn-neutral float-left" title="Clustering &amp; metric learning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="grid.html" class="btn btn-neutral float-right" title="Grid building &amp; reconstruction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

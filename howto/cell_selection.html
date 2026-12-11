@@ -1,0 +1,599 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose the simulated cells &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reconstruct the original grid" href="reconstruct.html" />
+    <link rel="prev" title="Build an LMNN supervision signal" href="supervision.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/supervision.html">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/supervision.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutorials/reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How-to guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/supervision.html">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/supervision.html#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Background</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/methods.html">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/methods.html#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../explanation/limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">How-to guides</a></li>
+      <li class="breadcrumb-item active">Choose the simulated cells</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/rimajj/climclusterpy/blob/main/docs/src/howto/cell_selection.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="choose-the-simulated-cells">
+<h1>Choose the simulated cells<a class="headerlink" href="#choose-the-simulated-cells" title="Link to this heading"></a></h1>
+<p>You run the model on one or a few cells of each group, and
+<a class="reference internal" href="../reference/api.html#climclusterpy.reconstruct_original_grid" title="climclusterpy.reconstruct_original_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">reconstruct_original_grid()</span></code></a> gives every original cell the result of its
+group. The argument <code class="docutils literal notranslate"><span class="pre">cell_selection</span></code> of <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a> and
+<a class="reference internal" href="../reference/api.html#climclusterpy.create_regions" title="climclusterpy.create_regions"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_regions()</span></code></a> sets which cells these are.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">cell_selection</span></code></p></th>
+<th class="head"><p>Cells simulated per group</p></th>
+<th class="head"><p>Needs, and when to use it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code></p></td>
+<td><p>1, the member with the smallest summed distance to the others</p></td>
+<td><p>A learned distance (<code class="docutils literal notranslate"><span class="pre">locally_weighted=True</span></code>). The default whenever one exists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code></p></td>
+<td><p>1, the member nearest the group mean</p></td>
+<td><p>Nothing extra. The default for Euclidean clustering.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code></p></td>
+<td><p>1, drawn at random</p></td>
+<td><p>Nothing to compute. A baseline.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code>, drawn at random</p></td>
+<td><p>Nothing to compute. Spreads the patches of the group over several cells, so the result
+samples the range of climate within the group.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (the default of <a class="reference internal" href="../reference/api.html#climclusterpy.create_clusters" title="climclusterpy.create_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_clusters()</span></code></a>) means <code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code> with a
+learned distance and <code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code> otherwise. The paper calls <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code> the <em>representative mode</em>, <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> the <em>random mode</em> and
+<code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code> the <em>distributed mode</em>. The two drawn choices compute no distance matrix
+and no centroid, so they are cheap.</p>
+<section id="patches">
+<h2>Patches<a class="headerlink" href="#patches" title="Link to this heading"></a></h2>
+<p>Some vegetation models simulate several independent patches per cell and average them,
+because establishment, mortality and disturbance are stochastic and one patch is only one
+realisation of the vegetation. LPJmL-FIT simulates 25 patches per cell; LPJ-GUESS
+simulates replicate patches. If your model simulates one patch per cell, set <code class="docutils literal notranslate"><span class="pre">npatch</span></code> to
+the number of cells you want to simulate per group (see <a class="reference internal" href="#stochastic-models"><span class="std std-ref">Models with random processes or more than one stable state</span></a>); with one
+cell per group the defaults work.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">npatch</span></code> is the number of patches simulated for each group in total. The default is
+250.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code> is the number of cells over which these patches are spread. It
+applies to <code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code> only, and each drawn cell is run with
+<code class="docutils literal notranslate"><span class="pre">npatch</span> <span class="pre">//</span> <span class="pre">cells_per_cluster</span></code> patches. A split that does not divide evenly
+(<code class="docutils literal notranslate"><span class="pre">npatch=25,</span> <span class="pre">cells_per_cluster=4</span></code>) is refused.</p></li>
+</ul>
+<p>With a single selected cell, all <code class="docutils literal notranslate"><span class="pre">npatch</span></code> patches sample the climate of that cell. With
+<code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code>, they sample <code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code> cells of the group. Every choice
+simulates the same total number of patches per group, so the cost is the same and the
+results are comparable:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_clusters</span>
+
+<span class="n">one</span> <span class="o">=</span> <span class="n">create_clusters</span><span class="p">(</span><span class="s2">"climate/"</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">67</span><span class="p">,</span> <span class="n">cell_selection</span><span class="o">=</span><span class="s2">"random"</span><span class="p">,</span>
+                      <span class="n">npatch</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">"grid_random/"</span><span class="p">)</span>
+<span class="n">one</span><span class="o">.</span><span class="n">patches_per_cell</span>        <span class="c1"># 25  -&gt; 67 cells x 25 patches</span>
+
+<span class="n">many</span> <span class="o">=</span> <span class="n">create_clusters</span><span class="p">(</span><span class="s2">"climate/"</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">67</span><span class="p">,</span> <span class="n">cell_selection</span><span class="o">=</span><span class="s2">"distributed"</span><span class="p">,</span>
+                       <span class="n">npatch</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">cells_per_cluster</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                       <span class="n">output_dir</span><span class="o">=</span><span class="s2">"grid_distributed/"</span><span class="p">)</span>
+<span class="n">many</span><span class="o">.</span><span class="n">patches_per_cell</span>       <span class="c1"># 1   -&gt; 1675 cells x 1 patch</span>
+<span class="n">many</span><span class="o">.</span><span class="n">selected_cells</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>  <span class="c1"># cluster_label, cell_id, latitude, longitude, slot</span>
+</pre></div>
+</div>
+<p>Set the model’s number of patches per cell (<code class="docutils literal notranslate"><span class="pre">npatch</span></code> in LPJmL) to <code class="docutils literal notranslate"><span class="pre">patches_per_cell</span></code>.
+The package also writes the value into the global attributes of every NetCDF file
+(<code class="docutils literal notranslate"><span class="pre">patches_per_cell</span></code>, <code class="docutils literal notranslate"><span class="pre">npatch_per_cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">cell_selection</span></code>),
+so a run script can read it from the file.</p>
+</section>
+<section id="models-with-random-processes-or-more-than-one-stable-state">
+<span id="stochastic-models"></span><h2>Models with random processes or more than one stable state<a class="headerlink" href="#models-with-random-processes-or-more-than-one-stable-state" title="Link to this heading"></a></h2>
+<p>A model can give different results for two cells with nearly the same input. There are two
+reasons:</p>
+<ul class="simple">
+<li><p>The model draws random numbers per cell (fire ignition, the order in which plant types
+are processed, establishment and mortality). The random sequence of a cell usually depends
+on its position in the grid, so it differs between the full run and the reduced run.</p></li>
+<li><p>The model has more than one stable state. A small difference in the input, or in the
+random numbers, decides which state a cell ends in.</p></li>
+</ul>
+<p>With one simulated cell per group, that cell’s single outcome is copied to every cell of
+the group. This holds for models with one patch per cell too. An LPJmL 6 test reported the
+following for 2 000 Euclidean clusters with one simulated cell each. In cold regions the
+litter carbon of a cell ended in one of two states (about 3 or 60 kgC m⁻²), and within one
+cluster about 40 % of the cells were in the high state. One simulated cell in Yakutia stood
+for 612 cells, was in the high state, and alone raised the global litter carbon by 49 PgC
+(9.4 %). For the fire outputs the agreement cell by cell was low (R² of 0.42 for fire
+carbon and 0.19 for burnt fraction). These are one tester’s numbers for one model version.</p>
+<p>For such a model, simulate several cells per group with <code class="docutils literal notranslate"><span class="pre">cell_selection=&quot;distributed&quot;</span></code>.
+Reconstruction then gives every cell the mean (or median) over the simulated cells of its
+group, which averages the random outcomes and samples both states:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">create_clusters</span><span class="p">(</span><span class="s2">"climate/"</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">cell_selection</span><span class="o">=</span><span class="s2">"distributed"</span><span class="p">,</span>
+                       <span class="n">npatch</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">cells_per_cluster</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                       <span class="n">output_dir</span><span class="o">=</span><span class="s2">"grid_distributed/"</span><span class="p">)</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">patches_per_cell</span>   <span class="c1"># 1: five cells per group, one patch each</span>
+</pre></div>
+</div>
+<p>The reduced grid then has <code class="docutils literal notranslate"><span class="pre">n_clusters</span> <span class="pre">×</span> <span class="pre">cells_per_cluster</span></code> cells, so for the same cost
+you use fewer groups. Which split is better depends on the model and the output; the
+package has not been tested on this question for LPJmL 6. A mean over a few cells reduces
+the error of group totals but cannot show which cell is in which state: the reconstructed
+map shows the group mean in every cell.</p>
+</section>
+<section id="properties-of-the-selected-cells">
+<h2>Properties of the selected cells<a class="headerlink" href="#properties-of-the-selected-cells" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Climate and soil: the package averages no climate. A selected cell carries its own
+forcing, its own soil depth and its own static fields. The soil code (soil type) of the
+LPJmL-FIT layout is the exception: with <code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code> the written cell gets
+the <strong>most common soil code of its group</strong>, as in the published runs, while depth and
+climate come from the chosen cell. <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code> write each drawn cell’s
+own soil code. <a class="reference internal" href="../reference/api.html#climclusterpy.subset_inputs" title="climclusterpy.subset_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">subset_inputs()</span></code></a> cuts other soil inputs (pH, texture)
+from the chosen cell, so they can disagree with the written soil code.</p></li>
+<li><p>Latitude: every choice writes a cell at the latitude of the cell whose climate it
+carries (<code class="docutils literal notranslate"><span class="pre">placement=&quot;native&quot;</span></code>, the default since 0.3.0). Latitude sets day length,
+which is how position reaches the vegetation when radiation comes from a forcing file.
+<code class="docutils literal notranslate"><span class="pre">placement=&quot;cluster_center&quot;</span></code> restores the layout before 0.3.0 for <code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code>, at the cluster’s centre latitude, which put some cells up to 107° away
+from the latitude of the climate they carry.</p></li>
+<li><p>Longitude: <code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> do not keep it. The cells of one
+latitude row are packed side by side, one source cell apart, starting at the westernmost
+selected cell. Almost every cell therefore sits at a longitude that is not its own.
+<code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code> writes every drawn cell at its own latitude and longitude; only a
+repeated cell moves to a free longitude in its row. <code class="docutils literal notranslate"><span class="pre">slot_sources</span></code> on the result lists,
+for every written cell, its position on the reduced grid, the position of its source
+cell and whether the two agree (<code class="docutils literal notranslate"><span class="pre">at_source</span></code>). A model input that the model finds by
+coordinate must therefore be cut with <a class="reference internal" href="../reference/api.html#climclusterpy.subset_inputs" title="climclusterpy.subset_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">subset_inputs()</span></code></a>, which
+handles this, and never read from the original file at the reduced grid’s coordinates.</p></li>
+<li><p>Repeats in small clusters: a cluster with fewer members than <code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code> has
+every member repeated as often as fits, plus a random remainder. The package writes a
+repeat at another longitude of the same latitude row (and adds extra columns east of the
+grid at the same spacing if a row is full), so a repeat is a separate model cell with its
+own random draws. <code class="docutils literal notranslate"><span class="pre">diagnostics[&quot;n_repeated_slots&quot;]</span></code> counts them.</p></li>
+</ul>
+</section>
+<section id="keep-cells-from-being-selected">
+<h2>Keep cells from being selected<a class="headerlink" href="#keep-cells-from-being-selected" title="Link to this heading"></a></h2>
+<p>The grouping does not see properties that are not among its features, so the selected cell
+can be a poor choice in such a property, for example a coastal cell with almost no land.
+<code class="docutils literal notranslate"><span class="pre">candidate_cells</span></code> names the cells that may be selected. Pass a field on the input grid
+(true or non-zero means the cell may be selected) or one value per cell:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+
+<span class="n">landfrac</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s2">"landfrac.nc"</span><span class="p">)[</span><span class="s2">"landfrac"</span><span class="p">]</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">create_clusters</span><span class="p">(</span><span class="s2">"climate/"</span><span class="p">,</span> <span class="n">n_clusters</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+                       <span class="n">candidate_cells</span><span class="o">=</span><span class="n">landfrac</span> <span class="o">&gt;=</span> <span class="mf">0.05</span><span class="p">,</span>
+                       <span class="n">output_dir</span><span class="o">=</span><span class="s2">"grid_2000/"</span><span class="p">)</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">[</span><span class="s2">"candidate_cells"</span><span class="p">]</span>   <span class="c1"># how many cells were excluded</span>
+</pre></div>
+</div>
+<p>An excluded cell stays in its group and is reconstructed like every other cell. With
+<code class="docutils literal notranslate"><span class="pre">&quot;centroid&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;medoid&quot;</span></code> the package takes the best cell among the candidates. With
+<code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;distributed&quot;</span></code> it draws among the candidates. A group without any
+candidate uses all its cells, and the run warns how many groups this concerns. This differs
+from <code class="docutils literal notranslate"><span class="pre">land_mask</span></code> and <code class="docutils literal notranslate"><span class="pre">grid</span></code>, which remove cells from the grid altogether.</p>
+</section>
+<section id="reproducibility">
+<h2>Reproducibility<a class="headerlink" href="#reproducibility" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">seed</span></code> seeds the draw (default 0). The same seed and the same clustering give the same
+cells at any <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code>, and with <code class="docutils literal notranslate"><span class="pre">seed=None</span></code> every call draws afresh.</p>
+</section>
+<section id="draw-cells-without-building-a-grid">
+<h2>Draw cells without building a grid<a class="headerlink" href="#draw-cells-without-building-a-grid" title="Link to this heading"></a></h2>
+<p>From a label table, <a class="reference internal" href="../reference/api.html#climclusterpy.draw_cells" title="climclusterpy.draw_cells"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw_cells()</span></code></a> makes the same draw and returns the
+same cells as <code class="docutils literal notranslate"><span class="pre">selected_cells</span></code>, without extracting any climate or writing any file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_cells</span>
+
+<span class="n">labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">many</span><span class="o">.</span><span class="n">labels_csv</span><span class="p">)</span>   <span class="c1"># cluster_labels_with_coords_nr_of_clusters_67.csv</span>
+<span class="n">cells</span> <span class="o">=</span> <span class="n">draw_cells</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="s2">"distributed"</span><span class="p">,</span> <span class="n">cells_per_cluster</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">cells</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"cluster_label"</span><span class="p">)</span><span class="o">.</span><span class="n">cell_id</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>   <span class="c1"># distinct cells per cluster</span>
+</pre></div>
+</div>
+<p>You can use it to inspect a draw before building a grid, to draw many seeds cheaply, or to
+emulate a choice on the output of a model that you have already run on every cell.</p>
+</section>
+<section id="reconstruction">
+<h2>Reconstruction<a class="headerlink" href="#reconstruction" title="Link to this heading"></a></h2>
+<p>After you have run the model on the written grid, reconstruct the output:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">reconstruct_original_grid</span>
+
+<span class="n">full</span> <span class="o">=</span> <span class="n">reconstruct_original_grid</span><span class="p">(</span><span class="s2">"lpjml_output/vegc.nc"</span><span class="p">,</span> <span class="n">many</span><span class="p">)</span>             <span class="c1"># mean</span>
+<span class="n">median</span> <span class="o">=</span> <span class="n">reconstruct_original_grid</span><span class="p">(</span><span class="s2">"lpjml_output/vegc.nc"</span><span class="p">,</span> <span class="n">many</span><span class="p">,</span>
+                                   <span class="n">aggregate</span><span class="o">=</span><span class="s2">"median"</span><span class="p">)</span>                     <span class="c1"># median</span>
+</pre></div>
+</div>
+<p>The function chooses the distributed path from the result, so you pass nothing else. The
+model output can use LPJmL’s <code class="docutils literal notranslate"><span class="pre">lat</span></code>/<code class="docutils literal notranslate"><span class="pre">lon</span></code> names, can have its empty margins trimmed and
+can have any file name, because the function finds the selected cells by coordinate.</p>
+<p><code class="docutils literal notranslate"><span class="pre">aggregate</span></code> sets how the function combines a cluster’s cells into the value that every member receives:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code> (default)</dt><dd><p>The same operation the vegetation model applies across the patches <em>inside</em> one cell, so
+25 cells × 1 patch is directly comparable to 1 cell × 25 patches.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;median&quot;</span></code></dt><dd><p>Less sensitive to one outlying cell.</p>
+</dd>
+</dl>
+<p>The function ignores missing values in the output. A cluster none of whose cells has a value
+stays NaN and is logged.</p>
+</section>
+<section id="models-that-read-their-own-inputs">
+<h2>Models that read their own inputs<a class="headerlink" href="#models-that-read-their-own-inputs" title="Link to this heading"></a></h2>
+<p>A model run usually reads more per-cell inputs than the climate and static fields that the
+package clustered on (wind, deposition, soil chemistry, slopes, …). Build only the grid and
+its mapping, then cut every input the run reads to the drawn cells.
+<a class="reference internal" href="../reference/api.html#climclusterpy.subset_inputs" title="climclusterpy.subset_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">subset_inputs()</span></code></a> cuts NetCDF inputs for any model and also reads LPJmL’s
+binary formats. The example below uses LPJmL-FIT: its <code class="docutils literal notranslate"><span class="pre">climate/</span></code> directory follows the
+fixed file layout with a <code class="docutils literal notranslate"><span class="pre">soil_code</span></code> file, and the <code class="docutils literal notranslate"><span class="pre">.clm</span></code> conversion is specific to LPJmL.
+For another model, pass <code class="docutils literal notranslate"><span class="pre">climate=</span></code> and <code class="docutils literal notranslate"><span class="pre">static=</span></code> as usual and cut your own NetCDF inputs:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">climclusterpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert_netcdf_to_clm</span><span class="p">,</span> <span class="n">create_regions</span><span class="p">,</span> <span class="n">subset_inputs</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">create_regions</span><span class="p">(</span>
+    <span class="s2">"climate/"</span><span class="p">,</span> <span class="s2">"deploy/cluster_labels.csv"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>   <span class="c1"># the cut nearest 1 % of the cells</span>
+    <span class="n">cell_selection</span><span class="o">=</span><span class="s2">"distributed"</span><span class="p">,</span> <span class="n">npatch</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">cells_per_cluster</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">write_fields</span><span class="o">=</span><span class="p">(</span><span class="s2">"soil_code"</span><span class="p">,),</span>                              <span class="c1"># no climate read or written</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"grid_1pct/"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1"># with climate= and static={"soil": ...}: write_fields=("soil",)</span>
+<span class="n">convert_netcdf_to_clm</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">cluster_files</span><span class="p">,</span> <span class="s2">"grid_1pct/clm/"</span><span class="p">,</span>
+                      <span class="n">soil_code_file</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">netcdf_files</span><span class="p">[</span><span class="s2">"soil_code"</span><span class="p">])</span>
+<span class="n">subset_inputs</span><span class="p">(</span>
+    <span class="n">grid</span><span class="p">,</span>
+    <span class="p">[</span><span class="s2">"input/wind.clm"</span><span class="p">,</span> <span class="s2">"input/soil.bin"</span><span class="p">,</span> <span class="s2">"input/ndep.clm.json"</span><span class="p">,</span> <span class="s2">"input/extra.nc"</span><span class="p">],</span>
+    <span class="s2">"grid_1pct/inputs/"</span><span class="p">,</span>
+    <span class="n">source_grid</span><span class="o">=</span><span class="s2">"input/grid.bin"</span><span class="p">,</span>                             <span class="c1"># the full run's grid file</span>
+    <span class="n">target_grid</span><span class="o">=</span><span class="s2">"grid_1pct/clm/&lt;the .grid.clm written above&gt;"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">soil_code_file</span></code> names the file that defines the grid. The function reads the name of
+its variable from the file, so a static field called <code class="docutils literal notranslate"><span class="pre">soil</span></code> works as well as
+<code class="docutils literal notranslate"><span class="pre">soil_code</span></code>. <a class="reference internal" href="../explanation/limits.html"><span class="doc">What a reduced grid cannot represent</span></a> lists the inputs that cannot be cut this way
+(inputs that point to other cells) and describes <code class="docutils literal notranslate"><span class="pre">cluster_mean</span></code>, which writes the mean of
+the group for fractions such as lake fraction, land fraction and land use.</p>
+<p>The cutting handles two things that a hand-written cutter would otherwise have to handle:</p>
+<ul class="simple">
+<li><p>Cell order: LPJmL reads <code class="docutils literal notranslate"><span class="pre">.clm</span></code> inputs by position. The package numbers cells
+latitude-major and LPJmL’s global <code class="docutils literal notranslate"><span class="pre">grid.bin</span></code> is longitude-major, so a positional join
+between them is silently wrong. <a class="reference internal" href="../reference/api.html#climclusterpy.subset_inputs" title="climclusterpy.subset_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">subset_inputs()</span></code></a> and
+<a class="reference internal" href="../reference/toplevel.html#climclusterpy.io.cell_index_in_grid" title="climclusterpy.io.cell_index_in_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">cell_index_in_grid()</span></code></a> match every cell by coordinate.</p></li>
+<li><p>Repeated cells at shifted longitudes: a region with fewer cells than
+<code class="docutils literal notranslate"><span class="pre">cells_per_cluster</span></code> repeats cells at the next free longitude of the same row (2 317 of
+16 850 slots at 674 regions × 25 on the global half-degree grid). An input the model finds
+<em>by coordinate</em> (a NetCDF) would read the wrong place there. <code class="docutils literal notranslate"><span class="pre">grid.slot_sources</span></code> lists
+every slot’s position and source, and <a class="reference internal" href="../reference/api.html#climclusterpy.subset_inputs" title="climclusterpy.subset_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">subset_inputs()</span></code></a> writes NetCDF
+inputs on the reduced grid’s lattice with each slot holding its source cell’s values, which
+avoids the problem.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="supervision.html" class="btn btn-neutral float-left" title="Build an LMNN supervision signal" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="reconstruct.html" class="btn btn-neutral float-right" title="Reconstruct the original grid" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

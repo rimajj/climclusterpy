@@ -1,0 +1,864 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>climclusterpy.api._metric &mdash; climclusterpy 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=f2cc2102" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/logo.svg"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            climclusterpy
+              <img src="../../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Install climclusterpy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#optional-features-extras">Optional features (extras)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#if-the-install-fails">If the install fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html">Tutorial 0: reduce a grid and rebuild it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-1-write-the-example-input-and-look-at-it">Step 1: write the example input and look at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-2-reduce-the-grid">Step 2: reduce the grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-3-run-a-model-on-the-reduced-grid">Step 3: run a model on the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#step-4-put-the-model-output-back-on-the-full-grid">Step 4: put the model output back on the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/one_call_roundtrip.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html">Tutorial 1: choose the features and cluster the cells yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-2-describe-every-cell-by-features">Step 2: describe every cell by features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-3-group-the-cells">Step 3: group the cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#step-4-save-and-look-at-the-result">Step 4: save and look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/euclidean_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html">Tutorial 2: cluster with a learned distance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-1-write-the-example-input">Step 1: write the example input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-2-cluster-with-climate-zones-as-the-guide">Step 2: cluster with climate zones as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#step-3-cluster-with-model-output-as-the-guide">Step 3: cluster with model output as the guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/lmnn_clustering.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/supervision.html">Tutorial 3: make the classes for a learned distance yourself</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-1-write-the-example-input-and-read-it">Step 1: write the example input and read it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-2-compute-the-climate-zones">Step 2: compute the climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#step-3-group-the-cells-by-model-output">Step 3: group the cells by model output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#the-result">The result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/supervision.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/reconstruction.html">Tutorial 4: rebuild the full grid after the model run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-1-make-a-reduced-grid">Step 1: make a reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-2-reload-it-and-rebuild-the-full-grid">Step 2: reload it and rebuild the full grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#step-3-look-at-the-result">Step 3: look at the result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#the-whole-script">The whole script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorials/reconstruction.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">How-to guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/inputs.html">Prepare the input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#describe-the-input">Describe the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#how-the-package-uses-the-climate-fields">How the package uses the climate fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#check-your-input-first">Check your input first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#grid-and-coordinates">Grid and coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#missing-values">Missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#what-is-written">What is written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#the-lpjml-fit-file-layout">The LPJmL-FIT file layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/inputs.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/features.html">Choose the features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#what-is-computed">What is computed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#filtering">Filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#three-feature-options">Three feature options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#missing-inputs">Missing inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/features.html#use-a-different-set">Use a different set</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/clustering.html">Cluster a feature matrix (choose a mode)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#euclidean-mode-no-supervision">Euclidean mode (no supervision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#lmnn-mode-supervised-metric-learning">LMNN mode (supervised metric learning)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/clustering.html#lower-level-control">Lower-level control</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/supervision.html">Build an LMNN supervision signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-climate-koppengeiger">From climate: Köppen–Geiger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-model-output-traits">From model output: traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#from-a-shapefile-ecoregions2017">From a shapefile: Ecoregions2017</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#use-the-signal">Use the signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#in-one-call">In one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/supervision.html#saved-results-are-reused-only-for-the-same-inputs">Saved results are reused only for the same inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/cell_selection.html">Choose the simulated cells</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#patches">Patches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#properties-of-the-selected-cells">Properties of the selected cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#keep-cells-from-being-selected">Keep cells from being selected</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#reproducibility">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#draw-cells-without-building-a-grid">Draw cells without building a grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/cell_selection.html#models-that-read-their-own-inputs">Models that read their own inputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/reconstruct.html">Reconstruct the original grid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#the-usual-call">The usual call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#restore-a-result-in-a-later-session">Restore a result in a later session</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#without-a-result-object">Without a result object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#mapping-files">Mapping files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#reconstruction-paths">Reconstruction paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#the-time-axis">The time axis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#outputs-per-area-and-outputs-per-cell">Outputs per area and outputs per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/reconstruct.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../howto/resources.html">Run large inputs: memory, time and threads</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#memory-and-run-time">Memory and run time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#number-of-workers-and-threads">Number of workers and threads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../howto/resources.html#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/api.html">Public API: <code class="xref py py-mod docutils literal notranslate"><span class="pre">climclusterpy</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#the-two-headline-functions">The two headline functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#before-and-after-the-model-run">Before and after the model run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#describing-the-input">Describing the input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#other-ways-to-build-the-reduced-grid">Other ways to build the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#reusing-a-trained-metric">Reusing a trained metric</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#the-model-s-other-inputs">The model’s other inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#writing-the-reduced-grid-yourself">Writing the reduced grid yourself</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/api.html#result-objects">Result objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/toplevel.html">Data, timeseries, I/O &amp; plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.data">Data loading &amp; the grid registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#example-data-for-the-tutorials">Example data for the tutorials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#how-much-the-package-reports">How much the package reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#coordinates">Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.timeseries">Per-cluster timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.io">File input/output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.preprocessing">Preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/toplevel.html#module-climclusterpy.viz">Plotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/features.html">Feature engineering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#ecological-summaries">Ecological summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#vegetation-model-traits">Vegetation-model traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/features.html#standardization-filtering">Standardization &amp; filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/clustering.html">Clustering &amp; metric learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/clustering.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/clustering.html#module-climclusterpy.clustering.lmnn">LMNN metric learning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/supervision.html">Supervision labels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#koppengeiger-climate-zones">Köppen–Geiger climate zones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#vegetation-model-output-traits">Vegetation-model output traits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#ecoregion-polygons">Ecoregion polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/supervision.html#daily-input-helpers">Daily-input helpers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/grid.html">Grid building &amp; reconstruction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#where-each-reduced-cell-is-placed">Where each reduced cell is placed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#writing-the-reduced-grid">Writing the reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#reconstruction">Reconstruction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/grid.html#lpjml-clm-conversion">LPJmL CLM conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/cli.html">Command-line interface (<code class="docutils literal notranslate"><span class="pre">climclu</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#the-two-headline-commands">The two headline commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#building-blocks">Building blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#options-shared-by-every-action-command">Options shared by every action command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#deprecated-names">Deprecated names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cli.html#errors-and-exit-codes">Errors and exit codes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/index.html#choose-a-function">Choose a function</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../explanation/index.html">Background</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/overview.html">Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#package-layout">Package layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/overview.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/methods.html">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#data-acquisition-and-preprocessing">Data acquisition and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#koppengeiger-classes">Köppen–Geiger classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#ecoregion-assignment">Ecoregion assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#ecological-feature-summarization">Ecological feature summarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#feature-standardization-and-filtering">Feature standardization and filtering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#large-margin-nearest-neighbor-lmnn-metric-learning">Large margin nearest neighbor (LMNN) metric learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#hierarchical-clustering">Hierarchical clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#cell-selection">Cell selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#the-reduced-grid">The reduced grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/methods.html#reconstruction">Reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../explanation/limits.html">What a reduced grid cannot represent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#fluxes-between-cells">Fluxes between cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#inputs-that-hold-the-positions-of-other-cells">Inputs that hold the positions of other cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#properties-that-were-not-used-for-the-grouping">Properties that were not used for the grouping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#group-means-for-fractions">Group means for fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#models-with-random-processes-or-more-than-one-stable-state">Models with random processes or more than one stable state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#quantities-given-per-cell">Quantities given per cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../explanation/limits.html#groups-of-very-different-size">Groups of very different size</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">climclusterpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">climclusterpy.api._metric</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for climclusterpy.api._metric</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Clustering a feature matrix (:func:`cluster_matrix`) and applying or saving a learned metric."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..clustering.lmnn.saved</span><span class="w"> </span><span class="kn">import</span> <span class="n">LearnedMetric</span><span class="p">,</span> <span class="n">load_metric</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._common</span><span class="w"> </span><span class="kn">import</span> <span class="n">_METADATA_COLUMNS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClusterResult</span><span class="p">,</span> <span class="n">SupervisionResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._supervision</span><span class="w"> </span><span class="kn">import</span> <span class="n">_aligned_supervision_labels</span><span class="p">,</span> <span class="n">_supervision_labels</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_check_lmnn_kwargs</span><span class="p">,</span>
+    <span class="n">_check_lmnn_mode</span><span class="p">,</span>
+    <span class="n">_produced_clusters</span><span class="p">,</span>
+    <span class="n">_refuse_without_effect</span><span class="p">,</span>
+    <span class="n">_require_linkage</span><span class="p">,</span>
+    <span class="n">_require_n_clusters</span><span class="p">,</span>
+    <span class="n">_require_seed</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_extract_feature_matrix</span><span class="p">(</span>
+    <span class="n">features</span><span class="p">,</span> <span class="n">feature_columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Coerce ``features`` to a 2D float matrix, returning ``(X, metadata_df)``.</span>
+
+<span class="sd">    Accepts a NumPy array (returned as-is, no metadata) or a pandas DataFrame</span>
+<span class="sd">    (metadata columns are split off and non-metadata numeric columns become ``X``).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">feature_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">feature_columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">features</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"feature_columns not found in DataFrame: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">feat_cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">feature_columns</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">feat_cols</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">c</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">features</span><span class="o">.</span><span class="n">columns</span>
+                <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_METADATA_COLUMNS</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_numeric_dtype</span><span class="p">(</span><span class="n">features</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">feat_cols</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"No feature columns found in DataFrame after dropping metadata "</span>
+                    <span class="sa">f</span><span class="s2">"columns </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_METADATA_COLUMNS</span><span class="p">)</span><span class="si">}</span><span class="s2">. Pass feature_columns explicitly."</span>
+                <span class="p">)</span>
+        <span class="n">meta_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">features</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">_METADATA_COLUMNS</span><span class="p">]</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="n">features</span><span class="p">[</span><span class="n">meta_cols</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">if</span> <span class="n">meta_cols</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">features</span><span class="p">[</span><span class="n">feat_cols</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">X</span><span class="p">,</span> <span class="n">metadata</span>
+
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"features must be a 2D array (n_cells, n_features) or a pandas DataFrame; "</span>
+            <span class="sa">f</span><span class="s2">"got array with ndim=</span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">. For gridded climate files use create_clusters, "</span>
+            <span class="s2">"which builds the per-cell feature table itself."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">X</span><span class="p">,</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cluster_with_learned_metric</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">linkage_method</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keep_distances</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``(labels, linkage, distances_or_None)`` for ``X`` under an already trained metric.</span>
+
+<span class="sd">    The same bridge from metric to dendrogram that training uses</span>
+<span class="sd">    (:func:`~climclusterpy.clustering.lmnn.pipeline.run_lmnn_clustering`), so a metric applied</span>
+<span class="sd">    here to the features it was trained on gives the labels it was deployed with.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.cluster.hierarchy</span><span class="w"> </span><span class="kn">import</span> <span class="n">fcluster</span><span class="p">,</span> <span class="n">linkage</span>
+
+    <span class="n">metric</span><span class="o">.</span><span class="n">check_features</span><span class="p">(</span><span class="n">feature_columns</span><span class="o">=</span><span class="n">feature_names</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">metric</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"global"</span><span class="p">:</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">linkage</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"euclidean"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..clustering._condensed</span><span class="w"> </span><span class="kn">import</span> <span class="n">CondensedDistances</span><span class="p">,</span> <span class="n">warn_if_too_large</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..clustering.lmnn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_distance_linkage</span>
+
+        <span class="n">require_distance_linkage</span><span class="p">(</span><span class="n">linkage_method</span><span class="p">)</span>
+        <span class="n">warn_if_too_large</span><span class="p">(</span>
+            <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">keep_square</span><span class="o">=</span><span class="n">keep_distances</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="n">what</span><span class="o">=</span><span class="s2">"Clustering under the learned per-cell metric"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># As in training: the float64 condensed vector written once, the square matrix</span>
+        <span class="c1"># dropped before the linkage unless it is wanted (finding 3.1). Same numbers.</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">metric</span><span class="o">.</span><span class="n">distance_matrix</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="n">CondensedDistances</span><span class="o">.</span><span class="n">from_square</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">keep_distances</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">D</span> <span class="o">=</span> <span class="n">kept</span> <span class="k">if</span> <span class="n">keep_distances</span> <span class="o">==</span> <span class="s2">"condensed"</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">linkage</span><span class="p">(</span><span class="n">kept</span><span class="o">.</span><span class="n">condensed</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">kept</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fcluster</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="s2">"maxclust"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">labels</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">D</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_metric_summary</span><span class="p">(</span><span class="n">metric</span><span class="p">:</span> <span class="n">LearnedMetric</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"kind"</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span>
+        <span class="s2">"n_features"</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">n_features</span><span class="p">,</span>
+        <span class="s2">"rank"</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span>
+        <span class="s2">"source"</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+        <span class="s2">"feature_names_recorded"</span><span class="p">:</span> <span class="n">metric</span><span class="o">.</span><span class="n">feature_names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"trained_here"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_metric_feature_options</span><span class="p">(</span><span class="n">metric</span><span class="p">:</span> <span class="n">LearnedMetric</span><span class="p">,</span> <span class="n">used</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">feature_names</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Refuse (or, when the metric records nothing, warn about) features built another way.</span>
+
+<span class="sd">    A learned metric weights feature *values*. Two feature options change values without</span>
+<span class="sd">    changing the column names, which the name check cannot see: ``aridity_index`` and</span>
+<span class="sd">    ``onehot_scaling``. ``correlation_ignores_constant`` can change which columns survive,</span>
+<span class="sd">    which the name check does see, but is compared here too so the message names it.</span>
+<span class="sd">    ``used`` is ``None`` when the options of the features are not known (a bare matrix).</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..features.assemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">FEATURE_OPTIONS_0_7</span><span class="p">,</span> <span class="n">FEATURE_OPTIONS_KEY</span><span class="p">,</span> <span class="n">feature_options_differ</span>
+
+    <span class="k">if</span> <span class="n">used</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="c1"># A metric read back by load_metric keeps what was written when it was saved under</span>
+    <span class="c1"># "when_saved"; one made in this session has it at the top level.</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="n">metric</span><span class="o">.</span><span class="n">provenance</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">saved</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"when_saved"</span><span class="p">),</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"when_saved"</span><span class="p">]</span>
+    <span class="n">recorded</span> <span class="o">=</span> <span class="n">saved</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FEATURE_OPTIONS_KEY</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">recorded</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">differ</span> <span class="o">=</span> <span class="n">feature_options_differ</span><span class="p">(</span><span class="n">recorded</span><span class="p">,</span> <span class="n">used</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">differ</span><span class="p">:</span>
+            <span class="n">now</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">used</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">recorded</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">used</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"The learned metric was trained on features built with "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">differ</span><span class="p">)</span><span class="si">}</span><span class="s2">; these features were built with </span><span class="si">{</span><span class="n">now</span><span class="si">}</span><span class="s2">. Build the "</span>
+                <span class="sa">f</span><span class="s2">"features with </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">differ</span><span class="p">)</span><span class="si">}</span><span class="s2"> to apply this metric."</span>
+            <span class="p">)</span>
+        <span class="k">return</span>
+    <span class="c1"># Saved by 0.7.0 or earlier (or a bare model file): the options are not recorded. Only</span>
+    <span class="c1"># the aridity index changes values under an unchanged name, so warn when it is a feature.</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">metric</span><span class="o">.</span><span class="n">feature_names</span> <span class="ow">or</span> <span class="p">[])</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">feature_names</span> <span class="ow">or</span> <span class="p">[])</span>
+    <span class="k">if</span> <span class="s2">"kg_diag_aridity_index"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">legacy</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">FEATURE_OPTIONS_0_7</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">used</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">!=</span> <span class="n">v</span><span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">legacy</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">version</span> <span class="o">=</span> <span class="n">saved</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"climclusterpy_version"</span><span class="p">)</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"climclusterpy </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">version</span> <span class="k">else</span> <span class="s2">"an unknown version of climclusterpy"</span>
+    <span class="n">hint</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">legacy</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"The learned metric was saved by </span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2"> and does not record how its features were "</span>
+        <span class="s2">"built. Up to 0.7.0 the default was aridity_index='climclusterpy-0.6' and "</span>
+        <span class="s2">"correlation_ignores_constant=False; these features use "</span>
+        <span class="sa">f</span><span class="s2">"aridity_index=</span><span class="si">{</span><span class="n">used</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'aridity_index'</span><span class="p">)</span><span class="si">!r}</span><span class="s2">, which gives other values for "</span>
+        <span class="s2">"kg_diag_aridity_index. If the metric was trained with the old defaults, build the "</span>
+        <span class="sa">f</span><span class="s2">"features with </span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+        <span class="ne">UserWarning</span><span class="p">,</span>
+        <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_save_trained_metric</span><span class="p">(</span><span class="n">lmnn_result</span><span class="p">,</span> <span class="n">feature_columns</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">,</span> <span class="n">provenance</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Save the metric a run just trained to ``&lt;output_dir&gt;/learned_metric``; return the folder."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..clustering.lmnn.saved</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_model</span><span class="p">,</span> <span class="n">from_transform</span>
+
+    <span class="n">provenance</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"climclusterpy_version"</span><span class="p">:</span> <span class="n">__version__</span><span class="p">,</span> <span class="o">**</span><span class="n">provenance</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">lmnn_result</span><span class="o">.</span><span class="n">model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">metric</span> <span class="o">=</span> <span class="n">from_model</span><span class="p">(</span><span class="n">lmnn_result</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">feature_columns</span><span class="p">,</span> <span class="n">provenance</span><span class="o">=</span><span class="n">provenance</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">metric</span> <span class="o">=</span> <span class="n">from_transform</span><span class="p">(</span>
+            <span class="n">lmnn_result</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">feature_columns</span><span class="p">,</span> <span class="n">provenance</span><span class="o">=</span><span class="n">provenance</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">metric</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"learned_metric"</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="cluster_matrix">
+<a class="viewcode-back" href="../../../reference/api.html#climclusterpy.cluster_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_matrix</span><span class="p">(</span>
+    <span class="n">features</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">locally_weighted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">supervision</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">linkage_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"complete"</span><span class="p">,</span>
+    <span class="n">metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"euclidean"</span><span class="p">,</span>
+    <span class="n">standardize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">feature_columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">lmnn_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"lowrank"</span><span class="p">,</span>
+    <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">return_distance_matrix</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">return_model</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">lmnn_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">learned_metric</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClusterResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cluster grid cells from a feature matrix, under the Euclidean or a learned distance.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    features : numpy.ndarray or pandas.DataFrame</span>
+<span class="sd">        Feature matrix ``(n_cells, n_features)``. If a DataFrame, metadata columns</span>
+<span class="sd">        (``cell_id``/``latitude``/``longitude``/…) are split off automatically and</span>
+<span class="sd">        carried into :attr:`ClusterResult.metadata`; pass ``feature_columns`` to</span>
+<span class="sd">        select features explicitly.</span>
+<span class="sd">    n_clusters : int</span>
+<span class="sd">        Number of clusters.</span>
+<span class="sd">    locally_weighted : bool, optional</span>
+<span class="sd">        ``False`` (default) for plain agglomerative clustering under ``metric``;</span>
+<span class="sd">        ``True`` to learn an LMNN distance from ``supervision`` first (needs the</span>
+<span class="sd">        ``[lmnn]`` extra). The same switch as in :func:`create_clusters`.</span>
+<span class="sd">    supervision : SupervisionResult or array-like, optional</span>
+<span class="sd">        Required for ``locally_weighted=True``: the per-cell supervision labels (from</span>
+<span class="sd">        :func:`compute_supervision` or your own array), aligned row-for-row with</span>
+<span class="sd">        ``features``. Ignored for Euclidean mode.</span>
+<span class="sd">    linkage_method : str, optional</span>
+<span class="sd">        SciPy linkage method (default ``"complete"``).</span>
+<span class="sd">    metric : str, optional</span>
+<span class="sd">        Distance metric for the Euclidean-mode linkage (default ``"euclidean"``).</span>
+<span class="sd">    standardize : bool, optional</span>
+<span class="sd">        Z-score each feature (zero mean, unit variance) before clustering. The</span>
+<span class="sd">        production pipeline standardizes; pass already-standardized features and</span>
+<span class="sd">        leave this ``False`` (the default) to avoid double-scaling.</span>
+<span class="sd">    feature_columns : list of str, optional</span>
+<span class="sd">        Explicit feature columns when ``features`` is a DataFrame.</span>
+<span class="sd">    lmnn_mode : str, optional</span>
+<span class="sd">        Which distance is learned when ``locally_weighted=True``, as in</span>
+<span class="sd">        :func:`create_clusters`: ``"lowrank"`` (default; a low-rank Mahalanobis metric</span>
+<span class="sd">        for every cell, the form the published results use), ``"global"`` (one</span>
+<span class="sd">        linear metric for all cells), or ``"diagonal"`` (a diagonal metric for every</span>
+<span class="sd">        cell: feature rescaling only, no interactions).</span>
+<span class="sd">    rank : int or None, optional</span>
+<span class="sd">        ``lmnn_mode="lowrank"`` and ``"global"``: the rank of the learned metric.</span>
+<span class="sd">        Default ``None``: with ``"lowrank"`` 16, or the number of features if that is</span>
+<span class="sd">        smaller; with ``"global"`` the full rank, one direction per feature. Raises with</span>
+<span class="sd">        ``"diagonal"``, which has no rank.</span>
+<span class="sd">    seed : int or None, optional</span>
+<span class="sd">        Seed for every random number generator metric learning draws from -- weight</span>
+<span class="sd">        initialisation, batch order, dropout masks and the train/validation split.</span>
+<span class="sd">        Default ``0``, so two calls on identical inputs give identical clusters. The</span>
+<span class="sd">        training itself is **stochastic**: with ``seed=None`` the per-cell modes differ</span>
+<span class="sd">        from call to call (measured at up to 0.086 reconstruction skill apart).</span>
+<span class="sd">        Euclidean clustering is deterministic and ignores the seed.</span>
+<span class="sd">    return_distance_matrix : bool, optional</span>
+<span class="sd">        Populate :attr:`ClusterResult.distance_matrix` with the dense learned</span>
+<span class="sd">        ``(n_cells, n_cells)`` matrix (per-cell LMNN modes only; default False).</span>
+<span class="sd">        Needed to select **medoid** cells, which is the paper's</span>
+<span class="sd">        selection rule whenever a learned metric exists. Memory-heavy:</span>
+<span class="sd">        ``n_cells²`` float64, so ~36 GB at 67k cells.</span>
+<span class="sd">    return_model : bool, optional</span>
+<span class="sd">        Populate :attr:`ClusterResult.model` with the trained metric network</span>
+<span class="sd">        (per-cell LMNN modes only; default False). Ask for it when you need to</span>
+<span class="sd">        compare two trainings, re-use one metric on new cells, or persist the</span>
+<span class="sd">        weights alongside a run record: a learned distance matrix shows *that*</span>
+<span class="sd">        two trainings differ, only the weights say *why*. Cheap -- the model is</span>
+<span class="sd">        already in memory and this hands back a reference, not a copy.</span>
+<span class="sd">    lmnn_kwargs : dict, optional</span>
+<span class="sd">        Extra keyword arguments forwarded to the LMNN trainer. An unknown key</span>
+<span class="sd">        raises :class:`TypeError` instead of being silently dropped.</span>
+<span class="sd">    learned_metric : LearnedMetric or str, optional</span>
+<span class="sd">        Cluster under a metric trained earlier instead of training one: a :class:`LearnedMetric`</span>
+<span class="sd">        from :func:`load_metric`, or a path it accepts. ``features`` must be exactly the feature</span>
+<span class="sd">        matrix the metric was trained on -- the same columns, in the same order; when</span>
+<span class="sd">        ``features`` is a DataFrame and the metric records its column names, they are checked.</span>
+<span class="sd">        Nothing is trained, so ``supervision``, a ``lmnn_mode`` other than the default,</span>
+<span class="sd">        ``rank`` and ``lmnn_kwargs`` are refused, and ``seed`` is ignored. Applied to the features it was trained on,</span>
+<span class="sd">        with the same ``linkage_method``, it reproduces the deployed labels at every</span>
+<span class="sd">        ``n_clusters`` -- when the distances are computed on the same kind of device (GPU or</span>
+<span class="sd">        CPU) as the deployed ones; see :meth:`LearnedMetric.distance_matrix`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ClusterResult</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``locally_weighted=True`` without ``supervision``, or ``rank`` is given to a</span>
+<span class="sd">        mode that has no rank.</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``lmnn_kwargs`` holds a key the selected trainer does not accept.</span>
+<span class="sd">    """</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="s2">"lmnn"</span> <span class="k">if</span> <span class="n">locally_weighted</span> <span class="k">else</span> <span class="s2">"euclidean"</span>
+
+    <span class="n">_check_lmnn_mode</span><span class="p">(</span><span class="n">lmnn_mode</span><span class="p">,</span> <span class="n">rank</span><span class="p">)</span>
+    <span class="n">_require_linkage</span><span class="p">(</span><span class="s2">"linkage_method"</span><span class="p">,</span> <span class="n">linkage_method</span><span class="p">)</span>
+    <span class="n">_require_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">learned_metric</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">locally_weighted</span><span class="p">:</span>
+        <span class="n">_refuse_without_effect</span><span class="p">(</span>
+            <span class="s2">"cluster_matrix"</span><span class="p">,</span>
+            <span class="s2">"without locally_weighted=True (Euclidean clustering trains no metric)"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"supervision"</span><span class="p">:</span> <span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="s2">"rank"</span><span class="p">:</span> <span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="s2">"lmnn_mode"</span><span class="p">:</span> <span class="p">(</span><span class="n">lmnn_mode</span><span class="p">,</span> <span class="s2">"lowrank"</span><span class="p">),</span>
+                <span class="s2">"lmnn_kwargs"</span><span class="p">:</span> <span class="p">(</span><span class="n">lmnn_kwargs</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">learned_metric</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">locally_weighted</span><span class="p">:</span>
+        <span class="n">_refuse_without_effect</span><span class="p">(</span>
+            <span class="s2">"cluster_matrix"</span><span class="p">,</span>
+            <span class="s2">"with a learned distance (metric= sets the distance of Euclidean clustering)"</span><span class="p">,</span>
+            <span class="p">{</span><span class="s2">"metric"</span><span class="p">:</span> <span class="p">(</span><span class="n">metric</span><span class="p">,</span> <span class="s2">"euclidean"</span><span class="p">)},</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">locally_weighted</span> <span class="ow">and</span> <span class="n">learned_metric</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..clustering.lmnn.train</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_lmnn_options</span>
+
+        <span class="n">_check_lmnn_kwargs</span><span class="p">(</span>
+            <span class="n">lmnn_kwargs</span><span class="p">,</span>
+            <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span>
+                <span class="p">(</span><span class="s2">"mode"</span><span class="p">,</span> <span class="s2">"linkage_method"</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">,</span> <span class="s2">"return_distance_matrix"</span><span class="p">,</span> <span class="s2">"return_model"</span><span class="p">)</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">check_lmnn_options</span><span class="p">(</span><span class="n">lmnn_mode</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span> <span class="o">**</span><span class="nb">dict</span><span class="p">(</span><span class="n">lmnn_kwargs</span> <span class="ow">or</span> <span class="p">{}))</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">metadata</span> <span class="o">=</span> <span class="n">_extract_feature_matrix</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">feature_columns</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">learned_metric</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_cluster_matrix_learned</span><span class="p">(</span>
+            <span class="n">features</span><span class="p">,</span>
+            <span class="n">X</span><span class="p">,</span>
+            <span class="n">metadata</span><span class="p">,</span>
+            <span class="n">n_clusters</span><span class="p">,</span>
+            <span class="n">learned_metric</span><span class="p">,</span>
+            <span class="n">locally_weighted</span><span class="o">=</span><span class="n">locally_weighted</span><span class="p">,</span>
+            <span class="n">linkage_method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span>
+            <span class="n">feature_columns</span><span class="o">=</span><span class="n">feature_columns</span><span class="p">,</span>
+            <span class="n">return_distance_matrix</span><span class="o">=</span><span class="n">return_distance_matrix</span><span class="p">,</span>
+            <span class="n">return_model</span><span class="o">=</span><span class="n">return_model</span><span class="p">,</span>
+            <span class="n">standardize</span><span class="o">=</span><span class="n">standardize</span><span class="p">,</span>
+            <span class="n">trainer_args</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"supervision"</span><span class="p">:</span> <span class="n">supervision</span><span class="p">,</span>
+                <span class="s2">"lmnn_mode"</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">lmnn_mode</span> <span class="o">==</span> <span class="s2">"lowrank"</span> <span class="k">else</span> <span class="n">lmnn_mode</span><span class="p">,</span>
+                <span class="s2">"rank"</span><span class="p">:</span> <span class="n">rank</span><span class="p">,</span>
+                <span class="s2">"lmnn_kwargs"</span><span class="p">:</span> <span class="n">lmnn_kwargs</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">standardize</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+
+        <span class="n">X</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"features must be a 2-D (cells x features) table; got shape </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">. A single "</span>
+            <span class="s2">"feature for every cell is X.reshape(-1, 1)."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">X</span><span class="p">)):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"features contains NaN or infinite values in </span><span class="si">{</span><span class="n">rows</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> cells "</span>
+            <span class="sa">f</span><span class="s2">"(rows </span><span class="si">{</span><span class="n">rows</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}{</span><span class="s1">' ...'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">rows</span><span class="o">.</span><span class="n">size</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">). Impute or drop "</span>
+            <span class="s2">"those cells before clustering."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cluster_matrix needs at least two cells; got </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">n_clusters</span> <span class="o">=</span> <span class="n">_require_n_clusters</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"euclidean"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">return_distance_matrix</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"return_distance_matrix=True applies to locally_weighted=True only: it returns "</span>
+                <span class="s2">"the *learned* distance matrix. Euclidean distances need no model, so "</span>
+                <span class="s2">"compute them directly (e.g. scipy.spatial.distance.pdist)."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_model</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"return_model=True applies to locally_weighted=True only. Euclidean clustering "</span>
+                <span class="s2">"trains nothing, so there is no model to hand back; the metric is "</span>
+                <span class="sa">f</span><span class="s2">"fully described by metric=</span><span class="si">{</span><span class="n">metric</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.cluster.hierarchy</span><span class="w"> </span><span class="kn">import</span> <span class="n">fcluster</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..clustering.hierarchical</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_dendrogram</span>
+
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">compute_dendrogram</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="n">metric</span><span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">fcluster</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="s2">"maxclust"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ClusterResult</span><span class="p">(</span>
+            <span class="n">labels</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span>
+            <span class="n">n_clusters</span><span class="o">=</span><span class="n">_produced_clusters</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span> <span class="n">n_clusters</span><span class="p">),</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"euclidean"</span><span class="p">,</span>
+            <span class="n">linkage</span><span class="o">=</span><span class="n">Z</span><span class="p">,</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"lmnn"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">supervision</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"locally_weighted=True requires supervision labels. Provide a SupervisionResult "</span>
+                <span class="s2">"from compute_supervision(...) or an aligned label array via the "</span>
+                <span class="s2">"`supervision` argument."</span>
+            <span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">_supervision_labels</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">SupervisionResult</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="s2">"cell_id"</span> <span class="ow">in</span> <span class="n">supervision</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">columns</span>
+            <span class="ow">and</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="s2">"cell_id"</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">columns</span>
+        <span class="p">):</span>
+            <span class="c1"># Both sides name their cells: match by cell, not by row. The same labels in</span>
+            <span class="c1"># another row order would otherwise train the metric on mislabelled neighbours.</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">ids</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">supervision</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()):</span>
+                <span class="n">y</span> <span class="o">=</span> <span class="n">_aligned_supervision_labels</span><span class="p">(</span><span class="n">supervision</span><span class="p">,</span> <span class="n">metadata</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">supervision</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"cell_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()):</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                    <span class="s2">"The cell ids of the supervision and of the feature table differ, so the "</span>
+                    <span class="s2">"labels are matched to the features by row position."</span><span class="p">,</span>
+                    <span class="ne">UserWarning</span><span class="p">,</span>
+                    <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..clustering.lmnn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_lmnn_clustering</span>
+
+        <span class="n">extra</span> <span class="o">=</span> <span class="n">_check_lmnn_kwargs</span><span class="p">(</span>
+            <span class="n">lmnn_kwargs</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"mode"</span><span class="p">:</span> <span class="n">lmnn_mode</span><span class="p">,</span>
+                <span class="s2">"linkage_method"</span><span class="p">:</span> <span class="n">linkage_method</span><span class="p">,</span>
+                <span class="s2">"rank"</span><span class="p">:</span> <span class="n">rank</span><span class="p">,</span>
+                <span class="s2">"seed"</span><span class="p">:</span> <span class="n">seed</span><span class="p">,</span>
+                <span class="s2">"return_distance_matrix"</span><span class="p">:</span> <span class="n">return_distance_matrix</span><span class="p">,</span>
+                <span class="s2">"return_model"</span><span class="p">:</span> <span class="n">return_model</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">run_lmnn_clustering</span><span class="p">(</span>
+            <span class="n">X</span><span class="p">,</span>
+            <span class="n">y</span><span class="p">,</span>
+            <span class="n">n_clusters</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="n">lmnn_mode</span><span class="p">,</span>
+            <span class="n">linkage_method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span>
+            <span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span>
+            <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+            <span class="n">return_distance_matrix</span><span class="o">=</span><span class="n">return_distance_matrix</span><span class="p">,</span>
+            <span class="n">return_model</span><span class="o">=</span><span class="n">return_model</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">extra</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ClusterResult</span><span class="p">(</span>
+            <span class="n">labels</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">labels</span><span class="p">),</span>
+            <span class="n">n_clusters</span><span class="o">=</span><span class="n">_produced_clusters</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">labels</span><span class="p">),</span> <span class="n">n_clusters</span><span class="p">),</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"lmnn"</span><span class="p">,</span>
+            <span class="n">linkage</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">linkage</span><span class="p">,</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+            <span class="n">diagnostics</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">,</span>
+            <span class="n">distance_matrix</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">distance_matrix</span><span class="p">,</span>
+            <span class="n">model</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">model</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unreachable: mode=</span><span class="si">{</span><span class="n">mode</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cluster_matrix_learned</span><span class="p">(</span>
+    <span class="n">features</span><span class="p">,</span>
+    <span class="n">X</span><span class="p">,</span>
+    <span class="n">metadata</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="p">,</span>
+    <span class="n">learned_metric</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">locally_weighted</span><span class="p">,</span>
+    <span class="n">linkage_method</span><span class="p">,</span>
+    <span class="n">feature_columns</span><span class="p">,</span>
+    <span class="n">return_distance_matrix</span><span class="p">,</span>
+    <span class="n">return_model</span><span class="p">,</span>
+    <span class="n">standardize</span><span class="p">,</span>
+    <span class="n">trainer_args</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClusterResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`cluster_matrix` with ``learned_metric=``: apply it, train nothing."""</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">trainer_args</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">given</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">given</span><span class="p">)</span><span class="si">}</span><span class="s2"> configure training a metric; learned_metric= uses one that is "</span>
+            <span class="s2">"already trained, so they would have no effect. Drop them."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">locally_weighted</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"locally_weighted=False asks for plain Euclidean clustering, which contradicts "</span>
+            <span class="s2">"learned_metric=. Leave locally_weighted unset."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">standardize</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"standardize=True rescales the features against this matrix's own statistics, "</span>
+            <span class="s2">"which are not the ones the learned metric was trained on. Pass the features "</span>
+            <span class="s2">"exactly as the metric was trained on them."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">learned_metric</span><span class="p">,</span> <span class="n">LearnedMetric</span><span class="p">):</span>
+        <span class="n">learned_metric</span> <span class="o">=</span> <span class="n">load_metric</span><span class="p">(</span><span class="n">learned_metric</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">X</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"features contains NaN or infinite values; impute or drop those cells."</span><span class="p">)</span>
+    <span class="n">n_clusters</span> <span class="o">=</span> <span class="n">_require_n_clusters</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..features.assemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">FEATURE_OPTIONS_KEY</span>
+
+        <span class="c1"># A table from build_feature_table records its options; a CSV read back does not.</span>
+        <span class="n">recorded</span> <span class="o">=</span> <span class="n">features</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FEATURE_OPTIONS_KEY</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">recorded</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">_check_metric_feature_options</span><span class="p">(</span><span class="n">learned_metric</span><span class="p">,</span> <span class="n">recorded</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">feature_columns</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">feature_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="p">[</span>
+                <span class="n">c</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">features</span><span class="o">.</span><span class="n">columns</span>
+                <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_METADATA_COLUMNS</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_numeric_dtype</span><span class="p">(</span><span class="n">features</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+    <span class="n">labels</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="n">_cluster_with_learned_metric</span><span class="p">(</span>
+        <span class="n">X</span><span class="p">,</span>
+        <span class="n">n_clusters</span><span class="p">,</span>
+        <span class="n">learned_metric</span><span class="p">,</span>
+        <span class="n">linkage_method</span><span class="o">=</span><span class="n">linkage_method</span><span class="p">,</span>
+        <span class="n">feature_names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span>
+        <span class="n">keep_distances</span><span class="o">=</span><span class="n">return_distance_matrix</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">return_distance_matrix</span> <span class="ow">and</span> <span class="n">D</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"return_distance_matrix=True needs a per-cell metric; a 'global' metric clusters "</span>
+            <span class="s2">"the transformed features directly. Use learned_metric.transformed(X)."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ClusterResult</span><span class="p">(</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+        <span class="n">n_clusters</span><span class="o">=</span><span class="n">_produced_clusters</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">),</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s2">"lmnn"</span><span class="p">,</span>
+        <span class="n">linkage</span><span class="o">=</span><span class="n">Z</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+        <span class="n">diagnostics</span><span class="o">=</span><span class="p">{</span><span class="s2">"learned_metric"</span><span class="p">:</span> <span class="n">_metric_summary</span><span class="p">(</span><span class="n">learned_metric</span><span class="p">)},</span>
+        <span class="n">distance_matrix</span><span class="o">=</span><span class="n">D</span><span class="p">,</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">learned_metric</span><span class="o">.</span><span class="n">model</span> <span class="k">if</span> <span class="n">return_model</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Jamir Priesner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
